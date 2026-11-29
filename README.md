@@ -10,8 +10,9 @@ The product is described in [docs/SPEC.md](docs/SPEC.md).
 
 ## Status
 
-Milestone 2 of 4: first run, the morning and evening moments, storage on the
-phone and the notes between Toast and Cocoa.
+Milestone 3 of 4: Steady (breathe, ground, refocus, focus session), Look back,
+Lines, Settings, About, data export and delete, on top of the morning and
+evening moments. Reminders and widgets are still to come.
 
 ## Build
 

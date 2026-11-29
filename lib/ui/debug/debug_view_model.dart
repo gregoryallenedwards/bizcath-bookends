@@ -10,6 +10,7 @@ import '../../domain/models/app_settings.dart';
 import '../../domain/models/day_record.dart';
 import '../../domain/models/feeling.dart';
 import '../../domain/models/today_state.dart';
+import 'sample_data.dart';
 
 /// Debug builds only.
 class DebugViewModel extends ChangeNotifier {
@@ -41,6 +42,8 @@ class DebugViewModel extends ChangeNotifier {
   void moveToNextMorning() => _moveTo(1, 7, 42);
 
   Future<void> clearAll() => _data.deleteEverything();
+
+  Future<void> seedThirtyDays() => seedSampleDays(_days, dayDateOf(now));
 
   Future<void> resetFirstRun() async {
     // Defaults have first run not done.

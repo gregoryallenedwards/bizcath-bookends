@@ -9,7 +9,14 @@ abstract final class Routes {
   static const debug = '/debug';
   static const morning = '/morning';
   static const evening = '/evening';
+  static const firstRun = '/welcome';
   static const steady = '/steady';
   static const breath = '/breath';
-  static const firstRun = '/welcome';
+  static const focus = '/steady/focus';
+
+  static String breathe(int minutes) => '/steady/breathe?minutes=$minutes';
+  static String ground(int minutes) => '/steady/ground?minutes=$minutes';
+  static String refocus(int minutes) => '/steady/refocus?minutes=$minutes';
+  static String day(DateTime date) =>
+      '/day?date=${date.toIso8601String().substring(0, 10)}';
 }

@@ -89,6 +89,13 @@ class DebugScreen extends StatelessWidget {
             const Text('Data'),
             OutlinedButton(
               onPressed: () async {
+                await viewModel.seedThirtyDays();
+                if (context.mounted) context.go(Routes.today);
+              },
+              child: const Text('Seed 30 days'),
+            ),
+            OutlinedButton(
+              onPressed: () async {
                 await viewModel.clearAll();
                 if (context.mounted) context.go(Routes.today);
               },

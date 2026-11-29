@@ -53,6 +53,18 @@ class LineRepository extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> addOwn(String text, DateTime createdAt) async {
+    final line = model.Line(
+      id: 'own-${createdAt.microsecondsSinceEpoch}',
+      text: text,
+      source: model.LineSource.own,
+      createdAt: createdAt,
+    );
+    await _db.into(_db.lines).insertOnConflictUpdate(_row(line));
+    _lines[line.id] = line;
+    notifyListeners();
+  }
+
   Future<void> share(model.Line line) => _share.shareText(line.shareText);
 
   LinesCompanion _row(model.Line line) => LinesCompanion.insert(

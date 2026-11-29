@@ -32,6 +32,7 @@ class SettingsRepository extends ChangeNotifier {
             useMyLines: row.useMyLines,
             firstRunDone: row.firstRunDone,
             firstName: row.firstName,
+            backgroundSound: row.backgroundSound,
           );
     notifyListeners();
   }
@@ -54,6 +55,7 @@ class SettingsRepository extends ChangeNotifier {
             useMyLines: settings.useMyLines,
             firstRunDone: settings.firstRunDone,
             firstName: Value(settings.firstName),
+            backgroundSound: Value(settings.backgroundSound),
           ),
         );
     _current = settings;

@@ -37,6 +37,17 @@ class DayRepository extends ChangeNotifier {
 
   Note? noteFor(DateTime date, NoteAuthor from) => _notes[(date, from)];
 
+  /// Every recorded day, newest first.
+  List<DayRecord> get all =>
+      _days.values.toList()..sort((a, b) => b.date.compareTo(a.date));
+
+  /// Every note, newest day first, Toast before Cocoa within a day.
+  List<Note> get notes => _notes.values.toList()
+    ..sort((a, b) {
+      final byDate = b.date.compareTo(a.date);
+      return byDate != 0 ? byDate : a.from.index.compareTo(b.from.index);
+    });
+
   /// Days with the morning or the evening done.
   int get daysShownUp => _days.values.where((day) => day.showedUp).length;
 
