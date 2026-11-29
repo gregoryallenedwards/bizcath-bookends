@@ -52,7 +52,7 @@ class Notes extends Table {
   Set<Column> get primaryKey => {dayDate, author};
 }
 
-/// Written from milestone 3.
+@DataClassName('SteadyRow')
 class SteadySessions extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get kind => text()();
@@ -76,6 +76,8 @@ class SettingsRows extends Table {
   BoolColumn get useMyLines => boolean()();
   BoolColumn get firstRunDone => boolean()();
   TextColumn get firstName => text().nullable()();
+  BoolColumn get backgroundSound =>
+      boolean().withDefault(const Constant(false))();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -87,7 +89,16 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'bookends'));
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (migrator, from, to) async {
+      if (from < 2) {
+        await migrator.addColumn(settingsRows, settingsRows.backgroundSound);
+      }
+    },
+  );
 
   Future<void> wipe() => transaction(() async {
     for (final table in allTables) {

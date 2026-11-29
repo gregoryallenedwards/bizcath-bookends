@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../ui/common/placeholder_screen.dart';
 import '../ui/debug/debug_screen.dart';
 import '../ui/debug/debug_view_model.dart';
 import '../ui/evening/evening_screen.dart';
@@ -11,13 +10,13 @@ import '../ui/first_run/first_run_screen.dart';
 import '../ui/first_run/first_run_view_model.dart';
 import '../ui/morning/morning_screen.dart';
 import '../ui/morning/morning_view_model.dart';
-import '../ui/settings/about_screen.dart';
-import '../ui/settings/settings_screen.dart';
 import '../ui/shell/shell_screen.dart';
 import '../ui/today/today_screen.dart';
 import '../ui/today/today_view_model.dart';
 import 'dependencies.dart';
 import 'routes.dart';
+import 'steady_routes.dart';
+import 'tab_screens.dart';
 import 'theme.dart';
 
 GoRouter buildRouter({
@@ -26,22 +25,19 @@ GoRouter buildRouter({
   required DebugViewModel debugViewModel,
   required bool debugMenuEnabled,
 }) {
-  GoRoute tab(String path, Widget screen) =>
-      GoRoute(path: path, builder: (context, state) => screen);
+  final screens = TabScreens(dependencies, debugMenuEnabled);
 
-  GoRoute placeholder(String path, String title, String milestone) =>
-      tab(path, PlaceholderScreen(title: title, milestone: milestone));
+  GoRoute page(String path, Widget Function(GoRouterState state) build) =>
+      GoRoute(path: path, builder: (context, state) => build(state));
 
   return GoRouter(
     initialLocation: Routes.today,
-    // Until the first run is done there is nowhere else to go, apart from
-    // the debug menu that can reset it.
+    // Until the first run is done there is nowhere else to go.
     refreshListenable: dependencies.settings,
     redirect: (context, state) {
       final done = dependencies.settings.current.firstRunDone;
       final atFirstRun = state.matchedLocation == Routes.firstRun;
-      if (!done && !atFirstRun) return Routes.firstRun;
-      return null;
+      return !done && !atFirstRun ? Routes.firstRun : null;
     },
     routes: [
       StatefulShellRoute.indexedStack(
@@ -52,9 +48,9 @@ GoRouter buildRouter({
         branches: [
           StatefulShellBranch(
             routes: [
-              GoRoute(
-                path: Routes.today,
-                builder: (context, state) => ListenableBuilder(
+              page(
+                Routes.today,
+                (state) => ListenableBuilder(
                   listenable: todayViewModel,
                   builder: (context, _) => Theme(
                     data: todayViewModel.isDark ? eveningTheme : dayTheme,
@@ -65,29 +61,30 @@ GoRouter buildRouter({
             ],
           ),
           StatefulShellBranch(
-            routes: [placeholder(Routes.lookBack, 'Look back', '3')],
+            routes: [page(Routes.lookBack, (state) => screens.lookBack())],
           ),
           StatefulShellBranch(
-            routes: [placeholder(Routes.lines, 'Lines', '3')],
+            routes: [page(Routes.lines, (state) => screens.lines())],
           ),
           StatefulShellBranch(
-            routes: [tab(Routes.settings, const SettingsScreen())],
+            routes: [page(Routes.settings, (state) => screens.settings())],
           ),
         ],
       ),
-      tab(Routes.about, AboutScreen(debugMenuEnabled: debugMenuEnabled)),
+      page(Routes.about, (state) => screens.about()),
+      page('/day', (state) => screens.day(state)),
       if (debugMenuEnabled)
-        tab(Routes.debug, DebugScreen(viewModel: debugViewModel)),
-      GoRoute(
-        path: Routes.firstRun,
-        builder: (context, state) => FirstRunScreen(
+        page(Routes.debug, (state) => DebugScreen(viewModel: debugViewModel)),
+      page(
+        Routes.firstRun,
+        (state) => FirstRunScreen(
           createViewModel: () =>
               FirstRunViewModel(settings: dependencies.settings),
         ),
       ),
-      GoRoute(
-        path: Routes.morning,
-        builder: (context, state) => MorningScreen(
+      page(
+        Routes.morning,
+        (state) => MorningScreen(
           createViewModel: () => MorningViewModel(
             clock: dependencies.clock,
             days: dependencies.days,
@@ -96,9 +93,9 @@ GoRouter buildRouter({
           ),
         ),
       ),
-      GoRoute(
-        path: Routes.evening,
-        builder: (context, state) => Theme(
+      page(
+        Routes.evening,
+        (state) => Theme(
           data: eveningTheme,
           child: EveningScreen(
             createViewModel: () => EveningViewModel(
@@ -109,8 +106,7 @@ GoRouter buildRouter({
           ),
         ),
       ),
-      placeholder(Routes.breath, 'One slow breath', '3'),
-      placeholder(Routes.steady, 'Steady', '3'),
+      ...steadyRoutes(dependencies),
     ],
   );
 }

@@ -16,6 +16,7 @@ class AppSettings {
     this.useMyLines = true,
     this.firstRunDone = false,
     this.firstName,
+    this.backgroundSound = false,
   });
 
   final int morningMinutes;
@@ -29,26 +30,38 @@ class AppSettings {
   final bool firstRunDone;
   final String? firstName;
 
+  /// Focus session sound; the prototype plays nothing.
+  final bool backgroundSound;
+
   List<Feeling> get visibleFeelings => [
     for (final feeling in Feeling.values)
       if (!hiddenFeelings.contains(feeling)) feeling,
   ];
 
-  /// What the first run asks for.
-  AppSettings afterFirstRun({
-    required int morningMinutes,
-    required int eveningMinutes,
+  /// A copy with the given values changed. A null leaves a value as it is.
+  AppSettings copyWith({
+    int? morningMinutes,
+    int? eveningMinutes,
+    bool? morningReminderOn,
+    bool? eveningReminderOn,
+    bool? haptics,
+    ReducedMotion? reducedMotion,
+    Set<Feeling>? hiddenFeelings,
+    bool? useMyLines,
+    bool? firstRunDone,
     String? firstName,
+    bool? backgroundSound,
   }) => AppSettings(
-    morningMinutes: morningMinutes,
-    eveningMinutes: eveningMinutes,
-    morningReminderOn: morningReminderOn,
-    eveningReminderOn: eveningReminderOn,
-    haptics: haptics,
-    reducedMotion: reducedMotion,
-    hiddenFeelings: hiddenFeelings,
-    useMyLines: useMyLines,
-    firstRunDone: true,
-    firstName: firstName,
+    morningMinutes: morningMinutes ?? this.morningMinutes,
+    eveningMinutes: eveningMinutes ?? this.eveningMinutes,
+    morningReminderOn: morningReminderOn ?? this.morningReminderOn,
+    eveningReminderOn: eveningReminderOn ?? this.eveningReminderOn,
+    haptics: haptics ?? this.haptics,
+    reducedMotion: reducedMotion ?? this.reducedMotion,
+    hiddenFeelings: hiddenFeelings ?? this.hiddenFeelings,
+    useMyLines: useMyLines ?? this.useMyLines,
+    firstRunDone: firstRunDone ?? this.firstRunDone,
+    firstName: firstName ?? this.firstName,
+    backgroundSound: backgroundSound ?? this.backgroundSound,
   );
 }

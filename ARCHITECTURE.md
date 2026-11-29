@@ -32,6 +32,11 @@ start and write to the database before updating what they hold.
 `lib/data/services/database.g.dart` is generated; it is exempt from the
 400-line rule and is not edited by hand. Android backup is switched off.
 
+## Phone features
+
+Haptics, links and sharing go through services. Keeping the screen on is a
+small method channel handled in `MainActivity`.
+
 ## Time
 
 All time-of-day logic reads the time from `ClockService`, so the debug menu can

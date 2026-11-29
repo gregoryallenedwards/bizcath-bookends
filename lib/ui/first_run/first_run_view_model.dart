@@ -45,9 +45,10 @@ class FirstRunViewModel extends ChangeNotifier {
   Future<void> finish() {
     final name = _firstName.trim();
     return _settings.save(
-      _settings.current.afterFirstRun(
+      _settings.current.copyWith(
         morningMinutes: _morningMinutes,
         eveningMinutes: _eveningMinutes,
+        firstRunDone: true,
         firstName: name.isEmpty ? null : name,
       ),
     );

@@ -1,0 +1,149 @@
+// Copyright the BizCath contributors.
+import 'dart:io';
+
+import 'package:bookends/app/app.dart';
+import 'package:bookends/domain/models/app_settings.dart';
+import 'package:bookends/ui/debug/sample_data.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../support.dart';
+
+void main() {
+  Future<void> tap(WidgetTester tester, String text) async {
+    final finder = find.text(text);
+    if (finder.evaluate().isEmpty) {
+      // It may be above or below: go to the top, then look downwards.
+      final list = find.byType(Scrollable).first;
+      await tester.drag(list, const Offset(0, 20000));
+      await tester.pump(const Duration(seconds: 1));
+      if (finder.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(finder, 150, scrollable: list);
+      }
+    }
+    await tester.ensureVisible(finder.last);
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(finder.last);
+    // Breathing screens never settle, so wait a fixed time.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+  }
+
+  Future<void> back(WidgetTester tester) async {
+    await tester.pageBack();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+  }
+
+  Future<TestApp> start(WidgetTester tester) async {
+    final cache = Directory.systemTemp.createTempSync('bookends');
+    addTearDown(() => cache.deleteSync(recursive: true));
+    final app = TestApp(now: DateTime(2026, 11, 26, 10), cache: cache);
+    await tester.runAsync(() async {
+      await app.deps.load();
+      await app.deps.settings.save(const AppSettings(firstRunDone: true));
+      await seedSampleDays(app.deps.days, DateTime(2026, 11, 26));
+    });
+    await tester.pumpWidget(BookendsApp(dependencies: app.deps));
+    await tester.pumpAndSettle();
+    return app;
+  }
+
+  Future<void> quit(WidgetTester tester, TestApp app) async {
+    await tester.pumpWidget(const SizedBox());
+    await tester.runAsync(app.deps.close);
+  }
+
+  Future<void> visitEverything(WidgetTester tester, TestApp app) async {
+    await tap(tester, 'Steady');
+    await tap(tester, 'Breathe');
+    expect(find.text('breathe in'), findsOneWidget);
+    await tap(tester, 'Box');
+    await tap(tester, 'Stop');
+    await tap(tester, 'Ground yourself');
+    await tap(tester, 'Next');
+    await back(tester);
+    await tap(tester, 'Refocus');
+    await tap(tester, 'Skip');
+    expect(find.text('What are you coming back to?'), findsOneWidget);
+    await tap(tester, 'Next');
+    expect(find.text('Off you go.'), findsOneWidget);
+    await back(tester);
+    await tap(tester, 'Focus session');
+    await tap(tester, 'Start');
+    app.pass(const Duration(minutes: 26));
+    await tester.pump(const Duration(seconds: 1));
+    await tap(tester, 'Skip');
+    expect(find.text("Nice work. That's done."), findsOneWidget);
+    await tap(tester, 'Back to Today');
+    await tester.pumpAndSettle();
+
+    await tap(tester, 'Look back');
+    await tap(tester, 'Year');
+    await tap(tester, 'Week');
+    await tester.scrollUntilVisible(
+      find.text("What we've noticed"),
+      150,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tap(tester, 'Tuesday 24 November');
+    expect(find.text('Evening'), findsOneWidget);
+    await back(tester);
+
+    await tap(tester, 'Lines');
+    await tap(tester, 'My own');
+    await tap(tester, '+ Write a line of my own');
+    await tester.enterText(find.byType(TextField), 'My own words.');
+    await tap(tester, 'Add');
+    await tester.scrollUntilVisible(
+      find.text('My own words.'),
+      150,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tap(tester, 'Notes');
+    await tap(tester, 'Saved');
+
+    await tap(tester, 'Settings');
+    await tap(tester, 'Feelings');
+    await tap(tester, 'About Bookends');
+    await tap(tester, 'Made by Gregory Allen Edwards');
+    await tap(tester, 'Watch the channel');
+    await tap(tester, 'More free apps');
+    expect(app.links.opened, hasLength(3));
+    await tap(tester, 'Open-source licences');
+    await back(tester);
+    await back(tester);
+  }
+
+  testWidgets('every screen is reachable', (tester) async {
+    final app = await start(tester);
+    await visitEverything(tester, app);
+
+    await tap(tester, 'Delete everything');
+    await tap(tester, 'Continue');
+    await tap(tester, 'Delete');
+    // Removing the exported files is real file work, outside the fake clock.
+    for (var i = 0; i < 5; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome · 1 of 3'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await quit(tester, app);
+  });
+
+  testWidgets('every screen fits at 200% text size', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    final app = await start(tester);
+    await visitEverything(tester, app);
+    expect(tester.takeException(), isNull);
+    await quit(tester, app);
+  });
+}

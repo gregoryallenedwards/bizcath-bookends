@@ -115,6 +115,11 @@ void main() {
     };
     for (final jump in expected.entries) {
       await tap(tester, find.text('Settings').last);
+      await tester.scrollUntilVisible(
+        find.text('About Bookends'),
+        150,
+        scrollable: find.byType(Scrollable).last,
+      );
       await tapText(tester, 'About Bookends');
       await tester.longPress(find.text('Version 1.0.0'));
       await tester.pumpAndSettle();

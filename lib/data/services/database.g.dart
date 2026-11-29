@@ -1748,7 +1748,7 @@ class NotesCompanion extends UpdateCompanion<NoteRow> {
 }
 
 class $SteadySessionsTable extends SteadySessions
-    with TableInfo<$SteadySessionsTable, SteadySession> {
+    with TableInfo<$SteadySessionsTable, SteadyRow> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -1826,7 +1826,7 @@ class $SteadySessionsTable extends SteadySessions
   static const String $name = 'steady_sessions';
   @override
   VerificationContext validateIntegrity(
-    Insertable<SteadySession> instance, {
+    Insertable<SteadyRow> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -1875,9 +1875,9 @@ class $SteadySessionsTable extends SteadySessions
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  SteadySession map(Map<String, dynamic> data, {String? tablePrefix}) {
+  SteadyRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return SteadySession(
+    return SteadyRow(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}id'],
@@ -1907,13 +1907,13 @@ class $SteadySessionsTable extends SteadySessions
   }
 }
 
-class SteadySession extends DataClass implements Insertable<SteadySession> {
+class SteadyRow extends DataClass implements Insertable<SteadyRow> {
   final int id;
   final String kind;
   final int lengthMinutes;
   final DateTime startedAt;
   final bool completed;
-  const SteadySession({
+  const SteadyRow({
     required this.id,
     required this.kind,
     required this.lengthMinutes,
@@ -1941,12 +1941,12 @@ class SteadySession extends DataClass implements Insertable<SteadySession> {
     );
   }
 
-  factory SteadySession.fromJson(
+  factory SteadyRow.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return SteadySession(
+    return SteadyRow(
       id: serializer.fromJson<int>(json['id']),
       kind: serializer.fromJson<String>(json['kind']),
       lengthMinutes: serializer.fromJson<int>(json['lengthMinutes']),
@@ -1966,21 +1966,21 @@ class SteadySession extends DataClass implements Insertable<SteadySession> {
     };
   }
 
-  SteadySession copyWith({
+  SteadyRow copyWith({
     int? id,
     String? kind,
     int? lengthMinutes,
     DateTime? startedAt,
     bool? completed,
-  }) => SteadySession(
+  }) => SteadyRow(
     id: id ?? this.id,
     kind: kind ?? this.kind,
     lengthMinutes: lengthMinutes ?? this.lengthMinutes,
     startedAt: startedAt ?? this.startedAt,
     completed: completed ?? this.completed,
   );
-  SteadySession copyWithCompanion(SteadySessionsCompanion data) {
-    return SteadySession(
+  SteadyRow copyWithCompanion(SteadySessionsCompanion data) {
+    return SteadyRow(
       id: data.id.present ? data.id.value : this.id,
       kind: data.kind.present ? data.kind.value : this.kind,
       lengthMinutes: data.lengthMinutes.present
@@ -1993,7 +1993,7 @@ class SteadySession extends DataClass implements Insertable<SteadySession> {
 
   @override
   String toString() {
-    return (StringBuffer('SteadySession(')
+    return (StringBuffer('SteadyRow(')
           ..write('id: $id, ')
           ..write('kind: $kind, ')
           ..write('lengthMinutes: $lengthMinutes, ')
@@ -2009,7 +2009,7 @@ class SteadySession extends DataClass implements Insertable<SteadySession> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is SteadySession &&
+      (other is SteadyRow &&
           other.id == this.id &&
           other.kind == this.kind &&
           other.lengthMinutes == this.lengthMinutes &&
@@ -2017,7 +2017,7 @@ class SteadySession extends DataClass implements Insertable<SteadySession> {
           other.completed == this.completed);
 }
 
-class SteadySessionsCompanion extends UpdateCompanion<SteadySession> {
+class SteadySessionsCompanion extends UpdateCompanion<SteadyRow> {
   final Value<int> id;
   final Value<String> kind;
   final Value<int> lengthMinutes;
@@ -2040,7 +2040,7 @@ class SteadySessionsCompanion extends UpdateCompanion<SteadySession> {
        lengthMinutes = Value(lengthMinutes),
        startedAt = Value(startedAt),
        completed = Value(completed);
-  static Insertable<SteadySession> custom({
+  static Insertable<SteadyRow> custom({
     Expression<int>? id,
     Expression<String>? kind,
     Expression<int>? lengthMinutes,
@@ -2246,6 +2246,21 @@ class $SettingsRowsTable extends SettingsRows
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _backgroundSoundMeta = const VerificationMeta(
+    'backgroundSound',
+  );
+  @override
+  late final GeneratedColumn<bool> backgroundSound = GeneratedColumn<bool>(
+    'background_sound',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("background_sound" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2259,6 +2274,7 @@ class $SettingsRowsTable extends SettingsRows
     useMyLines,
     firstRunDone,
     firstName,
+    backgroundSound,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2377,6 +2393,15 @@ class $SettingsRowsTable extends SettingsRows
         firstName.isAcceptableOrUnknown(data['first_name']!, _firstNameMeta),
       );
     }
+    if (data.containsKey('background_sound')) {
+      context.handle(
+        _backgroundSoundMeta,
+        backgroundSound.isAcceptableOrUnknown(
+          data['background_sound']!,
+          _backgroundSoundMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -2430,6 +2455,10 @@ class $SettingsRowsTable extends SettingsRows
         DriftSqlType.string,
         data['${effectivePrefix}first_name'],
       ),
+      backgroundSound: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}background_sound'],
+      )!,
     );
   }
 
@@ -2453,6 +2482,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
   final bool useMyLines;
   final bool firstRunDone;
   final String? firstName;
+  final bool backgroundSound;
   const SettingsRow({
     required this.id,
     required this.morningMinutes,
@@ -2465,6 +2495,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     required this.useMyLines,
     required this.firstRunDone,
     this.firstName,
+    required this.backgroundSound,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2482,6 +2513,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     if (!nullToAbsent || firstName != null) {
       map['first_name'] = Variable<String>(firstName);
     }
+    map['background_sound'] = Variable<bool>(backgroundSound);
     return map;
   }
 
@@ -2500,6 +2532,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       firstName: firstName == null && nullToAbsent
           ? const Value.absent()
           : Value(firstName),
+      backgroundSound: Value(backgroundSound),
     );
   }
 
@@ -2520,6 +2553,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       useMyLines: serializer.fromJson<bool>(json['useMyLines']),
       firstRunDone: serializer.fromJson<bool>(json['firstRunDone']),
       firstName: serializer.fromJson<String?>(json['firstName']),
+      backgroundSound: serializer.fromJson<bool>(json['backgroundSound']),
     );
   }
   @override
@@ -2537,6 +2571,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       'useMyLines': serializer.toJson<bool>(useMyLines),
       'firstRunDone': serializer.toJson<bool>(firstRunDone),
       'firstName': serializer.toJson<String?>(firstName),
+      'backgroundSound': serializer.toJson<bool>(backgroundSound),
     };
   }
 
@@ -2552,6 +2587,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     bool? useMyLines,
     bool? firstRunDone,
     Value<String?> firstName = const Value.absent(),
+    bool? backgroundSound,
   }) => SettingsRow(
     id: id ?? this.id,
     morningMinutes: morningMinutes ?? this.morningMinutes,
@@ -2564,6 +2600,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     useMyLines: useMyLines ?? this.useMyLines,
     firstRunDone: firstRunDone ?? this.firstRunDone,
     firstName: firstName.present ? firstName.value : this.firstName,
+    backgroundSound: backgroundSound ?? this.backgroundSound,
   );
   SettingsRow copyWithCompanion(SettingsRowsCompanion data) {
     return SettingsRow(
@@ -2594,6 +2631,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           ? data.firstRunDone.value
           : this.firstRunDone,
       firstName: data.firstName.present ? data.firstName.value : this.firstName,
+      backgroundSound: data.backgroundSound.present
+          ? data.backgroundSound.value
+          : this.backgroundSound,
     );
   }
 
@@ -2610,7 +2650,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           ..write('hiddenFeelings: $hiddenFeelings, ')
           ..write('useMyLines: $useMyLines, ')
           ..write('firstRunDone: $firstRunDone, ')
-          ..write('firstName: $firstName')
+          ..write('firstName: $firstName, ')
+          ..write('backgroundSound: $backgroundSound')
           ..write(')'))
         .toString();
   }
@@ -2628,6 +2669,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     useMyLines,
     firstRunDone,
     firstName,
+    backgroundSound,
   );
   @override
   bool operator ==(Object other) =>
@@ -2643,7 +2685,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           other.hiddenFeelings == this.hiddenFeelings &&
           other.useMyLines == this.useMyLines &&
           other.firstRunDone == this.firstRunDone &&
-          other.firstName == this.firstName);
+          other.firstName == this.firstName &&
+          other.backgroundSound == this.backgroundSound);
 }
 
 class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
@@ -2658,6 +2701,7 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
   final Value<bool> useMyLines;
   final Value<bool> firstRunDone;
   final Value<String?> firstName;
+  final Value<bool> backgroundSound;
   const SettingsRowsCompanion({
     this.id = const Value.absent(),
     this.morningMinutes = const Value.absent(),
@@ -2670,6 +2714,7 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
     this.useMyLines = const Value.absent(),
     this.firstRunDone = const Value.absent(),
     this.firstName = const Value.absent(),
+    this.backgroundSound = const Value.absent(),
   });
   SettingsRowsCompanion.insert({
     this.id = const Value.absent(),
@@ -2683,6 +2728,7 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
     required bool useMyLines,
     required bool firstRunDone,
     this.firstName = const Value.absent(),
+    this.backgroundSound = const Value.absent(),
   }) : morningMinutes = Value(morningMinutes),
        eveningMinutes = Value(eveningMinutes),
        morningReminderOn = Value(morningReminderOn),
@@ -2704,6 +2750,7 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
     Expression<bool>? useMyLines,
     Expression<bool>? firstRunDone,
     Expression<String>? firstName,
+    Expression<bool>? backgroundSound,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -2717,6 +2764,7 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
       if (useMyLines != null) 'use_my_lines': useMyLines,
       if (firstRunDone != null) 'first_run_done': firstRunDone,
       if (firstName != null) 'first_name': firstName,
+      if (backgroundSound != null) 'background_sound': backgroundSound,
     });
   }
 
@@ -2732,6 +2780,7 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
     Value<bool>? useMyLines,
     Value<bool>? firstRunDone,
     Value<String?>? firstName,
+    Value<bool>? backgroundSound,
   }) {
     return SettingsRowsCompanion(
       id: id ?? this.id,
@@ -2745,6 +2794,7 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
       useMyLines: useMyLines ?? this.useMyLines,
       firstRunDone: firstRunDone ?? this.firstRunDone,
       firstName: firstName ?? this.firstName,
+      backgroundSound: backgroundSound ?? this.backgroundSound,
     );
   }
 
@@ -2784,6 +2834,9 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
     if (firstName.present) {
       map['first_name'] = Variable<String>(firstName.value);
     }
+    if (backgroundSound.present) {
+      map['background_sound'] = Variable<bool>(backgroundSound.value);
+    }
     return map;
   }
 
@@ -2800,7 +2853,8 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
           ..write('hiddenFeelings: $hiddenFeelings, ')
           ..write('useMyLines: $useMyLines, ')
           ..write('firstRunDone: $firstRunDone, ')
-          ..write('firstName: $firstName')
+          ..write('firstName: $firstName, ')
+          ..write('backgroundSound: $backgroundSound')
           ..write(')'))
         .toString();
   }
@@ -3791,17 +3845,17 @@ class $$SteadySessionsTableTableManager
         RootTableManager<
           _$AppDatabase,
           $SteadySessionsTable,
-          SteadySession,
+          SteadyRow,
           $$SteadySessionsTableFilterComposer,
           $$SteadySessionsTableOrderingComposer,
           $$SteadySessionsTableAnnotationComposer,
           $$SteadySessionsTableCreateCompanionBuilder,
           $$SteadySessionsTableUpdateCompanionBuilder,
           (
-            SteadySession,
-            BaseReferences<_$AppDatabase, $SteadySessionsTable, SteadySession>,
+            SteadyRow,
+            BaseReferences<_$AppDatabase, $SteadySessionsTable, SteadyRow>,
           ),
-          SteadySession,
+          SteadyRow,
           PrefetchHooks Function()
         > {
   $$SteadySessionsTableTableManager(
@@ -3848,11 +3902,11 @@ class $$SteadySessionsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$SteadySessionsTable, SteadySession>(table),
+                  e.readTable<$SteadySessionsTable, SteadyRow>(table),
                   BaseReferences<
                     _$AppDatabase,
                     $SteadySessionsTable,
-                    SteadySession
+                    SteadyRow
                   >(db, table, e),
                 ),
               )
@@ -3866,17 +3920,17 @@ typedef $$SteadySessionsTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $SteadySessionsTable,
-      SteadySession,
+      SteadyRow,
       $$SteadySessionsTableFilterComposer,
       $$SteadySessionsTableOrderingComposer,
       $$SteadySessionsTableAnnotationComposer,
       $$SteadySessionsTableCreateCompanionBuilder,
       $$SteadySessionsTableUpdateCompanionBuilder,
       (
-        SteadySession,
-        BaseReferences<_$AppDatabase, $SteadySessionsTable, SteadySession>,
+        SteadyRow,
+        BaseReferences<_$AppDatabase, $SteadySessionsTable, SteadyRow>,
       ),
-      SteadySession,
+      SteadyRow,
       PrefetchHooks Function()
     >;
 typedef $$SettingsRowsTableCreateCompanionBuilder =
@@ -3892,6 +3946,7 @@ typedef $$SettingsRowsTableCreateCompanionBuilder =
       required bool useMyLines,
       required bool firstRunDone,
       Value<String?> firstName,
+      Value<bool> backgroundSound,
     });
 typedef $$SettingsRowsTableUpdateCompanionBuilder =
     SettingsRowsCompanion Function({
@@ -3906,6 +3961,7 @@ typedef $$SettingsRowsTableUpdateCompanionBuilder =
       Value<bool> useMyLines,
       Value<bool> firstRunDone,
       Value<String?> firstName,
+      Value<bool> backgroundSound,
     });
 
 class $$SettingsRowsTableFilterComposer
@@ -3969,6 +4025,11 @@ class $$SettingsRowsTableFilterComposer
 
   ColumnFilters<String> get firstName => $composableBuilder(
     column: $table.firstName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get backgroundSound => $composableBuilder(
+    column: $table.backgroundSound,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -4036,6 +4097,11 @@ class $$SettingsRowsTableOrderingComposer
     column: $table.firstName,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get backgroundSound => $composableBuilder(
+    column: $table.backgroundSound,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SettingsRowsTableAnnotationComposer
@@ -4095,6 +4161,11 @@ class $$SettingsRowsTableAnnotationComposer
 
   GeneratedColumn<String> get firstName =>
       $composableBuilder(column: $table.firstName, builder: (column) => column);
+
+  GeneratedColumn<bool> get backgroundSound => $composableBuilder(
+    column: $table.backgroundSound,
+    builder: (column) => column,
+  );
 }
 
 class $$SettingsRowsTableTableManager
@@ -4139,6 +4210,7 @@ class $$SettingsRowsTableTableManager
                 Value<bool> useMyLines = const Value.absent(),
                 Value<bool> firstRunDone = const Value.absent(),
                 Value<String?> firstName = const Value.absent(),
+                Value<bool> backgroundSound = const Value.absent(),
               }) => SettingsRowsCompanion(
                 id: id,
                 morningMinutes: morningMinutes,
@@ -4151,6 +4223,7 @@ class $$SettingsRowsTableTableManager
                 useMyLines: useMyLines,
                 firstRunDone: firstRunDone,
                 firstName: firstName,
+                backgroundSound: backgroundSound,
               ),
           createCompanionCallback:
               ({
@@ -4165,6 +4238,7 @@ class $$SettingsRowsTableTableManager
                 required bool useMyLines,
                 required bool firstRunDone,
                 Value<String?> firstName = const Value.absent(),
+                Value<bool> backgroundSound = const Value.absent(),
               }) => SettingsRowsCompanion.insert(
                 id: id,
                 morningMinutes: morningMinutes,
@@ -4177,6 +4251,7 @@ class $$SettingsRowsTableTableManager
                 useMyLines: useMyLines,
                 firstRunDone: firstRunDone,
                 firstName: firstName,
+                backgroundSound: backgroundSound,
               ),
           withReferenceMapper: (p0) => p0
               .map(

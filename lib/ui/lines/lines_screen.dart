@@ -1,0 +1,122 @@
+// Copyright the BizCath contributors.
+import 'package:flutter/material.dart';
+
+import '../../domain/models/line.dart';
+import '../../domain/models/note.dart';
+import '../common/date_labels.dart';
+import 'lines_view_model.dart';
+import 'write_line_dialog.dart';
+
+class LinesScreen extends StatefulWidget {
+  const LinesScreen({super.key, required this.createViewModel});
+
+  final LinesViewModel Function() createViewModel;
+
+  @override
+  State<LinesScreen> createState() => _LinesScreenState();
+}
+
+class _LinesScreenState extends State<LinesScreen> {
+  late final LinesViewModel _viewModel = widget.createViewModel();
+
+  @override
+  void dispose() {
+    _viewModel.dispose();
+    super.dispose();
+  }
+
+  Future<void> _write() async {
+    final text = await showDialog<String>(
+      context: context,
+      builder: (context) => const WriteLineDialog(),
+    );
+    if (text != null) await _viewModel.addOwn(text);
+  }
+
+  Widget _line(Line line) => ListTile(
+    title: Text(line.text),
+    subtitle: Text(line.attribution),
+    trailing: IconButton(
+      tooltip: line.favourite ? 'Remove from saved' : 'Save',
+      icon: Icon(line.favourite ? Icons.favorite : Icons.favorite_border),
+      onPressed: () => _viewModel.toggleSave(line),
+    ),
+    onLongPress: () => _viewModel.share(line),
+  );
+
+  Widget _empty(String text) =>
+      Padding(padding: const EdgeInsets.all(16), child: Text(text));
+
+  List<Widget> _content(BuildContext context) => switch (_viewModel.tab) {
+    LinesTab.saved => [
+      if (_viewModel.saved.isEmpty) _empty('Lines you save appear here.'),
+      for (final line in _viewModel.saved) _line(line),
+    ],
+    LinesTab.own => [
+      SwitchListTile(
+        title: const Text('Let Toast use my lines some mornings'),
+        value: _viewModel.useMyLines,
+        onChanged: _viewModel.setUseMyLines,
+      ),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: OutlinedButton(
+          onPressed: _write,
+          child: const Text('+ Write a line of my own'),
+        ),
+      ),
+      for (final line in _viewModel.own) _line(line),
+    ],
+    LinesTab.notes => [
+      if (_viewModel.notes.isEmpty)
+        _empty('Notes between Toast and Cocoa appear here.'),
+      for (final day in _viewModel.notes.entries) ...[
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          child: Text(
+            dateLabel(day.key),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
+        for (final note in day.value)
+          ListTile(
+            title: Text(note.text),
+            subtitle: Text(
+              note.from == NoteAuthor.toast
+                  ? 'Toast to Cocoa'
+                  : 'Cocoa to Toast',
+            ),
+          ),
+      ],
+    ],
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Lines')),
+      body: ListenableBuilder(
+        listenable: _viewModel,
+        builder: (context, _) => ListView(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Wrap(
+                spacing: 8,
+                children: [
+                  for (final tab in LinesTab.values)
+                    ChoiceChip(
+                      label: Text(tab.label),
+                      selected: _viewModel.tab == tab,
+                      onSelected: (_) => _viewModel.setTab(tab),
+                    ),
+                ],
+              ),
+            ),
+            ..._content(context),
+          ],
+        ),
+      ),
+    );
+  }
+}

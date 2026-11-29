@@ -25,6 +25,8 @@ const _months = [
   'December',
 ];
 
+String monthName(int month) => _months[month - 1];
+
 /// 24-hour time, for example "07:42".
 String timeLabel(DateTime time) =>
     '${time.hour.toString().padLeft(2, '0')}:'
