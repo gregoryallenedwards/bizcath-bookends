@@ -90,6 +90,7 @@ GoRouter buildRouter({
             days: dependencies.days,
             lines: dependencies.lines,
             settings: dependencies.settings,
+            reminders: dependencies.reminders,
           ),
         ),
       ),

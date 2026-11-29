@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright the BizCath contributors. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Need a moment?"
+        android:textColor="@color/widget_ink"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/widget_breathe"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:layout_weight="1"
+        android:background="@drawable/widget_button"
+        android:gravity="center"
+        android:text="Breathe · 1 min"
+        android:textColor="@color/widget_ink"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/widget_ground"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:layout_weight="1"
+        android:background="@drawable/widget_button"
+        android:gravity="center"
+        android:text="Ground · 3 min"
+        android:textColor="@color/widget_ink"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/widget_refocus"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:layout_weight="1"
+        android:background="@drawable/widget_button"
+        android:gravity="center"
+        android:text="Refocus · 3 min"
+        android:textColor="@color/widget_ink"
+        android:textSize="13sp" />
+</LinearLayout>

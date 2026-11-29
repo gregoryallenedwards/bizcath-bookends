@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
+import '../../data/repositories/reminder_repository.dart' show ReminderKind;
 import '../../domain/models/today_state.dart';
 import '../common/date_labels.dart';
 import 'debug_view_model.dart';
@@ -84,6 +85,20 @@ class DebugScreen extends StatelessWidget {
             OutlinedButton(
               onPressed: viewModel.isOverridden ? viewModel.useRealClock : null,
               child: const Text('Use the real clock'),
+            ),
+            const SizedBox(height: 16),
+            const Text('Reminders and widgets'),
+            OutlinedButton(
+              onPressed: () => viewModel.fireReminder(ReminderKind.morning),
+              child: const Text('Fire the morning notification'),
+            ),
+            OutlinedButton(
+              onPressed: () => viewModel.fireReminder(ReminderKind.evening),
+              child: const Text('Fire the evening notification'),
+            ),
+            OutlinedButton(
+              onPressed: viewModel.refreshWidgets,
+              child: const Text('Refresh the widgets'),
             ),
             const SizedBox(height: 16),
             const Text('Data'),

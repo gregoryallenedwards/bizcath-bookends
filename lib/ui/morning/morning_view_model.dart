@@ -5,6 +5,7 @@ import '../../app/day_clock.dart';
 import '../../data/repositories/clock_repository.dart';
 import '../../data/repositories/day_repository.dart';
 import '../../data/repositories/line_repository.dart';
+import '../../data/repositories/reminder_repository.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../domain/content/suggestions.dart';
 import '../../domain/content/words.dart';
@@ -25,6 +26,7 @@ class MorningViewModel extends ChangeNotifier {
     required this._days,
     required this._lines,
     required this._settings,
+    required this._reminders,
   }) : date = dayDateOf(_clock.now()) {
     _lines.addListener(notifyListeners);
   }
@@ -33,6 +35,7 @@ class MorningViewModel extends ChangeNotifier {
   final DayRepository _days;
   final LineRepository _lines;
   final SettingsRepository _settings;
+  final ReminderRepository _reminders;
 
   /// The day this morning belongs to, fixed when the flow opens.
   final DateTime date;
@@ -139,6 +142,7 @@ class MorningViewModel extends ChangeNotifier {
     _saving = true;
     notifyListeners();
     final chosen = goal;
+    final firstEver = !_days.all.any((day) => day.morningDone);
     await _days.save(
       DayRecord(
         date: date,
@@ -165,6 +169,8 @@ class MorningViewModel extends ChangeNotifier {
         ),
       ),
     );
+    // Asked once there has been a morning, not before.
+    if (firstEver) await _reminders.requestPermission();
   }
 
   void _choose(GoalChoice choice) {

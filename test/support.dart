@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:bookends/app/dependencies.dart';
@@ -7,6 +9,7 @@ import 'package:bookends/data/services/database.dart';
 import 'package:bookends/data/services/export_service.dart';
 import 'package:bookends/data/services/haptic_service.dart';
 import 'package:bookends/data/services/link_service.dart';
+import 'package:bookends/data/services/platform_service.dart';
 import 'package:bookends/data/services/screen_service.dart';
 import 'package:bookends/data/services/share_service.dart';
 import 'package:drift/drift.dart';
@@ -47,6 +50,55 @@ class FakeLinkService implements LinkService {
   }
 }
 
+class FakePlatformService implements PlatformService {
+  final requested = StreamController<String>.broadcast();
+  String? launchRoute;
+  (int?, int?) reminders = (null, null);
+  int permissionAsks = 0;
+  final List<String> fired = [];
+
+  /// Null when no focus notification is showing.
+  (Duration, bool)? focus;
+  List<Map<String, dynamic>> widgets = [];
+  int refreshes = 0;
+
+  @override
+  Stream<String> get routes => requested.stream;
+
+  @override
+  Future<String?> takeRoute() async {
+    final route = launchRoute;
+    launchRoute = null;
+    return route;
+  }
+
+  @override
+  Future<void> scheduleReminders({
+    int? morningMinutes,
+    int? eveningMinutes,
+  }) async => reminders = (morningMinutes, eveningMinutes);
+
+  @override
+  Future<void> requestNotifications() async => permissionAsks++;
+
+  @override
+  Future<void> fireReminder(String kind) async => fired.add(kind);
+
+  @override
+  Future<void> showFocus(Duration left, {required bool paused}) async =>
+      focus = (left, paused);
+
+  @override
+  Future<void> hideFocus() async => focus = null;
+
+  @override
+  Future<void> publishWidgets(String entries) async =>
+      widgets = (jsonDecode(entries) as List).cast<Map<String, dynamic>>();
+
+  @override
+  Future<void> refreshWidgets() async => refreshes++;
+}
+
 /// An app on an in-memory database with a clock the test sets.
 class TestApp {
   TestApp({DateTime? now, QueryExecutor? executor, Directory? cache})
@@ -62,6 +114,7 @@ class TestApp {
       hapticService: haptics,
       screenService: screen,
       linkService: links,
+      platformService: platform,
     );
   }
 
@@ -70,6 +123,7 @@ class TestApp {
   final FakeHapticService haptics = FakeHapticService();
   final FakeScreenService screen = FakeScreenService();
   final FakeLinkService links = FakeLinkService();
+  final FakePlatformService platform = FakePlatformService();
   late final Dependencies deps;
 
   void pass(Duration duration) => time = time.add(duration);

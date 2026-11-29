@@ -1,4 +1,5 @@
 // Copyright the BizCath contributors.
+import 'package:bookends/data/repositories/reminder_repository.dart';
 import 'package:bookends/domain/models/today_state.dart';
 import 'package:bookends/ui/debug/debug_view_model.dart';
 import 'package:bookends/ui/today/today_view_model.dart';
@@ -16,6 +17,8 @@ void main() {
         days: app.deps.days,
         settings: app.deps.settings,
         data: app.deps.data,
+        reminders: app.deps.reminders,
+        widgets: app.deps.widgets,
       );
       final today = TodayViewModel(
         clock: app.deps.clock,
@@ -36,6 +39,10 @@ void main() {
       expect(today.state, TodayState.beforeMorning);
       debug.useRealClock();
       expect(debug.now, app.time);
+      await debug.fireReminder(ReminderKind.evening);
+      await debug.refreshWidgets();
+      expect(app.platform.fired, ['evening']);
+      expect(app.platform.refreshes, 1);
       await debug.clearAll();
       expect(today.daysShownUp, 0);
     });
