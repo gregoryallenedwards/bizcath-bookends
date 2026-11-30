@@ -32,3 +32,16 @@
 - One branch and one pull request per milestone. The owner merges.
 - Ask the owner before anything a new commit cannot undo: force-pushes,
   deleting branches, merging, publishing or spending money.
+
+## Standing order: marketing evidence (owner, 2026-11-08)
+
+This is a standing instruction, not a task and not a source of work. It does not authorize product changes, releases, publication, or contacting anyone.
+
+When you add or materially change a user-visible feature, or finish something whose value cannot be shown by a commit alone (it needs a screenshot or recording to be understood), do this before closing the work:
+
+1. Ask the owner, in the session, for permission to capture images or video of it. Do not capture anything without a clear yes.
+2. If the owner agrees, capture from a real running build using synthetic demonstration data only. Keep secrets, personal, customer, account or production records, private repository names, notifications and unrelated desktop content out of every capture. Do not present mockups, simulations or edited composites as product footage; label them if they are used at all.
+3. Append an entry to `docs/MARKETING_REPORT.md` (create it if missing) with: the date; the feature; the commits, files, tests or builds involved; what you directly verified, how, and in which environment; known limitations and platforms not covered; and for each capture its path, whether it is current and publishable, whether it is genuine product footage, and the app build or version it came from.
+4. If the owner declines or defers, record "capture declined" or "capture deferred" in the entry. Do not ask again for the same feature unless asked.
+5. Never publish, post or contact anyone for marketing from this repository's work. The `marketing-pr` repository collects these reports for editorial planning.
+
