@@ -40,16 +40,21 @@ List<Widget> howNowStep(EveningViewModel viewModel) {
 
 /// Screen I.
 List<Widget> theDayStep(EveningViewModel viewModel) {
-  final goal = viewModel.goalInQuestion;
+  final goal = viewModel.goal;
   return [
     CharacterSays(
       character: Character.cocoa,
       words: goal == null
           ? 'One good thing from today?'
-          : 'Toast passed me your $goal. How did it go?',
+          : 'Toast passed this on from this morning:',
     ),
     _gap,
     if (goal != null) ...[
+      Card(
+        child: Padding(padding: const EdgeInsets.all(16), child: Text(goal)),
+      ),
+      const Text('How did it go?'),
+      const SizedBox(height: 8),
       Wrap(
         spacing: 8,
         children: [

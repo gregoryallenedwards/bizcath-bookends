@@ -87,6 +87,7 @@ Map<String, Object?> exportDocument({
     'hiddenFeelings': [for (final f in settings.hiddenFeelings) f.label],
     'useMyLines': settings.useMyLines,
     'backgroundSound': settings.backgroundSound,
+    'widgetFeelingAndGoal': settings.widgetFeelingAndGoal,
     'firstRunDone': settings.firstRunDone,
     'firstName': settings.firstName,
   },

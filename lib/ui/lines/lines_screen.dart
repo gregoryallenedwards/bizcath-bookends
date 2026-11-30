@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../domain/models/line.dart';
 import '../../domain/models/note.dart';
 import '../common/date_labels.dart';
+import 'line_actions.dart';
 import 'lines_view_model.dart';
 import 'write_line_dialog.dart';
 
@@ -41,6 +42,9 @@ class _LinesScreenState extends State<LinesScreen> {
       icon: Icon(line.favourite ? Icons.favorite : Icons.favorite_border),
       onPressed: () => _viewModel.toggleSave(line),
     ),
+    onTap: line.source == LineSource.own
+        ? () => showOwnLineActions(context, _viewModel, line)
+        : null,
     onLongPress: () => _viewModel.share(line),
   );
 

@@ -14,6 +14,11 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private var system: MethodChannel? = null
+    private var inFront = false
+
+    /** The running focus session: when it ends, or what is left if paused. */
+    private var focusEndsAt: Long? = null
+    private var focusHeld: Long? = null
 
     /** The screen a reminder or widget asked for, until Dart takes it. */
     private var pendingRoute: String? = null
@@ -26,6 +31,29 @@ class MainActivity : FlutterActivity() {
             pendingRoute = intent.getStringExtra(EXTRA_ROUTE)
         }
         super.onCreate(savedInstanceState)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        inFront = true
+    }
+
+    override fun onPause() {
+        inFront = false
+        super.onPause()
+    }
+
+    /** Notifications were just allowed: show the one a running session wants. */
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (grantResults.firstOrNull() != PackageManager.PERMISSION_GRANTED) return
+        val held = focusHeld
+        val left = held ?: focusEndsAt?.minus(System.currentTimeMillis()) ?: return
+        if (left > 0) FocusNotification.show(this, left, held != null)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -67,15 +95,23 @@ class MainActivity : FlutterActivity() {
                 this,
                 call.argument<Int>("morningMinutes"),
                 call.argument<Int>("eveningMinutes"),
+                call.argument<String>("morningDoneOn"),
+                call.argument<String>("eveningDoneOn"),
             )
             "requestNotifications" -> requestNotifications()
             "fireReminder" -> Reminders.show(this, call.arguments as String)
-            "showFocus" -> FocusNotification.show(
-                this,
+            "showFocus" -> showFocus(
                 call.argument<Number>("millisLeft")!!.toLong(),
                 call.argument<Boolean>("paused") == true,
             )
-            "hideFocus" -> FocusNotification.hide(this)
+            "finishFocus" -> {
+                forgetFocus()
+                FocusNotification.finish(this, inFront)
+            }
+            "hideFocus" -> {
+                forgetFocus()
+                FocusNotification.hide(this)
+            }
             "publishWidgets" -> Widgets.publish(this, call.arguments as String)
             "refreshWidgets" -> Widgets.refresh(this)
             else -> {
@@ -84,6 +120,17 @@ class MainActivity : FlutterActivity() {
             }
         }
         result.success(null)
+    }
+
+    private fun showFocus(millisLeft: Long, paused: Boolean) {
+        focusHeld = if (paused) millisLeft else null
+        focusEndsAt = System.currentTimeMillis() + millisLeft
+        FocusNotification.show(this, millisLeft, paused)
+    }
+
+    private fun forgetFocus() {
+        focusHeld = null
+        focusEndsAt = null
     }
 
     private fun requestNotifications() {

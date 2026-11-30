@@ -2,7 +2,7 @@
 name: bookends
 description: "BizCath Bookends: a daily morning and evening ritual (wireframe prototype)."
 publish_to: 'none'
-version: 1.0.0+5
+version: 1.0.0+6
 
 environment:
   sdk: ^3.13.7

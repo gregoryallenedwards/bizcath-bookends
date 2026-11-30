@@ -43,6 +43,12 @@ Dart decides what the main widget says and from when (`widgetTimeline`), and
 the Android code only shows the entry that is current. Alarms are set again
 after a reboot, an app update, and a change of clock or time zone.
 
+No exact-alarm permission is used: alarms are windowed and may run up to 15
+minutes late (the end of a focus session about 10). Dart tells Android which of
+today's moments are done, and a reminder for a done moment is not shown. A
+focus session has no foreground service; its "Session done" notification is
+scheduled when it starts.
+
 ## Time
 
 All time-of-day logic reads the time from `ClockService`, so the debug menu can

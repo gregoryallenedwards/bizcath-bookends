@@ -16,6 +16,7 @@ class SystemReceiver : BroadcastReceiver() {
             Widgets.refresh(context)
             return
         }
+        if (FocusNotification.onAlarm(context, action)) return
         when (action) {
             Widgets.ACTION_REFRESH -> Widgets.refresh(context)
             Intent.ACTION_BOOT_COMPLETED,

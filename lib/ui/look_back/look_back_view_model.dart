@@ -18,7 +18,7 @@ enum LookBackPeriod {
   final String label;
 }
 
-/// Screen K: the current week, month or year.
+/// Screen K: a week, month or year, back to the first stored day.
 class LookBackViewModel extends ChangeNotifier {
   LookBackViewModel({required this._clock, required this._days}) {
     _clock.addListener(notifyListeners);
@@ -31,29 +31,65 @@ class LookBackViewModel extends ChangeNotifier {
 
   LookBackPeriod get period => _period;
 
+  /// How many periods before the current one is showing.
+  int _back = 0;
+
   DateTime get today => dayDateOf(_clock.now());
 
   String get title => switch (_period) {
-    LookBackPeriod.week => 'This week',
-    LookBackPeriod.month => monthName(today.month),
-    LookBackPeriod.year => '${today.year}',
+    LookBackPeriod.week when _back == 0 => 'This week',
+    LookBackPeriod.week => _weekTitle,
+    LookBackPeriod.month when first.year == today.year => monthName(
+      first.month,
+    ),
+    LookBackPeriod.month => '${monthName(first.month)} ${first.year}',
+    LookBackPeriod.year => '${first.year}',
   };
 
-  DateTime get _first => switch (_period) {
+  /// Short enough to sit between the two buttons: "16–22 November".
+  String get _weekTitle {
+    final last = DateTime(first.year, first.month, first.day + 6);
+    final from = first.month == last.month
+        ? '${first.day}–'
+        : '${first.day} ${monthName(first.month)} – ';
+    final year = last.year == today.year ? '' : ' ${last.year}';
+    return '$from${last.day} ${monthName(last.month)}$year';
+  }
+
+  /// The first date of the period showing.
+  DateTime get first => switch (_period) {
     LookBackPeriod.week => DateTime(
       today.year,
       today.month,
-      today.day - (today.weekday - 1),
+      today.day - (today.weekday - 1) - 7 * _back,
     ),
-    LookBackPeriod.month => DateTime(today.year, today.month),
-    LookBackPeriod.year => DateTime(today.year),
+    LookBackPeriod.month => DateTime(today.year, today.month - _back),
+    LookBackPeriod.year => DateTime(today.year - _back),
   };
 
   DateTime get _afterLast => switch (_period) {
-    LookBackPeriod.week => DateTime(_first.year, _first.month, _first.day + 7),
-    LookBackPeriod.month => DateTime(today.year, today.month + 1),
-    LookBackPeriod.year => DateTime(today.year + 1),
+    LookBackPeriod.week => DateTime(first.year, first.month, first.day + 7),
+    LookBackPeriod.month => DateTime(first.year, first.month + 1),
+    LookBackPeriod.year => DateTime(first.year + 1),
   };
+
+  /// True while there is something stored before the period showing.
+  bool get canGoBack =>
+      _days.all.any((day) => day.showedUp && day.date.isBefore(first));
+
+  bool get canGoForward => _back > 0;
+
+  void previous() {
+    if (!canGoBack) return;
+    _back++;
+    notifyListeners();
+  }
+
+  void next() {
+    if (!canGoForward) return;
+    _back--;
+    notifyListeners();
+  }
 
   DayRecord? dayFor(DateTime date) => _days.dayFor(date);
 
@@ -61,7 +97,7 @@ class LookBackViewModel extends ChangeNotifier {
   List<DayRecord> get listed => [
     for (final day in _days.all)
       if (day.showedUp &&
-          !day.date.isBefore(_first) &&
+          !day.date.isBefore(first) &&
           day.date.isBefore(_afterLast))
         day,
   ];
@@ -70,6 +106,7 @@ class LookBackViewModel extends ChangeNotifier {
 
   void setPeriod(LookBackPeriod period) {
     _period = period;
+    _back = 0;
     notifyListeners();
   }
 

@@ -50,15 +50,16 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
     const CharacterSays(
       character: Character.toast,
       words:
-          "I'm Toast, and I look after your mornings. "
-          "Tell me how you are, and I'll carry one small thing for you.",
+          "Hi, I'm Toast. I'll see you each morning to ask how you are, "
+          'and hand you a line for the day. '
+          "If you like, we'll pick one small thing together.",
     ),
     _gap,
     const CharacterSays(
       character: Character.cocoa,
       words:
-          "I'm Cocoa, and I look after your evenings. "
-          "I'll ask how you are, and help you close the day.",
+          "And I'm Cocoa. I'll see you in the evening to ask how you are now. "
+          "Whatever the day brings, we'll close it gently.",
     ),
     _gap,
     FilledButton(onPressed: _viewModel.next, child: const Text('Next')),

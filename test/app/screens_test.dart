@@ -81,6 +81,23 @@ void main() {
     await tap(tester, 'Look back');
     await tap(tester, 'Year');
     await tap(tester, 'Week');
+    // Back a week and forward again; the sample days go back 30.
+    final list = find.byType(Scrollable).first;
+    await tester.scrollUntilVisible(
+      find.byTooltip('Previous week'),
+      -150,
+      scrollable: list,
+    );
+    await tester.ensureVisible(find.byTooltip('Previous week'));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.byTooltip('Previous week'));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('16–22 November', skipOffstage: false), findsWidgets);
+    await tester.ensureVisible(find.byTooltip('Next week'));
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.byTooltip('Next week'));
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('This week', skipOffstage: false), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text("What we've noticed"),
       150,
@@ -100,10 +117,25 @@ void main() {
       150,
       scrollable: find.byType(Scrollable).first,
     );
+    await tap(tester, 'My own words.');
+    await tap(tester, 'Edit');
+    await tester.enterText(find.byType(TextFormField), 'New words.');
+    await tap(tester, 'Save');
+    expect(find.text('New words.'), findsOneWidget);
+    await tap(tester, 'New words.');
+    await tap(tester, 'Delete');
+    await tap(tester, 'Keep it');
+    expect(find.text('New words.'), findsOneWidget);
+    await tap(tester, 'New words.');
+    await tap(tester, 'Delete');
+    await tap(tester, 'Delete line');
+    expect(find.text('New words.'), findsNothing);
     await tap(tester, 'Notes');
     await tap(tester, 'Saved');
 
     await tap(tester, 'Settings');
+    await tap(tester, 'Show feeling and goal on widgets');
+    expect(app.deps.settings.current.widgetFeelingAndGoal, isTrue);
     await tap(tester, 'Feelings');
     await tap(tester, 'About Bookends');
     await tap(tester, 'Made by Gregory Allen Edwards');

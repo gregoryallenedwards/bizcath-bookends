@@ -15,6 +15,7 @@ List<WidgetEntry> widgetTimeline({
   required int eveningMinutes,
   required DayRecord? Function(DateTime date) dayFor,
   required Line? Function(String? id) lineFor,
+  bool showFeelingAndGoal = false,
   int days = 14,
 }) {
   final first = dayDateOf(now);
@@ -38,7 +39,13 @@ List<WidgetEntry> widgetTimeline({
 
   return [
     for (final moment in moments)
-      _entry(moment, eveningMinutes, dayFor(dayDateOf(moment)), lineFor),
+      _entry(
+        moment,
+        eveningMinutes,
+        dayFor(dayDateOf(moment)),
+        lineFor,
+        showFeelingAndGoal,
+      ),
   ];
 }
 
@@ -47,6 +54,7 @@ WidgetEntry _entry(
   int eveningMinutes,
   DayRecord? day,
   Line? Function(String? id) lineFor,
+  bool showFeelingAndGoal,
 ) {
   final morning = day?.morning;
   final feeling = morning?.checkIn.feeling?.label;
@@ -66,7 +74,9 @@ WidgetEntry _entry(
       from: moment,
       title: 'Today',
       body: lineFor(morning?.lineId)?.text ?? '',
-      footer: [?feeling, morning?.goal ?? 'no goal today'].join(' · '),
+      footer: showFeelingAndGoal
+          ? [?feeling, morning?.goal ?? 'no goal today'].join(' · ')
+          : '',
       route: Routes.today,
     ),
     TodayState.evening => WidgetEntry(
@@ -74,7 +84,9 @@ WidgetEntry _entry(
       cocoa: true,
       title: 'How are you now?',
       body: 'Talk to Cocoa',
-      footer: feeling == null
+      footer: !showFeelingAndGoal
+          ? ''
+          : feeling == null
           ? 'No check-in this morning'
           : 'This morning: $feeling',
       route: Routes.evening,

@@ -8,26 +8,33 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('a milestone 2 database gains the new setting, keeping data', () async {
-    final folder = Directory.systemTemp.createTempSync('bookends');
-    addTearDown(() => folder.deleteSync(recursive: true));
-    final file = File('${folder.path}/old.sqlite');
+  test(
+    'a milestone 2 database gains the newer settings, keeping data',
+    () async {
+      final folder = Directory.systemTemp.createTempSync('bookends');
+      addTearDown(() => folder.deleteSync(recursive: true));
+      final file = File('${folder.path}/old.sqlite');
 
-    // Make a database, then take it back to version 1.
-    var db = AppDatabase(NativeDatabase(file));
-    await SettingsRepository(db)
-        .save(const AppSettings(firstRunDone: true, firstName: 'Sam'));
-    await db.customStatement(
-      'ALTER TABLE settings_rows DROP COLUMN background_sound',
-    );
-    await db.customStatement('PRAGMA user_version = 1');
-    await db.close();
+      // Make a database, then take it back to version 1.
+      var db = AppDatabase(NativeDatabase(file));
+      await SettingsRepository(db)
+          .save(const AppSettings(firstRunDone: true, firstName: 'Sam'));
+      await db.customStatement(
+        'ALTER TABLE settings_rows DROP COLUMN background_sound',
+      );
+      await db.customStatement(
+        'ALTER TABLE settings_rows DROP COLUMN widget_feeling_and_goal',
+      );
+      await db.customStatement('PRAGMA user_version = 1');
+      await db.close();
 
-    db = AppDatabase(NativeDatabase(file));
-    addTearDown(db.close);
-    final settings = SettingsRepository(db);
-    await settings.load();
-    expect(settings.current.firstName, 'Sam');
-    expect(settings.current.backgroundSound, isFalse);
-  });
+      db = AppDatabase(NativeDatabase(file));
+      addTearDown(db.close);
+      final settings = SettingsRepository(db);
+      await settings.load();
+      expect(settings.current.firstName, 'Sam');
+      expect(settings.current.backgroundSound, isFalse);
+      expect(settings.current.widgetFeelingAndGoal, isFalse);
+    },
+  );
 }

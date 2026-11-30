@@ -28,6 +28,7 @@ void main() {
   test('counts down by the clock, then a breather, then done', () async {
     final viewModel = create()..start();
     expect(app.screen.keptOn, isTrue);
+    expect(app.platform.permissionAsks, 1);
     expect(app.platform.focus, (const Duration(minutes: 25), false));
     app.pass(const Duration(minutes: 10));
     viewModel.togglePause();
@@ -41,6 +42,7 @@ void main() {
     viewModel.tick();
     expect(viewModel.stage, FocusStage.breather);
     expect(app.platform.focus, isNull);
+    expect(app.platform.focusFinishes, 1);
     expect(viewModel.breath!.total, const Duration(minutes: 1));
     viewModel.finishBreather();
     expect(viewModel.stage, FocusStage.done);
@@ -57,6 +59,7 @@ void main() {
       ..setMinutes(45)
       ..start()
       ..stop();
+    expect(app.platform.focusFinishes, 0);
     expect(viewModel.stage, FocusStage.setUp);
     expect(app.platform.focus, isNull);
     expect(app.screen.keptOn, isFalse);

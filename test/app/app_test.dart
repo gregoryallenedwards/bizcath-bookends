@@ -73,7 +73,12 @@ void main() {
     expect(find.text('tired'), findsNWidgets(2));
     await tapText(tester, 'calm');
     await tapText(tester, 'Next');
-    expect(find.textContaining('your one early night'), findsOneWidget);
+    expect(
+      find.text('Toast passed this on from this morning:'),
+      findsOneWidget,
+    );
+    expect(find.text('one early night'), findsOneWidget);
+    expect(find.text('How did it go?'), findsOneWidget);
     await tapText(tester, 'Partly');
     expect(find.textContaining('the day is done'), findsOneWidget);
     await tapText(tester, 'outside');
@@ -121,7 +126,7 @@ void main() {
         scrollable: find.byType(Scrollable).last,
       );
       await tapText(tester, 'About Bookends');
-      await tester.longPress(find.text('Version 1.0.0 (build 5)'));
+      await tester.longPress(find.text('Version 1.0.0 (build 6)'));
       await tester.pumpAndSettle();
       await tap(tester, find.widgetWithText(OutlinedButton, jump.key));
       expect(find.textContaining(jump.value), findsOneWidget);

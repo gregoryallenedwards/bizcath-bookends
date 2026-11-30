@@ -382,3 +382,41 @@ on the phone, and a short report with screenshots of this app only.
 5. Night summary: morning feeling → evening feeling, the goal and its outcome, the good thing, and Cocoa's note for Toast. That is enough.
 6. Follow the spec: feeling plus strength ("Last night you said: calm · a little"). The PDF wording was illustrative.
 7. Keep targetSdk at Flutter's default (36) for the prototype. We'll set it deliberately when preparing a store build.
+
+## 16. Answers after M4 (30 November 2026)
+
+Rule: where this spec and the screens PDF differ, this spec wins.
+
+Wording
+1. First-run introduction, screen 1 (replaces the builder's placeholder):
+   Toast: "Hi, I'm Toast. I'll see you each morning to ask how you are, and hand you a line for the day." / "If you like, we'll pick one small thing together."
+   Cocoa: "And I'm Cocoa. I'll see you in the evening to ask how you are now." / "Whatever the day brings, we'll close it gently."
+2. CHANGE. Screen I: Cocoa says "Toast passed this on from this morning:" followed by the goal on its own line in a card, then "How did it go?"
+3. Cocoa's note when the evening feeling was skipped: "<Name> stopped by tonight. Be gentle with them in the morning." ("they/them" if no name.)
+4. Keep "Cocoa left a note:".
+5. CHANGE. "What we've noticed" only ever names what went with better days: always phrase it as "Evenings were calmer on days <X>" or "Mornings started brighter after <X>", choosing X from whichever side of the comparison was better. Never use "heavier", "worse" or similar.
+6. Keep "Refocus is suggested first." when there is no morning feeling.
+
+Behaviour
+7. Keep the optional first-name field on first-run screen 2. It is stored only on the phone.
+8. Keep Skip on screen I.
+9. Keep sharing as text. Sharing as an image comes with the visual design later.
+10. CHANGE. Own lines can be edited and deleted one at a time (tap a line → Edit / Delete, delete asks to confirm).
+11. CHANGE. Look back has previous and next controls for week, month and year, back to the first stored day and not beyond the current period.
+12. Intended: "not sure" can't be hidden. It is always there as the safe answer.
+13. Keep Pause on Breathe.
+14. Correct: text typed on Refocus is not saved.
+15. CHANGE. A reminder is not shown if that moment is already done that day.
+16. CHANGE. If notification permission has never been asked, ask it when a focus session starts (as well as after the first morning).
+17. CHANGE. Settings gets "Show feeling and goal on widgets", default off. When off, widgets show the character, the line and the prompt only.
+18. Keep: the whole main widget is the button.
+
+Platform
+19. CHANGE. Remove the exact-alarm permission. Schedule reminders as windowed alarms that may arrive up to 15 minutes after the set time.
+20. CHANGE. No foreground service for focus sessions. When a session starts, schedule a one-off "Session done" notification for its end time; cancel it if the session is stopped or finishes in the app.
+21. Release signing and target SDK stay as they are for the prototype. Before any store build: a release signing key kept outside the repository and backed up, and the target SDK the store requires at that time.
+
+Recorded as built
+- About and the open-source licences page show the build number.
+- Notification permission is asked after the first completed morning, or after a later morning if it has never been asked, and at the first focus session (16).
+- Reminders and widgets use the app's own Android code, not flutter_local_notifications, timezone or home_widget.

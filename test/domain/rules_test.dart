@@ -81,8 +81,19 @@ void main() {
     );
     expect(
       cocoaNote(firstName: ' ', goodThing: 'Soup!'),
-      'They checked in tonight. They said Soup! '
+      'They stopped by tonight. They said Soup! '
       'Be gentle with them in the morning.',
+    );
+  });
+
+  test("Cocoa's note when the evening feeling was skipped", () {
+    expect(
+      cocoaNote(firstName: 'Sam'),
+      'Sam stopped by tonight. Be gentle with them in the morning.',
+    );
+    expect(
+      cocoaNote(firstName: null),
+      'They stopped by tonight. Be gentle with them in the morning.',
     );
   });
 

@@ -82,6 +82,8 @@ class FocusViewModel extends ChangeNotifier {
     _stage = FocusStage.running;
     _timer = Timer.periodic(const Duration(milliseconds: 500), (_) => tick());
     _device.keepScreenOn(true);
+    // Asks only if it never has; the notification follows if allowed.
+    _reminders.requestPermission();
     _reminders.showFocus(left, paused: false);
     notifyListeners();
   }
@@ -92,7 +94,7 @@ class FocusViewModel extends ChangeNotifier {
     if (left == Duration.zero) {
       _timer?.cancel();
       _record(completed: true);
-      _reminders.hideFocus();
+      _reminders.finishFocus();
       _stage = FocusStage.breather;
       _breath = _createBreath(const Duration(minutes: 1))
         ..addListener(_breathChanged);

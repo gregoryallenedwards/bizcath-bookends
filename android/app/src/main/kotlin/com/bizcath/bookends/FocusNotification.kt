@@ -8,10 +8,16 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 
-/** Shown only while a focus session is running. */
+/**
+ * The ongoing notification while a focus session runs, and the one-off "Session
+ * done" at its end. There is no foreground service.
+ */
 object FocusNotification {
     private const val ID = 3
     private const val CHANNEL = "focus"
+    private const val DONE_ID = 4
+    private const val DONE_CHANNEL = "focus_done"
+    private const val DONE_ACTION = "com.bizcath.bookends.FOCUS_DONE"
 
     fun show(context: Context, millisLeft: Long, paused: Boolean) {
         val manager = context.getSystemService(NotificationManager::class.java)
@@ -22,20 +28,18 @@ object FocusNotification {
                 NotificationManager.IMPORTANCE_LOW,
             ),
         )
-        // Brings the app back as it was, on the running session.
-        val back = PendingIntent.getActivity(
-            context,
-            0,
-            Intent(context, MainActivity::class.java)
-                .setAction(Intent.ACTION_MAIN)
-                .addCategory(Intent.CATEGORY_LAUNCHER)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-            PendingIntent.FLAG_IMMUTABLE,
-        )
+        manager.cancel(DONE_ID)
+        // The end is announced even if Android closes the app. Not while paused.
+        val done = Alarms.broadcast(context, DONE_ACTION)
+        if (paused) {
+            Alarms.cancel(context, done)
+        } else {
+            Alarms.setSoon(context, System.currentTimeMillis() + millisLeft, done)
+        }
         val builder = Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(if (paused) "Focus session paused" else "Focus session")
-            .setContentIntent(back)
+            .setContentIntent(back(context))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
         if (!paused) {
@@ -50,7 +54,56 @@ object FocusNotification {
         manager.notify(ID, builder.build())
     }
 
+    /** The session was stopped: nothing is left showing or scheduled. */
     fun hide(context: Context) {
-        context.getSystemService(NotificationManager::class.java).cancel(ID)
+        Alarms.cancel(context, Alarms.broadcast(context, DONE_ACTION))
+        val manager = context.getSystemService(NotificationManager::class.java)
+        manager.cancel(ID)
+        manager.cancel(DONE_ID)
     }
+
+    /** The session ended while the app was running. */
+    fun finish(context: Context, appInFront: Boolean) {
+        hide(context)
+        if (!appInFront) showDone(context)
+    }
+
+    /** True if [action] was the end of a session falling due. */
+    fun onAlarm(context: Context, action: String): Boolean {
+        if (action != DONE_ACTION) return false
+        context.getSystemService(NotificationManager::class.java).cancel(ID)
+        showDone(context)
+        return true
+    }
+
+    private fun showDone(context: Context) {
+        val manager = context.getSystemService(NotificationManager::class.java)
+        manager.createNotificationChannel(
+            NotificationChannel(
+                DONE_CHANNEL,
+                "Focus session done",
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ),
+        )
+        manager.notify(
+            DONE_ID,
+            Notification.Builder(context, DONE_CHANNEL)
+                .setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle("Session done")
+                .setContentIntent(back(context))
+                .setAutoCancel(true)
+                .build(),
+        )
+    }
+
+    /** Brings the app back as it was. */
+    private fun back(context: Context): PendingIntent = PendingIntent.getActivity(
+        context,
+        0,
+        Intent(context, MainActivity::class.java)
+            .setAction(Intent.ACTION_MAIN)
+            .addCategory(Intent.CATEGORY_LAUNCHER)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        PendingIntent.FLAG_IMMUTABLE,
+    )
 }

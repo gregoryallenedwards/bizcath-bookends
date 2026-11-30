@@ -24,11 +24,17 @@ class PlatformService {
   /// The screen the app was started for, once.
   Future<String?> takeRoute() => _channel.invokeMethod<String>('takeRoute');
 
-  Future<void> scheduleReminders({int? morningMinutes, int? eveningMinutes}) =>
-      _channel.invokeMethod('scheduleReminders', {
-        'morningMinutes': morningMinutes,
-        'eveningMinutes': eveningMinutes,
-      });
+  Future<void> scheduleReminders({
+    int? morningMinutes,
+    int? eveningMinutes,
+    String? morningDoneOn,
+    String? eveningDoneOn,
+  }) => _channel.invokeMethod('scheduleReminders', {
+    'morningMinutes': morningMinutes,
+    'eveningMinutes': eveningMinutes,
+    'morningDoneOn': morningDoneOn,
+    'eveningDoneOn': eveningDoneOn,
+  });
 
   Future<void> requestNotifications() =>
       _channel.invokeMethod('requestNotifications');
@@ -41,6 +47,8 @@ class PlatformService {
         'millisLeft': left.inMilliseconds,
         'paused': paused,
       });
+
+  Future<void> finishFocus() => _channel.invokeMethod('finishFocus');
 
   Future<void> hideFocus() => _channel.invokeMethod('hideFocus');
 

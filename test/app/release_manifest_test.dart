@@ -9,4 +9,10 @@ void main() {
         .readAsStringSync();
     expect(manifest, isNot(contains('android.permission.INTERNET')));
   });
+
+  test('the main manifest asks for no exact-alarm permission', () {
+    final manifest = File('android/app/src/main/AndroidManifest.xml')
+        .readAsStringSync();
+    expect(manifest, isNot(contains('EXACT_ALARM')));
+  });
 }

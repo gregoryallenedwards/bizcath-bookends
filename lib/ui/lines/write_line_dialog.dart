@@ -1,23 +1,27 @@
 // Copyright the BizCath contributors.
 import 'package:flutter/material.dart';
 
-/// Returns the typed line, or null.
+/// Returns the typed line, or null. With [text] it edits that line.
 class WriteLineDialog extends StatefulWidget {
-  const WriteLineDialog({super.key});
+  const WriteLineDialog({super.key, this.text});
+
+  final String? text;
 
   @override
   State<WriteLineDialog> createState() => _WriteLineDialogState();
 }
 
 class _WriteLineDialogState extends State<WriteLineDialog> {
-  String _text = '';
+  late String _text = widget.text ?? '';
+  late final bool _editing = widget.text != null;
 
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('A line of my own'),
+      title: Text(_editing ? 'Edit my line' : 'A line of my own'),
       scrollable: true,
-      content: TextField(
+      content: TextFormField(
+        initialValue: widget.text,
         autofocus: true,
         maxLength: 140,
         minLines: 2,
@@ -32,7 +36,7 @@ class _WriteLineDialogState extends State<WriteLineDialog> {
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context, _text),
-          child: const Text('Add'),
+          child: Text(_editing ? 'Save' : 'Add'),
         ),
       ],
     );

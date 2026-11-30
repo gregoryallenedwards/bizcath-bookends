@@ -214,6 +214,22 @@ Toast takes the day's one goal in the morning; Cocoa takes it back at night and 
   brand. "Steady" covers both calming down and focusing. Working name: to be confirmed by the
   owner and name-checked (D10 method) before launch.
 
+### D22. Reminders never ask twice (30 Nov 2026)
+- A reminder is skipped when its moment is already done that day. Reminders may arrive up to 15 minutes late; no exact-alarm permission is used.
+- Why: Bookends only ever asks for the two moments the user chose, and never when there's nothing to ask for. A short delay matters less than staying a normal app on every store.
+
+### D23. Widgets are private by default (30 Nov 2026)
+- Widgets show the character, the line and the prompt. The day's feeling and goal appear only if the user turns on "Show feeling and goal on widgets".
+- Why: a home screen can be seen by other people; feelings are private.
+
+### D24. Look back only names what helped (30 Nov 2026)
+- "What we've noticed" always phrases a pattern by what went with the better days, never by what went with worse ones.
+- Why: the evening and the look back accept the day; they never grade it (D17).
+
+### D25. Focus sessions end with a scheduled notification (30 Nov 2026)
+- A focus session schedules its own "Session done" notification for the end time instead of running a background service.
+- Why: it works even if the system closes the app, with no special permissions.
+
 ## Open questions
 
 1. **Final tools for art and writing,** after the design document (D14).

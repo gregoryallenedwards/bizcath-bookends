@@ -5,7 +5,7 @@ import '../../data/repositories/device_repository.dart';
 
 // Both must match `version:` in pubspec.yaml; a test checks this.
 const appVersion = '1.0.0';
-const appBuildNumber = 5;
+const appBuildNumber = 6;
 
 /// Screen N.
 class AboutViewModel extends ChangeNotifier {

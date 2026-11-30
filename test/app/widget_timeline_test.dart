@@ -17,13 +17,17 @@ void main() {
     lineId: 'toast-1',
   );
 
-  List<WidgetEntry> timeline(DateTime now, [DayRecord? today]) =>
-      widgetTimeline(
-        now: now,
-        eveningMinutes: 21 * 60 + 30,
-        dayFor: (d) => d == date ? today : null,
-        lineFor: (id) => id == null ? null : placeholderLines.first,
-      );
+  List<WidgetEntry> timeline(
+    DateTime now, [
+    DayRecord? today,
+    bool showFeelingAndGoal = true,
+  ]) => widgetTimeline(
+    now: now,
+    showFeelingAndGoal: showFeelingAndGoal,
+    eveningMinutes: 21 * 60 + 30,
+    dayFor: (d) => d == date ? today : null,
+    lineFor: (id) => id == null ? null : placeholderLines.first,
+  );
 
   test('changes at the evening time and each new day', () {
     final entries = timeline(DateTime(2026, 11, 26, 8));
@@ -46,6 +50,21 @@ void main() {
     expect(entries.first.footer, 'hopeful · a short walk');
     expect(entries.first.route, '/today');
     expect(entries[1].footer, 'This morning: hopeful');
+  });
+
+  test('keeps the feeling and goal off unless asked for', () {
+    final entries = timeline(
+      DateTime(2026, 11, 26, 9),
+      DayRecord(date: date, morning: morning),
+      false,
+    );
+    expect(entries.first.body, 'Here is a fine place to start.');
+    expect(entries.first.footer, '');
+    expect(entries[1].title, 'How are you now?');
+    expect(entries[1].footer, '');
+    final text = entries.map((e) => e.toJson().toString()).join();
+    expect(text, isNot(contains('hopeful')));
+    expect(text, isNot(contains('a short walk')));
   });
 
   test('says goodnight once the evening is done', () {

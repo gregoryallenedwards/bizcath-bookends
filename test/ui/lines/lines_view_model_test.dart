@@ -25,5 +25,23 @@ void main() {
     expect(viewModel.useMyLines, isTrue);
     await viewModel.setUseMyLines(false);
     expect(viewModel.useMyLines, isFalse);
+
+    await viewModel.editOwn(viewModel.own.single, '  ');
+    expect(viewModel.own.single.text, 'Mine.');
+    await viewModel.editOwn(viewModel.own.single, ' Still mine. ');
+    expect(viewModel.own.single.text, 'Still mine.');
+    expect(viewModel.saved.single.text, 'Still mine.');
+    // The edit and the delete are both stored.
+    await app.deps.lines.load();
+    expect(viewModel.own.single.text, 'Still mine.');
+    await viewModel.deleteOwn(viewModel.own.single);
+    await app.deps.lines.load();
+    expect(viewModel.own, isEmpty);
+    expect(viewModel.saved, isEmpty);
+
+    // Only the user's own lines can be removed.
+    final given = app.deps.lines.all.first;
+    await viewModel.deleteOwn(given);
+    expect(app.deps.lines.byId(given.id), isNotNull);
   });
 }
