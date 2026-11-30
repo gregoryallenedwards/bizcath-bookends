@@ -4,13 +4,16 @@ import '../data/repositories/data_repository.dart';
 import '../data/repositories/day_repository.dart';
 import '../data/repositories/device_repository.dart';
 import '../data/repositories/line_repository.dart';
+import '../data/repositories/reminder_repository.dart';
 import '../data/repositories/settings_repository.dart';
 import '../data/repositories/steady_repository.dart';
+import '../data/repositories/widget_repository.dart';
 import '../data/services/clock_service.dart';
 import '../data/services/database.dart';
 import '../data/services/export_service.dart';
 import '../data/services/haptic_service.dart';
 import '../data/services/link_service.dart';
+import '../data/services/platform_service.dart';
 import '../data/services/screen_service.dart';
 import '../data/services/share_service.dart';
 
@@ -24,6 +27,7 @@ class Dependencies {
     HapticService? hapticService,
     ScreenService? screenService,
     LinkService? linkService,
+    PlatformService? platformService,
   }) : _database = database ?? AppDatabase(),
        clock = ClockRepository(clockService ?? ClockService()),
        device = DeviceRepository(
@@ -32,6 +36,9 @@ class Dependencies {
          linkService ?? LinkService(),
        ) {
     final share = shareService ?? ShareService();
+    final platform = platformService ?? PlatformService();
+    reminders = ReminderRepository(platform);
+    widgets = WidgetRepository(platform);
     days = DayRepository(_database);
     lines = LineRepository(_database, share);
     settings = SettingsRepository(_database);
@@ -54,6 +61,8 @@ class Dependencies {
   late final LineRepository lines;
   late final SettingsRepository settings;
   late final SteadyRepository steady;
+  late final ReminderRepository reminders;
+  late final WidgetRepository widgets;
   late final DataRepository data;
 
   Future<void> load() => data.loadAll();

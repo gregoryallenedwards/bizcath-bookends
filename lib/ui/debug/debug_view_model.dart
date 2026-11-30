@@ -5,7 +5,9 @@ import '../../app/day_clock.dart';
 import '../../data/repositories/clock_repository.dart';
 import '../../data/repositories/data_repository.dart';
 import '../../data/repositories/day_repository.dart';
+import '../../data/repositories/reminder_repository.dart';
 import '../../data/repositories/settings_repository.dart';
+import '../../data/repositories/widget_repository.dart';
 import '../../domain/models/app_settings.dart';
 import '../../domain/models/day_record.dart';
 import '../../domain/models/feeling.dart';
@@ -19,6 +21,8 @@ class DebugViewModel extends ChangeNotifier {
     required this._days,
     required this._settings,
     required this._data,
+    required this._reminders,
+    required this._widgets,
   }) {
     _clock.addListener(notifyListeners);
   }
@@ -27,6 +31,8 @@ class DebugViewModel extends ChangeNotifier {
   final DayRepository _days;
   final SettingsRepository _settings;
   final DataRepository _data;
+  final ReminderRepository _reminders;
+  final WidgetRepository _widgets;
 
   DateTime get now => _clock.now();
 
@@ -40,6 +46,10 @@ class DebugViewModel extends ChangeNotifier {
   void moveToThisEvening() => _moveTo(0, 21, 45);
 
   void moveToNextMorning() => _moveTo(1, 7, 42);
+
+  Future<void> fireReminder(ReminderKind kind) => _reminders.fireNow(kind);
+
+  Future<void> refreshWidgets() => _widgets.refresh();
 
   Future<void> clearAll() => _data.deleteEverything();
 

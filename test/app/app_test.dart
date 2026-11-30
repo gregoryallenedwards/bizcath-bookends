@@ -121,7 +121,7 @@ void main() {
         scrollable: find.byType(Scrollable).last,
       );
       await tapText(tester, 'About Bookends');
-      await tester.longPress(find.text('Version 1.0.0'));
+      await tester.longPress(find.text('Version 1.0.0 (build 5)'));
       await tester.pumpAndSettle();
       await tap(tester, find.widgetWithText(OutlinedButton, jump.key));
       expect(find.textContaining(jump.value), findsOneWidget);

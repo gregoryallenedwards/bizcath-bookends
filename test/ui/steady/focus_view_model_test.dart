@@ -16,6 +16,7 @@ void main() {
     settings: app.deps.settings,
     steady: app.deps.steady,
     device: app.deps.device,
+    reminders: app.deps.reminders,
     createBreath: (length) => BreatheViewModel(
       clock: app.deps.clock,
       settings: app.deps.settings,
@@ -27,8 +28,10 @@ void main() {
   test('counts down by the clock, then a breather, then done', () async {
     final viewModel = create()..start();
     expect(app.screen.keptOn, isTrue);
+    expect(app.platform.focus, (const Duration(minutes: 25), false));
     app.pass(const Duration(minutes: 10));
     viewModel.togglePause();
+    expect(app.platform.focus, (const Duration(minutes: 15), true));
     app.pass(const Duration(hours: 1));
     expect(viewModel.left, const Duration(minutes: 15));
     viewModel.togglePause();
@@ -37,6 +40,7 @@ void main() {
     app.pass(const Duration(minutes: 20));
     viewModel.tick();
     expect(viewModel.stage, FocusStage.breather);
+    expect(app.platform.focus, isNull);
     expect(viewModel.breath!.total, const Duration(minutes: 1));
     viewModel.finishBreather();
     expect(viewModel.stage, FocusStage.done);
@@ -54,6 +58,7 @@ void main() {
       ..start()
       ..stop();
     expect(viewModel.stage, FocusStage.setUp);
+    expect(app.platform.focus, isNull);
     expect(app.screen.keptOn, isFalse);
     expect(app.deps.settings.current.backgroundSound, isTrue);
     viewModel.dispose();

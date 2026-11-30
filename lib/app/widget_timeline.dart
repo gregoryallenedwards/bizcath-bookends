@@ -1,0 +1,89 @@
+// Copyright the BizCath contributors.
+import '../domain/content/words.dart';
+import '../domain/models/day_record.dart';
+import '../domain/models/line.dart';
+import '../domain/models/today_state.dart';
+import '../domain/models/widget_entry.dart';
+import 'day_clock.dart';
+import 'routes.dart';
+import 'today_state_machine.dart';
+
+/// What the main widget will say from [now] on, so that it can change at the
+/// evening time and each new day without the app running.
+List<WidgetEntry> widgetTimeline({
+  required DateTime now,
+  required int eveningMinutes,
+  required DayRecord? Function(DateTime date) dayFor,
+  required Line? Function(String? id) lineFor,
+  int days = 14,
+}) {
+  final first = dayDateOf(now);
+  final moments = <DateTime>[now];
+  for (var i = 0; i < days; i++) {
+    final date = DateTime(first.year, first.month, first.day + i);
+    final start = DateTime(date.year, date.month, date.day, dayStartHour);
+    final evening = DateTime(
+      date.year,
+      date.month,
+      date.day,
+      dayStartHour,
+      minutesIntoDay(eveningMinutes),
+    );
+    moments.addAll([
+      for (final moment in [start, evening])
+        if (moment.isAfter(now)) moment,
+    ]);
+  }
+  moments.sort();
+
+  return [
+    for (final moment in moments)
+      _entry(moment, eveningMinutes, dayFor(dayDateOf(moment)), lineFor),
+  ];
+}
+
+WidgetEntry _entry(
+  DateTime moment,
+  int eveningMinutes,
+  DayRecord? day,
+  Line? Function(String? id) lineFor,
+) {
+  final morning = day?.morning;
+  final feeling = morning?.checkIn.feeling?.label;
+  final state = todayStateFor(
+    now: moment,
+    eveningMinutes: eveningMinutes,
+    today: day,
+  );
+  return switch (state) {
+    TodayState.beforeMorning => WidgetEntry(
+      from: moment,
+      title: 'Tap to start',
+      footer: 'Morning',
+      route: Routes.morning,
+    ),
+    TodayState.duringDay => WidgetEntry(
+      from: moment,
+      title: 'Today',
+      body: lineFor(morning?.lineId)?.text ?? '',
+      footer: [?feeling, morning?.goal ?? 'no goal today'].join(' · '),
+      route: Routes.today,
+    ),
+    TodayState.evening => WidgetEntry(
+      from: moment,
+      cocoa: true,
+      title: 'How are you now?',
+      body: 'Talk to Cocoa',
+      footer: feeling == null
+          ? 'No check-in this morning'
+          : 'This morning: $feeling',
+      route: Routes.evening,
+    ),
+    TodayState.night => WidgetEntry(
+      from: moment,
+      cocoa: true,
+      title: wordsFor(dayDateOf(moment), goodnightWords),
+      route: Routes.today,
+    ),
+  };
+}

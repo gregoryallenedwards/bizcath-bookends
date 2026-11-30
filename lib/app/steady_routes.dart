@@ -89,6 +89,7 @@ List<GoRoute> steadyRoutes(Dependencies deps) {
           settings: deps.settings,
           steady: deps.steady,
           device: deps.device,
+          reminders: deps.reminders,
           createBreath: breath,
         ),
       ),

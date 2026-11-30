@@ -34,8 +34,14 @@ start and write to the database before updating what they hold.
 
 ## Phone features
 
-Haptics, links and sharing go through services. Keeping the screen on is a
-small method channel handled in `MainActivity`.
+Haptics, links and sharing go through services. Keeping the screen on,
+notifications and widgets are handled by our own Android code, reached through
+two small method channels in `MainActivity`; no notification or widget package
+is used.
+
+Dart decides what the main widget says and from when (`widgetTimeline`), and
+the Android code only shows the entry that is current. Alarms are set again
+after a reboot, an app update, and a change of clock or time zone.
 
 ## Time
 

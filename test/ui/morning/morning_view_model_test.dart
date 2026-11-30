@@ -19,6 +19,7 @@ void main() {
       days: app.deps.days,
       lines: app.deps.lines,
       settings: app.deps.settings,
+      reminders: app.deps.reminders,
     );
   });
   tearDown(() async {
@@ -73,6 +74,24 @@ void main() {
     final morning = app.deps.days.dayFor(date)!.morning!;
     expect(morning.checkIn.feeling, isNull);
     expect(morning.goalSource, GoalSource.none);
+  });
+
+  // Android itself makes sure the user is only asked once.
+  test('asks to notify after any morning, never before', () async {
+    expect(app.platform.permissionAsks, 0);
+    await viewModel.finish();
+    expect(app.platform.permissionAsks, 1);
+    app.pass(const Duration(days: 1));
+    final next = MorningViewModel(
+      clock: app.deps.clock,
+      days: app.deps.days,
+      lines: app.deps.lines,
+      settings: app.deps.settings,
+      reminders: app.deps.reminders,
+    );
+    addTearDown(next.dispose);
+    await next.finish();
+    expect(app.platform.permissionAsks, 2);
   });
 
   test('back steps back and then leaves', () {

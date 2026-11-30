@@ -7,6 +7,7 @@ import '../../app/day_clock.dart';
 import '../../data/repositories/clock_repository.dart';
 import '../../data/repositories/day_repository.dart';
 import '../../data/repositories/device_repository.dart';
+import '../../data/repositories/reminder_repository.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../data/repositories/steady_repository.dart';
 import '../../domain/models/steady.dart';
@@ -23,6 +24,7 @@ class FocusViewModel extends ChangeNotifier {
     required this._settings,
     required this._steady,
     required this._device,
+    required this._reminders,
     required this._createBreath,
   }) {
     workingOn = _days.dayFor(dayDateOf(_clock.now()))?.morning?.goal ?? '';
@@ -33,6 +35,7 @@ class FocusViewModel extends ChangeNotifier {
   final SettingsRepository _settings;
   final SteadyRepository _steady;
   final DeviceRepository _device;
+  final ReminderRepository _reminders;
   final BreatheViewModel Function(Duration length) _createBreath;
 
   late String workingOn;
@@ -79,6 +82,7 @@ class FocusViewModel extends ChangeNotifier {
     _stage = FocusStage.running;
     _timer = Timer.periodic(const Duration(milliseconds: 500), (_) => tick());
     _device.keepScreenOn(true);
+    _reminders.showFocus(left, paused: false);
     notifyListeners();
   }
 
@@ -88,6 +92,7 @@ class FocusViewModel extends ChangeNotifier {
     if (left == Duration.zero) {
       _timer?.cancel();
       _record(completed: true);
+      _reminders.hideFocus();
       _stage = FocusStage.breather;
       _breath = _createBreath(const Duration(minutes: 1))
         ..addListener(_breathChanged);
@@ -103,6 +108,7 @@ class FocusViewModel extends ChangeNotifier {
       _endsAt = _clock.systemNow().add(held);
       _pausedWith = null;
     }
+    _reminders.showFocus(left, paused: paused);
     notifyListeners();
   }
 
@@ -115,6 +121,7 @@ class FocusViewModel extends ChangeNotifier {
     _endsAt = null;
     _stage = FocusStage.setUp;
     _device.keepScreenOn(false);
+    _reminders.hideFocus();
     notifyListeners();
   }
 
@@ -151,6 +158,7 @@ class FocusViewModel extends ChangeNotifier {
   @override
   void dispose() {
     _timer?.cancel();
+    if (_stage == FocusStage.running) _reminders.hideFocus();
     _record(completed: false);
     _breath?.removeListener(_breathChanged);
     _breath?.dispose();
