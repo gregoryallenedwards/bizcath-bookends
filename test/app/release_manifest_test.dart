@@ -10,9 +10,9 @@ void main() {
     expect(manifest, isNot(contains('android.permission.INTERNET')));
   });
 
-  test('the main manifest asks for no exact-alarm permission', () {
-    final manifest = File('android/app/src/main/AndroidManifest.xml')
-        .readAsStringSync();
-    expect(manifest, isNot(contains('EXACT_ALARM')));
+  test('exact alarms are for the end of a focus session only', () {
+    const kotlin = 'android/app/src/main/kotlin/com/bizcath/bookends';
+    final reminders = File('$kotlin/Reminders.kt').readAsStringSync();
+    expect(reminders, isNot(contains('setExact')));
   });
 }

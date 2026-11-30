@@ -4,6 +4,13 @@
          after a reboot. No INTERNET permission. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- So the end of a focus session is announced on time. Reminders do not
+         use it. Google Play limits USE_EXACT_ALARM: review before a store
+         build. -->
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <!-- Nothing leaves the phone, so the system must not back the data up. -->
     <application
         android:allowBackup="false"

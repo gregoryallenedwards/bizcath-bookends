@@ -16,7 +16,9 @@ object FocusNotification {
     private const val ID = 3
     private const val CHANNEL = "focus"
     private const val DONE_ID = 4
-    private const val DONE_CHANNEL = "focus_done"
+    // A channel cannot be changed once made, so a new one carries the buzz.
+    private const val DONE_CHANNEL = "focus_done_buzz"
+    private const val SILENT_DONE_CHANNEL = "focus_done"
     private const val DONE_ACTION = "com.bizcath.bookends.FOCUS_DONE"
 
     fun show(context: Context, millisLeft: Long, paused: Boolean) {
@@ -34,7 +36,7 @@ object FocusNotification {
         if (paused) {
             Alarms.cancel(context, done)
         } else {
-            Alarms.setSoon(context, System.currentTimeMillis() + millisLeft, done)
+            Alarms.setExact(context, System.currentTimeMillis() + millisLeft, done)
         }
         val builder = Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
@@ -64,8 +66,14 @@ object FocusNotification {
 
     /** The session ended while the app was running. */
     fun finish(context: Context, appInFront: Boolean) {
-        hide(context)
-        if (!appInFront) showDone(context)
+        if (appInFront) {
+            hide(context)
+            return
+        }
+        // The alarm may already have said so: leave that one, to buzz once.
+        Alarms.cancel(context, Alarms.broadcast(context, DONE_ACTION))
+        context.getSystemService(NotificationManager::class.java).cancel(ID)
+        showDone(context)
     }
 
     /** True if [action] was the end of a session falling due. */
@@ -78,13 +86,15 @@ object FocusNotification {
 
     private fun showDone(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(
-            NotificationChannel(
-                DONE_CHANNEL,
-                "Focus session done",
-                NotificationManager.IMPORTANCE_DEFAULT,
-            ),
+        manager.deleteNotificationChannel(SILENT_DONE_CHANNEL)
+        val channel = NotificationChannel(
+            DONE_CHANNEL,
+            "Focus session done",
+            NotificationManager.IMPORTANCE_HIGH,
         )
+        channel.enableVibration(true)
+        channel.vibrationPattern = longArrayOf(0, 500, 250, 500)
+        manager.createNotificationChannel(channel)
         manager.notify(
             DONE_ID,
             Notification.Builder(context, DONE_CHANNEL)
@@ -92,6 +102,8 @@ object FocusNotification {
                 .setContentTitle("Session done")
                 .setContentIntent(back(context))
                 .setAutoCancel(true)
+                .setCategory(Notification.CATEGORY_ALARM)
+                .setOnlyAlertOnce(true)
                 .build(),
         )
     }
