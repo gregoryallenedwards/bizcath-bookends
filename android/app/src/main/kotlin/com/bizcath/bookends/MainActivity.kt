@@ -89,12 +89,23 @@ class MainActivity : FlutterActivity() {
     private fun requestNotifications() {
         if (Build.VERSION.SDK_INT < 33) return
         val permission = Manifest.permission.POST_NOTIFICATIONS
-        if (checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(arrayOf(permission), 1)
+        if (checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) {
+            return
         }
+        // Ask once. The rationale flag is true after an earlier refusal.
+        val prefs = Alarms.prefs(this)
+        if (prefs.getBoolean(ASKED, false) ||
+            shouldShowRequestPermissionRationale(permission)
+        ) {
+            return
+        }
+        prefs.edit().putBoolean(ASKED, true).apply()
+        requestPermissions(arrayOf(permission), 1)
     }
 
     companion object {
+        private const val ASKED = "asked_notifications"
+
         // Not "route": Flutter reads that as its own first screen.
         const val EXTRA_ROUTE = "bookends_route"
     }

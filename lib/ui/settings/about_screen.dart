@@ -38,7 +38,7 @@ class _AboutScreenState extends State<AboutScreen> {
         children: [
           const ListTile(title: Text('BizCath Bookends')),
           ListTile(
-            title: const Text('Version $appVersion'),
+            title: const Text('Version $appVersion (build $appBuildNumber)'),
             subtitle: Text(_viewModel.buildType),
             onLongPress: _viewModel.debugBuild
                 ? () => context.push(Routes.debug)
@@ -64,7 +64,7 @@ class _AboutScreenState extends State<AboutScreen> {
             onTap: () => showLicensePage(
               context: context,
               applicationName: 'BizCath Bookends',
-              applicationVersion: appVersion,
+              applicationVersion: '$appVersion (build $appBuildNumber)',
             ),
           ),
           const Divider(),

@@ -76,7 +76,8 @@ void main() {
     expect(morning.goalSource, GoalSource.none);
   });
 
-  test('asks to notify after the first morning only', () async {
+  // Android itself makes sure the user is only asked once.
+  test('asks to notify after any morning, never before', () async {
     expect(app.platform.permissionAsks, 0);
     await viewModel.finish();
     expect(app.platform.permissionAsks, 1);
@@ -90,7 +91,7 @@ void main() {
     );
     addTearDown(next.dispose);
     await next.finish();
-    expect(app.platform.permissionAsks, 1);
+    expect(app.platform.permissionAsks, 2);
   });
 
   test('back steps back and then leaves', () {

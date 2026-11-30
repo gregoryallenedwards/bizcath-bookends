@@ -142,7 +142,6 @@ class MorningViewModel extends ChangeNotifier {
     _saving = true;
     notifyListeners();
     final chosen = goal;
-    final firstEver = !_days.all.any((day) => day.morningDone);
     await _days.save(
       DayRecord(
         date: date,
@@ -169,8 +168,9 @@ class MorningViewModel extends ChangeNotifier {
         ),
       ),
     );
-    // Asked once there has been a morning, not before.
-    if (firstEver) await _reminders.requestPermission();
+    // Only after a morning, never before. Android asks the user just once, so
+    // calling this every time also covers an upgrade from an earlier build.
+    await _reminders.requestPermission();
   }
 
   void _choose(GoalChoice choice) {

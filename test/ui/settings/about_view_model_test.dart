@@ -1,4 +1,7 @@
 // Copyright the BizCath contributors.
+
+import 'dart:io';
+
 import 'package:bookends/ui/settings/about_view_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -15,5 +18,12 @@ void main() {
     expect(viewModel.buildType, 'official');
     await viewModel.open(AboutViewModel.maker);
     expect(app.links.opened.single.host, 'gregoryallenedwards.com');
+  });
+
+  test('the shown version and build number match pubspec.yaml', () {
+    expect(
+      File('pubspec.yaml').readAsLinesSync(),
+      contains('version: $appVersion+$appBuildNumber'),
+    );
   });
 }
