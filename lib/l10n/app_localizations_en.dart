@@ -1074,7 +1074,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get widgetPrivacy => 'Show feeling and goal on widgets';
+  String get widgetPrivacy => 'Show feeling on widgets';
 
   @override
   String get haptics => 'Haptics';
@@ -1727,4 +1727,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String announceWithExpression(Object announcement, Object expression) {
     return '$announcement, $expression';
   }
+
+  @override
+  String get remindersPaused => 'Reminders paused while you were away';
+
+  @override
+  String get welcomeBack => 'There you are. Good to see you.';
 }

@@ -29,11 +29,13 @@ class PlatformService {
     int? eveningMinutes,
     String? morningDoneOn,
     String? eveningDoneOn,
+    String? pausedFrom,
   }) => _channel.invokeMethod('scheduleReminders', {
     'morningMinutes': morningMinutes,
     'eveningMinutes': eveningMinutes,
     'morningDoneOn': morningDoneOn,
     'eveningDoneOn': eveningDoneOn,
+    'pausedFrom': pausedFrom,
   });
 
   Future<void> requestNotifications() =>

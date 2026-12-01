@@ -12,6 +12,8 @@ class SystemSync {
   void start() {
     _deps.settings.addListener(sync);
     _deps.days.addListener(sync);
+    _deps.visits.addListener(sync);
+    _deps.away.addListener(sync);
     _deps.lines.addListener(sync);
     sync();
   }
@@ -30,15 +32,16 @@ class SystemSync {
       _deps.settings.current,
       morningDoneOn: today?.morningDone ?? false ? date : null,
       eveningDoneOn: today?.eveningDone ?? false ? date : null,
+      pausedFrom: _deps.away.pausedFrom,
     );
     await _deps.widgets.publish(
       widgetPlan(
         now: now,
         firstRunDone: _deps.settings.current.firstRunDone,
-        showFeelingAndGoal: _deps.settings.current.widgetFeelingAndGoal,
+        showFeeling: _deps.settings.current.widgetFeelingAndGoal,
         eveningMinutes: _deps.settings.current.eveningMinutes,
         dayFor: _deps.days.storedDayFor,
-        lineFor: _deps.lines.shownOn,
+        progress: _deps.visits.storedProgress,
       ),
     );
   }
@@ -46,6 +49,8 @@ class SystemSync {
   void stop() {
     _deps.settings.removeListener(sync);
     _deps.days.removeListener(sync);
+    _deps.visits.removeListener(sync);
+    _deps.away.removeListener(sync);
     _deps.lines.removeListener(sync);
   }
 }

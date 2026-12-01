@@ -7,17 +7,18 @@ import 'package:flutter/foundation.dart';
 
 import '../../app/day_clock.dart';
 import '../../app/today_state_machine.dart';
+import '../../data/repositories/away_repository.dart';
 import '../../data/repositories/clock_repository.dart';
 import '../../data/repositories/day_repository.dart';
 import '../../data/repositories/focus_repository.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../data/repositories/visit_repository.dart';
-import '../../domain/content/kitchen_counts.dart';
 import '../../domain/models/day_record.dart';
 import '../../domain/models/today_state.dart';
 import '../../domain/models/visit.dart';
 import '../../domain/rules/progress.dart';
 import '../../l10n/kitchen_labels.dart';
+import '../../l10n/kitchen_lines.dart' as kitchen_lines;
 
 /// The Kitchen tab (docs/CORE_LOOP_SPEC.md section 4): whose turn it is, and
 /// what has been earned, all in words.
@@ -26,6 +27,7 @@ class KitchenViewModel extends ChangeNotifier {
     required this._clock,
     required this._days,
     required this._visits,
+    required this._away,
     required this._settings,
     required this._focus,
     Duration tick = const Duration(seconds: 10),
@@ -39,11 +41,19 @@ class KitchenViewModel extends ChangeNotifier {
   final ClockRepository _clock;
   final DayRepository _days;
   final VisitRepository _visits;
+  final AwayRepository _away;
   final SettingsRepository _settings;
   final FocusRepository _focus;
   late final Timer _timer;
 
-  List<Listenable> get _sources => [_clock, _days, _visits, _settings, _focus];
+  List<Listenable> get _sources => [
+    _clock,
+    _days,
+    _visits,
+    _away,
+    _settings,
+    _focus,
+  ];
 
   DateTime get now => _clock.now();
 
@@ -80,6 +90,11 @@ class KitchenViewModel extends ChangeNotifier {
   /// "Make Cocoa" is offered in the evening window until the visit counts.
   bool get makeCocoaOffered => inEveningWindow && !eveningDone;
 
+  /// Said once, after a long time away.
+  bool get welcomeBack => _away.welcomeBack;
+
+  Future<void> welcomed() => _away.welcomed();
+
   String get greeting => switch (now.hour) {
     < 12 => strings.greetingMorning,
     < 17 => strings.greetingAfternoon,
@@ -90,59 +105,27 @@ class KitchenViewModel extends ChangeNotifier {
 
   String get cocoaExpression => strings.expCool;
 
-  static String _list(Iterable<String> names) =>
-      names.isEmpty ? strings.noneYet : names.join(', ');
+  String get kitchenLine => kitchen_lines.kitchenLine(_progress);
 
-  int get _kitchen => _progress.kitchen;
+  String get kitchenDescriptionLine => kitchenDescription(_progress.kitchen);
 
-  String get kitchenLine =>
-      strings.kitchenOf(kitchenName(_kitchen), _kitchen + 1, kitchenCount);
+  String get shelvesLine => kitchen_lines.shelvesLine(_progress);
 
-  String get kitchenDescriptionLine => kitchenDescription(_kitchen);
+  String get broughtLine => kitchen_lines.broughtLine(_progress);
 
-  String get shelvesLine =>
-      strings.onTheShelves(_list(_progress.inThisKitchen.map(itemName)));
+  String get growingLine => kitchen_lines.growingLine(_progress);
 
-  String get broughtLine =>
-      strings.broughtWithYou(_list(_progress.broughtWithYou.map(itemName)));
+  String get windowsillLine => kitchen_lines.windowsillLine(_progress);
 
-  String get growingLine => strings.growingNow(
-    plantName(_progress.currentPlant),
-    stageName(_progress.currentPlantStage),
-    _progress.currentPlantStage,
-    plantStages,
-  );
+  String get skyLine => kitchen_lines.skyLine(_progress);
 
-  String get windowsillLine => strings.onTheWindowsill(
-    _list([
-      for (var i = 0; i < _progress.plantsOnWindowsill; i++) plantName(i),
-    ]),
-  );
-
-  String get skyLine => strings.constellationStars(
-    constellationName(_progress.currentConstellation),
-    _progress.starsInCurrent,
-    starsPerConstellation,
-  );
-
-  String get finishedLine => strings.constellationsFinished(
-    _list([
-      for (var i = 0; i < _progress.constellationsFinished; i++)
-        constellationName(i),
-    ]),
-  );
+  String get finishedLine => kitchen_lines.finishedLine(_progress);
 
   int get daysThisWeek => _progress.daysInWeekOf(_date);
 
-  String get daysLine => strings.daysThisWeek(daysThisWeek);
+  String get daysLine => kitchen_lines.daysLine(daysThisWeek);
 
-  /// What comes next this week, and never anything about days not visited.
-  String get nextLine => switch (daysThisWeek) {
-    < 2 => strings.nextItemDay2,
-    < 4 => strings.nextItemDay4,
-    < specialWeekDay => strings.nextSpecial,
-    _ => strings.weekSpecial,
-  };
+  String get nextLine => kitchen_lines.nextLine(daysThisWeek);
 
   /// Re-reads the clock, for example when the app returns to the foreground.
   void refresh() => notifyListeners();

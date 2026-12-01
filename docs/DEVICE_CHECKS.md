@@ -22,9 +22,9 @@ Run before handing over a build. Use made-up answers. Note the build number
 ## Widgets and privacy
 - [ ] Both widgets are listed as "BizCath Bookends" and "BizCath Bookends:
       Steady".
-- [ ] With "Show feeling and goal on widgets" off, no feeling or goal shows at
-      any time of day.
-- [ ] With it on, they show during the day.
+- [ ] The main widget says whose turn it is, the plant, the stars and the week.
+- [ ] With "Show feeling on widgets" off, no feeling shows at any time of day.
+- [ ] With it on, it shows during the day and in the evening.
 - [ ] Each of the three Steady buttons opens its screen.
 - [ ] With large text, the widgets can still be read.
 - [ ] Leave the app unopened overnight: the widget changes in the morning.
@@ -35,6 +35,13 @@ Run before handing over a build. Use made-up answers. Note the build number
 - [ ] Start another, restart the phone, open the app: the time left is right.
 - [ ] A reminder or widget tap during a session does not end it; Today shows
       "Back to your session".
+
+## Away for a week
+- [ ] With the clock moved forward 8 days and no visit, the reminders stop on
+      their own and Settings says "Reminders paused while you were away". The
+      switch brings them back; so does a visit.
+- [ ] After a long time away, the Kitchen says "There you are. Good to see
+      you." once, and never how long it has been.
 
 ## Vibration
 - [ ] "Session done" vibrates.

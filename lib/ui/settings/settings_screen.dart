@@ -111,6 +111,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ],
                   ),
                 ),
+              if (_viewModel.remindersPaused)
+                SwitchListTile(
+                  title: Text(strings.remindersPaused),
+                  value: false,
+                  onChanged: (_) => _viewModel.resumeReminders(),
+                ),
               _time(
                 strings.morningReminder,
                 settings.morningMinutes,

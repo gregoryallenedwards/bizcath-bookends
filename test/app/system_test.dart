@@ -28,7 +28,7 @@ void main() {
   testWidgets('reminders and widgets follow what is stored', (tester) async {
     final app = await start(tester);
     expect(app.platform.reminders, (450, 1290));
-    expect(app.platform.widgets.first['title'], 'Tap to start');
+    expect(app.platform.widgets.first['title'], 'Make Toast');
 
     await tester.runAsync(
       () => app.deps.settings.save(

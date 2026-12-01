@@ -2,6 +2,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../app/day_clock.dart';
+import '../../data/repositories/away_repository.dart';
 import '../../data/repositories/clock_repository.dart';
 import '../../data/repositories/data_repository.dart';
 import '../../data/repositories/device_repository.dart';
@@ -15,16 +16,19 @@ import '../steady/steady_view_model.dart' show helplineAddress;
 class SettingsViewModel extends ChangeNotifier {
   SettingsViewModel({
     required this._clock,
+    required this._away,
     required this._settings,
     required this._data,
     required this._device,
     required this._reminders,
   }) {
     _settings.addListener(notifyListeners);
+    _away.addListener(notifyListeners);
     checkNotifications();
   }
 
   final ReminderRepository _reminders;
+  final AwayRepository _away;
   bool _notificationsOff = false;
   bool _disposed = false;
 
@@ -41,6 +45,11 @@ class SettingsViewModel extends ChangeNotifier {
 
   Future<void> openNotificationSettings() =>
       _reminders.openNotificationSettings();
+
+  /// A week with no visit has paused the reminders.
+  bool get remindersPaused => _away.remindersPaused;
+
+  Future<void> resumeReminders() => _away.resumeReminders();
 
   final ClockRepository _clock;
   final SettingsRepository _settings;
@@ -90,6 +99,7 @@ class SettingsViewModel extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _settings.removeListener(notifyListeners);
+    _away.removeListener(notifyListeners);
     super.dispose();
   }
 }

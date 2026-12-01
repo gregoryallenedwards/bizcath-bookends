@@ -27,6 +27,14 @@ object Schedule {
         return SimpleDateFormat("yyyy-MM-dd", Locale.US).format(time.time)
     }
 
+    /**
+     * True if reminders are quiet on [today]: from [pausedFrom] on, both
+     * "yyyy-MM-dd". With no such day they are never paused. The dates read the
+     * same in order as they do in time.
+     */
+    fun paused(today: String, pausedFrom: String?): Boolean =
+        pausedFrom != null && today >= pausedFrom
+
     /** The next time after [now] that the clock reads [minutes]. */
     fun nextTime(now: Long, minutes: Int): Long {
         val next = at(now).apply {

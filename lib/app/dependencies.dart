@@ -1,4 +1,5 @@
 // Copyright the BizCath contributors.
+import '../data/repositories/away_repository.dart';
 import '../data/repositories/clock_repository.dart';
 import '../data/repositories/data_repository.dart';
 import '../data/repositories/day_repository.dart';
@@ -50,6 +51,7 @@ class Dependencies {
     steady = SteadyRepository(_database);
     progress = ProgressRepository(_database);
     drafts = DraftRepository(progress);
+    away = AwayRepository(progress: progress, visits: visits, clock: clock);
     focus = FocusRepository(
       clock: clock,
       progress: progress,
@@ -81,6 +83,7 @@ class Dependencies {
   late final SteadyRepository steady;
   late final ProgressRepository progress;
   late final DraftRepository drafts;
+  late final AwayRepository away;
   late final FocusRepository focus;
   late final ReminderRepository reminders;
   late final WidgetRepository widgets;
@@ -100,6 +103,7 @@ class Dependencies {
     clock.dispose();
     days.dispose();
     visits.dispose();
+    away.dispose();
     lines.dispose();
     settings.dispose();
     steady.dispose();

@@ -62,6 +62,9 @@ class FakePlatformService implements PlatformService {
   String? launchRoute;
   (int?, int?) reminders = (null, null);
 
+  /// The first day on which reminders stay quiet, as told to Android.
+  String? reminderPausedFrom;
+
   /// The days already done, as told to the reminders: morning, evening.
   (String?, String?) remindersDone = (null, null);
   int focusFinishes = 0;
@@ -93,7 +96,9 @@ class FakePlatformService implements PlatformService {
     int? eveningMinutes,
     String? morningDoneOn,
     String? eveningDoneOn,
+    String? pausedFrom,
   }) async {
+    reminderPausedFrom = pausedFrom;
     reminders = (morningMinutes, eveningMinutes);
     remindersDone = (morningDoneOn, eveningDoneOn);
   }

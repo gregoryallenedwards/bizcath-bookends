@@ -195,7 +195,7 @@ void main() {
     // Let the message go.
     await tester.pump(const Duration(seconds: 5));
     await tester.pump(const Duration(seconds: 1));
-    await tap(tester, 'Show feeling and goal on widgets');
+    await tap(tester, 'Show feeling on widgets');
     expect(app.deps.settings.current.widgetFeelingAndGoal, isTrue);
     await tap(tester, 'Feelings');
     await tap(tester, 'About Bookends');

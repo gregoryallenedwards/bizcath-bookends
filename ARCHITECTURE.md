@@ -71,6 +71,11 @@ run with `cd android && ./gradlew app:scheduleTest`. They are a plain program,
 because the usual test libraries are not under a licence this project takes.
 Run them, and `docs/DEVICE_CHECKS.md`, before handing over a build.
 
+After a week with no visit the reminders pause by themselves: Dart tells
+Android the first day on which they stay quiet (`pausedFrom`), and Android
+shows and sets nothing from then on. A visit or the Settings switch sends a new
+day. `AwayRepository` works this out from the visits.
+
 Reminder alarms are windowed and may run up to 15 minutes late. Dart tells
 Android which of today's moments are done, and a reminder for a done moment is
 not shown. A focus session has no foreground service; its "Session done"
