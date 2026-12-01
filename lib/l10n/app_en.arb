@@ -639,7 +639,7 @@
   "@reminderWontArrive": {"description": "Under each reminder time when notifications are off", "x-section": "Settings", "x-source": "builder placeholder", "placeholders": {"time": {"type": "Object"}}},
   "switchOn": "{label} on",
   "@switchOn": {"description": "Screen reader: a reminder's switch", "x-section": "Settings", "x-source": "builder placeholder", "placeholders": {"label": {"type": "Object"}}},
-  "widgetPrivacy": "Show feeling and goal on widgets",
+  "widgetPrivacy": "Show feeling on widgets",
   "@widgetPrivacy": {"description": "Settings switch", "x-section": "Settings", "x-source": "spec"},
   "haptics": "Haptics",
   "@haptics": {"description": "Settings switch", "x-section": "Settings", "x-source": "spec"},
@@ -1038,5 +1038,9 @@
   "constellation12": "The Little Boat",
   "@constellation12": {"description": "Constellation 12", "x-section": "Kitchen content", "x-source": "spec"},
   "announceWithExpression": "{announcement}, {expression}",
-  "@announceWithExpression": {"description": "Screen reader: a character and how they look", "x-section": "Kitchen and visits", "x-source": "builder placeholder", "placeholders": {"announcement": {"type": "Object"}, "expression": {"type": "Object"}}}
+  "@announceWithExpression": {"description": "Screen reader: a character and how they look", "x-section": "Kitchen and visits", "x-source": "builder placeholder", "placeholders": {"announcement": {"type": "Object"}, "expression": {"type": "Object"}}},
+  "remindersPaused": "Reminders paused while you were away",
+  "@remindersPaused": {"description": "Settings switch, after a week with no visit", "x-section": "Kitchen and visits", "x-source": "spec"},
+  "welcomeBack": "There you are. Good to see you.",
+  "@welcomeBack": {"description": "Kitchen, once, after a long time away", "x-section": "Kitchen and visits", "x-source": "spec"}
 }

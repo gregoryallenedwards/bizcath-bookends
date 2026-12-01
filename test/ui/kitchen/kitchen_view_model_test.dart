@@ -15,6 +15,7 @@ void main() {
       clock: app.deps.clock,
       days: app.deps.days,
       visits: app.deps.visits,
+      away: app.deps.away,
       settings: app.deps.settings,
       focus: app.deps.focus,
     );
@@ -123,5 +124,13 @@ void main() {
     for (final word in ['missed', 'lost', 'broke', 'streak', 'catch up']) {
       expect(all, isNot(contains(word)));
     }
+  });
+
+  test('says hello once after a long time away', () async {
+    expect(viewModel.welcomeBack, isFalse);
+    await app.deps.visits.record(visit(10, VisitKind.morning));
+    expect(viewModel.welcomeBack, isTrue);
+    await viewModel.welcomed();
+    expect(viewModel.welcomeBack, isFalse);
   });
 }

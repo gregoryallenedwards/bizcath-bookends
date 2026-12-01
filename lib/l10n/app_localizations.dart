@@ -2017,7 +2017,7 @@ abstract class AppLocalizations {
   /// Settings switch
   ///
   /// In en, this message translates to:
-  /// **'Show feeling and goal on widgets'**
+  /// **'Show feeling on widgets'**
   String get widgetPrivacy;
 
   /// Settings switch
@@ -3213,6 +3213,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{announcement}, {expression}'**
   String announceWithExpression(Object announcement, Object expression);
+
+  /// Settings switch, after a week with no visit
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders paused while you were away'**
+  String get remindersPaused;
+
+  /// Kitchen, once, after a long time away
+  ///
+  /// In en, this message translates to:
+  /// **'There you are. Good to see you.'**
+  String get welcomeBack;
 }
 
 class _AppLocalizationsDelegate

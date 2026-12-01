@@ -71,6 +71,10 @@ class _KitchenScreenState extends State<KitchenScreen> {
                   child: Text(viewModel.greeting, style: theme.headlineMedium),
                 ),
                 const SizedBox(height: 16),
+                if (viewModel.welcomeBack) ...[
+                  Text(strings.welcomeBack),
+                  const SizedBox(height: 12),
+                ],
                 if (viewModel.makeToastOffered) ...[
                   Text(
                     strings.characterLine(
@@ -80,7 +84,10 @@ class _KitchenScreenState extends State<KitchenScreen> {
                   ),
                   const SizedBox(height: 8),
                   FilledButton(
-                    onPressed: () => context.push(Routes.morning),
+                    onPressed: () {
+                      viewModel.welcomed();
+                      context.push(Routes.morning);
+                    },
                     child: Text(strings.makeToast),
                   ),
                 ] else if (viewModel.makeCocoaOffered) ...[
@@ -92,7 +99,10 @@ class _KitchenScreenState extends State<KitchenScreen> {
                   ),
                   const SizedBox(height: 8),
                   FilledButton(
-                    onPressed: () => context.push(Routes.evening),
+                    onPressed: () {
+                      viewModel.welcomed();
+                      context.push(Routes.evening);
+                    },
                     child: Text(strings.makeCocoa),
                   ),
                 ] else
@@ -103,7 +113,10 @@ class _KitchenScreenState extends State<KitchenScreen> {
                   ),
                 const SizedBox(height: 12),
                 OutlinedButton(
-                  onPressed: () => context.push(Routes.steady),
+                  onPressed: () {
+                    viewModel.welcomed();
+                    context.push(Routes.steady);
+                  },
                   child: Text(strings.breatheAndFocus),
                 ),
                 _heading(context, strings.sectionKitchen),

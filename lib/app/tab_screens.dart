@@ -47,6 +47,7 @@ class TabScreens {
   Widget settings() => SettingsScreen(
     createViewModel: () => SettingsViewModel(
       clock: _deps.clock,
+      away: _deps.away,
       settings: _deps.settings,
       data: _deps.data,
       device: _deps.device,

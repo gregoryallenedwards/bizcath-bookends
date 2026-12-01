@@ -18,10 +18,13 @@ object Reminders {
     private const val DONE = "done_"
     private const val AT = "at_"
     private const val MINUTES = "minutes_"
+    private const val PAUSED_FROM = "paused_from"
 
     /**
      * Times are minutes after midnight, null meaning switched off. The "done"
      * values are the day, "yyyy-MM-dd", whose moment has been completed.
+     * From the day [pausedFrom] on, nothing is shown or set: the app has not
+     * been visited for a week. The next visit sends a new schedule.
      */
     fun save(
         context: Context,
@@ -29,12 +32,14 @@ object Reminders {
         evening: Int?,
         morningDone: String?,
         eveningDone: String?,
+        pausedFrom: String?,
     ) {
         Alarms.prefs(context).edit()
             .putInt(Kind.morning.name, morning ?: -1)
             .putInt(Kind.evening.name, evening ?: -1)
             .putString(DONE + Kind.morning.name, morningDone)
             .putString(DONE + Kind.evening.name, eveningDone)
+            .putString(PAUSED_FROM, pausedFrom)
             .apply()
         for (kind in Kind.entries) schedule(context, kind, keepDue = true)
     }
@@ -52,7 +57,7 @@ object Reminders {
         val prefs = Alarms.prefs(context)
         val intent = Alarms.broadcast(context, ACTION + kind.name)
         val minutes = prefs.getInt(kind.name, -1)
-        if (minutes < 0) {
+        if (minutes < 0 || isPaused(prefs)) {
             Alarms.cancel(context, intent)
             prefs.edit().remove(AT + kind.name).apply()
             return
@@ -73,12 +78,21 @@ object Reminders {
         Alarms.set(context, next, intent)
     }
 
+    private fun isPaused(prefs: android.content.SharedPreferences) =
+        Schedule.paused(
+            Schedule.dayOf(System.currentTimeMillis()),
+            prefs.getString(PAUSED_FROM, null),
+        )
+
     /** True if [action] was a reminder falling due. */
     fun onAlarm(context: Context, action: String): Boolean {
         if (!action.startsWith(ACTION)) return false
         val kind = Kind.valueOf(action.removePrefix(ACTION))
-        val done = Alarms.prefs(context).getString(DONE + kind.name, null)
-        if (done != Schedule.dayOf(System.currentTimeMillis())) show(context, kind.name)
+        val prefs = Alarms.prefs(context)
+        val done = prefs.getString(DONE + kind.name, null)
+        if (done != Schedule.dayOf(System.currentTimeMillis()) && !isPaused(prefs)) {
+            show(context, kind.name)
+        }
         schedule(context, kind, keepDue = false)
         return true
     }

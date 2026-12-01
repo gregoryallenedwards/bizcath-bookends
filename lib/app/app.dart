@@ -33,6 +33,7 @@ class _BookendsAppState extends State<BookendsApp> {
     clock: _deps.clock,
     days: _deps.days,
     visits: _deps.visits,
+    away: _deps.away,
     settings: _deps.settings,
     focus: _deps.focus,
   );

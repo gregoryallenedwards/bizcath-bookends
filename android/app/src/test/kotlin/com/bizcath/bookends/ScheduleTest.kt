@@ -51,6 +51,13 @@ private fun timeZones() {
     TimeZone.setDefault(home)
 }
 
+private fun pausing() {
+    same(false, Schedule.paused("2026-11-26", null), "never paused")
+    same(false, Schedule.paused("2026-11-25", "2026-11-26"), "day before")
+    same(true, Schedule.paused("2026-11-26", "2026-11-26"), "that day")
+    same(true, Schedule.paused("2027-01-02", "2026-12-30"), "across a year end")
+}
+
 private fun lateReminders() {
     val due = millis("2026-11-26T07:30")
     same(true, Schedule.stillComing(due, due, WINDOW), "just due")
@@ -90,6 +97,7 @@ fun main() {
     nextTimes()
     summerTime()
     timeZones()
+    pausing()
     lateReminders()
     evenings()
     widgetChanges()

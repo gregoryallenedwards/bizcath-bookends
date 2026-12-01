@@ -98,6 +98,7 @@ class MainActivity : FlutterActivity() {
                 call.argument<Int>("eveningMinutes"),
                 call.argument<String>("morningDoneOn"),
                 call.argument<String>("eveningDoneOn"),
+                call.argument<String>("pausedFrom"),
             )
             "requestNotifications" -> requestNotifications()
             "fireReminder" -> Reminders.show(this, call.arguments as String)

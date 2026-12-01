@@ -9,9 +9,9 @@
     <!-- spec | Widget picker -->
     <string name="widget_steady_name">BizCath Bookends: Steady</string>
     <!-- spec | Morning notification -->
-    <string name="reminder_morning">Toast is up. How are you this morning?</string>
+    <string name="reminder_morning">Toast\'s ready when you are.</string>
     <!-- spec | Evening notification -->
-    <string name="reminder_evening">Cocoa\'s here when you\'re ready.</string>
+    <string name="reminder_evening">Cocoa\'s warming up.</string>
     <!-- builder placeholder | Notification channel in system settings -->
     <string name="channel_reminders">Morning and evening reminders</string>
     <!-- builder placeholder | Notification channel in system settings -->

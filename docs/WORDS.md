@@ -397,7 +397,7 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | `openNotificationSettings` | Button to the system setting | builder placeholder | Open settings |
 | `reminderWontArrive` | Under each reminder time when notifications are off | builder placeholder | {time} · won't arrive |
 | `switchOn` | Screen reader: a reminder's switch | builder placeholder | {label} on |
-| `widgetPrivacy` | Settings switch | spec | Show feeling and goal on widgets |
+| `widgetPrivacy` | Settings switch | spec | Show feeling on widgets |
 | `haptics` | Settings switch | spec | Haptics |
 | `reducedMotion` | Settings row | spec | Reduced motion |
 | `motionSystem` | Reduced motion choice | spec | follow system |
@@ -622,6 +622,8 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | Key | Where | Source | English |
 |---|---|---|---|
 | `announceWithExpression` | Screen reader: a character and how they look | builder placeholder | {announcement}, {expression} |
+| `remindersPaused` | Settings switch, after a week with no visit | spec | Reminders paused while you were away |
+| `welcomeBack` | Kitchen, once, after a long time away | spec | There you are. Good to see you. |
 
 ## Android: launcher, notifications, widgets (`strings.xml`)
 
@@ -630,8 +632,8 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | `app_name` | Launcher name | spec | BizCath Bookends |
 | `widget_main_name` | Widget picker | spec | BizCath Bookends |
 | `widget_steady_name` | Widget picker | spec | BizCath Bookends: Steady |
-| `reminder_morning` | Morning notification | spec | Toast is up. How are you this morning? |
-| `reminder_evening` | Evening notification | spec | Cocoa's here when you're ready. |
+| `reminder_morning` | Morning notification | spec | Toast's ready when you are. |
+| `reminder_evening` | Evening notification | spec | Cocoa's warming up. |
 | `channel_reminders` | Notification channel in system settings | builder placeholder | Morning and evening reminders |
 | `channel_focus` | Notification channel in system settings | builder placeholder | Focus session |
 | `channel_focus_done` | Notification channel in system settings | builder placeholder | Focus session done |

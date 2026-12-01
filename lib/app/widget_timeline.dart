@@ -1,9 +1,9 @@
 // Copyright the BizCath contributors.
 import '../l10n/labels.dart';
+import '../l10n/kitchen_lines.dart';
 import '../l10n/strings.dart';
-import '../domain/content/words.dart';
 import '../domain/models/day_record.dart';
-import '../domain/models/line.dart';
+import '../domain/rules/progress.dart';
 import '../domain/models/today_state.dart';
 import '../domain/models/widget_entry.dart';
 import 'day_clock.dart';
@@ -16,8 +16,8 @@ List<WidgetEntry> widgetTimeline({
   required DateTime now,
   required int eveningMinutes,
   required DayRecord? Function(DateTime date) dayFor,
-  required Line? Function(Morning? morning) lineFor,
-  bool showFeelingAndGoal = false,
+  required Progress progress,
+  bool showFeeling = false,
   int days = 14,
 }) {
   final first = dayDateOf(now);
@@ -45,8 +45,8 @@ List<WidgetEntry> widgetTimeline({
         moment,
         eveningMinutes,
         dayFor(dayDateOf(moment)),
-        lineFor,
-        showFeelingAndGoal,
+        progress,
+        showFeeling,
       ),
   ];
 }
@@ -58,16 +58,22 @@ WidgetPlan widgetPlan({
   required bool firstRunDone,
   required int eveningMinutes,
   required DayRecord? Function(DateTime date) dayFor,
-  required Line? Function(Morning? morning) lineFor,
-  bool showFeelingAndGoal = false,
+  required Progress progress,
+  bool showFeeling = false,
   int days = 14,
 }) {
   WidgetEntry nothingDone(DateTime moment) =>
-      _entry(moment, eveningMinutes, null, lineFor, showFeelingAndGoal);
+      _entry(moment, eveningMinutes, null, progress, showFeeling);
   final today = dayDateOf(now);
   if (!firstRunDone) {
     return WidgetPlan(
-      entries: [nothingDone(momentOn(today, dayStartHour * 60))],
+      entries: [
+        WidgetEntry(
+          from: momentOn(today, dayStartHour * 60),
+          title: strings.widgetTapToStart,
+          route: Routes.morning,
+        ),
+      ],
     );
   }
   final after = DateTime(today.year, today.month, today.day + days);
@@ -76,8 +82,8 @@ WidgetPlan widgetPlan({
       now: now,
       eveningMinutes: eveningMinutes,
       dayFor: dayFor,
-      lineFor: lineFor,
-      showFeelingAndGoal: showFeelingAndGoal,
+      progress: progress,
+      showFeeling: showFeeling,
       days: days,
     ),
     coveredUntil: momentOn(after, dayStartHour * 60),
@@ -91,11 +97,11 @@ WidgetEntry _entry(
   DateTime moment,
   int eveningMinutes,
   DayRecord? day,
-  Line? Function(Morning? morning) lineFor,
-  bool showFeelingAndGoal,
+  Progress progress,
+  bool showFeeling,
 ) {
-  final morning = day?.morning;
-  final feeling = morning?.checkIn.feeling?.label;
+  final feeling = day?.morning?.checkIn.feeling?.label;
+  final week = daysLine(progress.daysInWeekOf(dayDateOf(moment)));
   final state = todayStateFor(
     now: moment,
     eveningMinutes: eveningMinutes,
@@ -104,35 +110,35 @@ WidgetEntry _entry(
   return switch (state) {
     TodayState.beforeMorning => WidgetEntry(
       from: moment,
-      title: strings.widgetTapToStart,
-      footer: strings.widgetMorning,
+      title: strings.makeToast,
+      body: growingLine(progress),
+      footer: week,
       route: Routes.morning,
     ),
     TodayState.duringDay => WidgetEntry(
       from: moment,
-      title: strings.tabToday,
-      body: lineFor(morning)?.text ?? '',
-      footer: showFeelingAndGoal
-          ? [?feeling, morning?.goal ?? strings.widgetNoGoalToday].join(' · ')
-          : '',
+      title: strings.toastDoneToday,
+      body: growingLine(progress),
+      footer: [if (showFeeling) ?feeling, week].join(' · '),
       route: Routes.today,
     ),
     TodayState.evening => WidgetEntry(
       from: moment,
       cocoa: true,
-      title: strings.widgetHowNow,
-      body: strings.talkToCocoa,
-      footer: !showFeelingAndGoal
-          ? ''
-          : feeling == null
-          ? strings.widgetNoCheckIn
-          : strings.widgetThisMorning(feeling),
+      title: strings.makeCocoa,
+      body: skyLine(progress),
+      footer: [
+        if (showFeeling && feeling != null) strings.widgetThisMorning(feeling),
+        week,
+      ].join(' · '),
       route: Routes.evening,
     ),
     TodayState.night => WidgetEntry(
       from: moment,
       cocoa: true,
-      title: wordsFor(dayDateOf(moment), goodnightWords),
+      title: strings.cocoaDoneToday,
+      body: skyLine(progress),
+      footer: week,
       route: Routes.today,
     ),
   };

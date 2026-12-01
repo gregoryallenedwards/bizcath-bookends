@@ -11,11 +11,13 @@ class ReminderRepository {
   final PlatformService _platform;
 
   /// No reminders until the first run has been done. A reminder falling due
-  /// on a day whose moment is already done is not shown.
+  /// on a day whose moment is already done is not shown, nor any from
+  /// [pausedFrom] on, which a visit or the Settings switch moves.
   Future<void> apply(
     AppSettings settings, {
     DateTime? morningDoneOn,
     DateTime? eveningDoneOn,
+    DateTime? pausedFrom,
   }) {
     final ready = settings.firstRunDone;
     return _platform.scheduleReminders(
@@ -27,6 +29,7 @@ class ReminderRepository {
           : null,
       morningDoneOn: _day(morningDoneOn),
       eveningDoneOn: _day(eveningDoneOn),
+      pausedFrom: _day(pausedFrom),
     );
   }
 

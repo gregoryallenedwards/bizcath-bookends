@@ -27,6 +27,7 @@ void main() {
         clock: app.deps.clock,
         days: app.deps.days,
         visits: app.deps.visits,
+        away: app.deps.away,
         settings: app.deps.settings,
         focus: app.deps.focus,
       );
