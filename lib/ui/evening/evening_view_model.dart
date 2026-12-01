@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+
 import 'package:flutter/foundation.dart';
 
 import '../../app/day_clock.dart';

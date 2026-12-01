@@ -1,10 +1,12 @@
 // Copyright the BizCath contributors.
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
 import '../common/character.dart';
-import '../common/messages.dart';
+import '../common/date_labels.dart';
 import 'first_run_view_model.dart';
 
 const _gap = SizedBox(height: 16);
@@ -36,9 +38,7 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
   }
 
   Widget _timeRow(String label, int minutes, ValueChanged<int> onPicked) {
-    final time =
-        '${(minutes ~/ 60).toString().padLeft(2, '0')}:'
-        '${(minutes % 60).toString().padLeft(2, '0')}';
+    final time = minutesLabel(minutes);
     return ListTile(
       contentPadding: EdgeInsets.zero,
       title: Text(label),
@@ -48,57 +48,46 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
   }
 
   List<Widget> _introduction() => [
-    const CharacterSays(
-      character: Character.toast,
-      words:
-          "Hi, I'm Toast. I'll see you each morning to ask how you are, "
-          'and hand you a line for the day. '
-          "If you like, we'll pick one small thing together.",
-    ),
+    CharacterSays(character: Character.toast, words: strings.introToast),
     _gap,
-    const CharacterSays(
-      character: Character.cocoa,
-      words:
-          "And I'm Cocoa. I'll see you in the evening to ask how you are now. "
-          "Whatever the day brings, we'll close it gently.",
-    ),
+    CharacterSays(character: Character.cocoa, words: strings.introCocoa),
     _gap,
-    FilledButton(onPressed: _viewModel.next, child: const Text('Next')),
+    FilledButton(onPressed: _viewModel.next, child: Text(strings.next)),
   ];
 
   List<Widget> _times() => [
-    const Text('When would you like each moment?'),
-    _timeRow('Morning', _viewModel.morningMinutes, _viewModel.setMorning),
-    _timeRow('Evening', _viewModel.eveningMinutes, _viewModel.setEvening),
+    Text(strings.timesQuestion),
+    _timeRow(strings.morning, _viewModel.morningMinutes, _viewModel.setMorning),
+    _timeRow(strings.evening, _viewModel.eveningMinutes, _viewModel.setEvening),
     if (!_viewModel.timesInOrder)
-      Semantics(liveRegion: true, child: const Text(timesOrderMessage)),
+      Semantics(liveRegion: true, child: Text(strings.timesOrder)),
     _gap,
     TextFormField(
       initialValue: _viewModel.firstName,
       maxLength: 40,
       onChanged: _viewModel.setFirstName,
       textCapitalization: TextCapitalization.words,
-      decoration: const InputDecoration(
-        labelText: 'Your first name (optional)',
-        border: OutlineInputBorder(),
+      decoration: InputDecoration(
+        labelText: strings.firstName,
+        border: const OutlineInputBorder(),
       ),
     ),
     _gap,
     FilledButton(
       onPressed: _viewModel.timesInOrder ? _viewModel.next : null,
-      child: const Text('Next'),
+      child: Text(strings.next),
     ),
   ];
 
   List<Widget> _notMedical() => [
-    const Text('Bookends is not a medical or crisis service.'),
+    Text(strings.notMedical),
     _gap,
     FilledButton(
       onPressed: () async {
         await _viewModel.finish();
         if (mounted) context.go(Routes.today);
       },
-      child: const Text('Go to Today'),
+      child: Text(strings.goToToday),
     ),
   ];
 
@@ -116,7 +105,7 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
             leading: _viewModel.page == 0
                 ? null
                 : BackButton(onPressed: _viewModel.back),
-            title: Text('Welcome · ${_viewModel.page + 1} of 3'),
+            title: Text(strings.welcomeStep(_viewModel.page + 1)),
           ),
           body: SafeArea(
             child: ListView(

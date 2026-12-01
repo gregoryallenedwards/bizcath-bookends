@@ -3,28 +3,9 @@ import 'feeling.dart';
 
 enum GoalSource { suggested, own, none }
 
-enum GoalOutcome {
-  did('Did it'),
-  partly('Partly'),
-  notToday('Not today');
+enum GoalOutcome { did, partly, notToday }
 
-  const GoalOutcome(this.label);
-
-  final String label;
-}
-
-enum GoodKind {
-  people('people'),
-  rest('rest'),
-  outside('outside'),
-  smallWin('a small win'),
-  work('work'),
-  own('write my own');
-
-  const GoodKind(this.label);
-
-  final String label;
-}
+enum GoodKind { people, rest, outside, smallWin, work, own }
 
 /// How someone was at one of the two moments.
 class CheckIn {
@@ -65,13 +46,6 @@ class Evening {
   final GoalOutcome? outcome;
   final GoodKind? goodKind;
   final String? goodText;
-
-  /// The good thing in words: the typed text, or the chip that was tapped.
-  String? get goodThing => switch (goodKind) {
-    null => null,
-    GoodKind.own => goodText,
-    final kind => kind.label,
-  };
 }
 
 /// What has been recorded for one day. A day runs from 04:00 to 03:59.

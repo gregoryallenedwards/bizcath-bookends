@@ -1,4 +1,7 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -32,16 +35,16 @@ class _SteadyScreenState extends State<SteadyScreen> {
   };
 
   static String _hint(SteadyKind kind) => switch (kind) {
-    SteadyKind.breathe => 'slow, guided',
-    SteadyKind.ground => 'notice five things',
-    SteadyKind.refocus => 'settle, then back to it',
-    SteadyKind.focus => 'a stretch of work',
+    SteadyKind.breathe => strings.hintBreathe,
+    SteadyKind.ground => strings.hintGround,
+    SteadyKind.refocus => strings.hintRefocus,
+    SteadyKind.focus => strings.hintFocus,
   };
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Steady')),
+      appBar: AppBar(title: Text(strings.steady)),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: _viewModel,
@@ -49,7 +52,7 @@ class _SteadyScreenState extends State<SteadyScreen> {
             padding: const EdgeInsets.all(20),
             children: [
               Text(
-                'How long have you got?',
+                strings.howLong,
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
               const SizedBox(height: 8),
@@ -58,7 +61,7 @@ class _SteadyScreenState extends State<SteadyScreen> {
                 children: [
                   for (final minutes in const [1, 3, 5])
                     ChoiceChip(
-                      label: Text('$minutes min'),
+                      label: Text(strings.minutes(minutes)),
                       selected: _viewModel.minutes == minutes,
                       onSelected: (_) => _viewModel.setMinutes(minutes),
                     ),
@@ -77,7 +80,7 @@ class _SteadyScreenState extends State<SteadyScreen> {
               const SizedBox(height: 24),
               TextButton(
                 onPressed: _viewModel.openHelpline,
-                child: const Text('Need more help? Talk to someone now'),
+                child: Text(strings.needHelp),
               ),
             ],
           ),

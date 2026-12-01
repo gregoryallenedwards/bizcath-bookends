@@ -1,4 +1,7 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -69,8 +72,10 @@ class _LookBackScreenState extends State<LookBackScreen> {
   Widget _row(DayRecord day) => ListTile(
     title: Text(dateLabel(day.date)),
     subtitle: Text(
-      '${day.morning?.checkIn.feeling?.label ?? 'no check-in'} → '
-      '${day.evening?.checkIn.feeling?.label ?? 'no check-in'}',
+      strings.fromTo(
+        day.morning?.checkIn.feeling?.label ?? strings.noCheckIn,
+        day.evening?.checkIn.feeling?.label ?? strings.noCheckIn,
+      ),
     ),
     trailing: const Icon(Icons.chevron_right),
     onTap: () => _open(day.date),
@@ -79,7 +84,7 @@ class _LookBackScreenState extends State<LookBackScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Look back')),
+      appBar: AppBar(title: Text(strings.tabLookBack)),
       body: ListenableBuilder(
         listenable: _viewModel,
         builder: (context, _) {
@@ -90,7 +95,7 @@ class _LookBackScreenState extends State<LookBackScreen> {
               Row(
                 children: [
                   IconButton(
-                    tooltip: 'Previous ${_viewModel.period.name}',
+                    tooltip: _viewModel.period.previousLabel,
                     icon: const Icon(Icons.chevron_left),
                     onPressed: _viewModel.canGoBack
                         ? _viewModel.previous
@@ -104,7 +109,7 @@ class _LookBackScreenState extends State<LookBackScreen> {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'Next ${_viewModel.period.name}',
+                    tooltip: _viewModel.period.nextLabel,
                     icon: const Icon(Icons.chevron_right),
                     onPressed: _viewModel.canGoForward ? _viewModel.next : null,
                   ),
@@ -121,12 +126,12 @@ class _LookBackScreenState extends State<LookBackScreen> {
                     ),
                 ],
               ),
-              const Text('top: morning · bottom: evening'),
+              Text(strings.calendarLegend),
               const SizedBox(height: 8),
               _calendar(),
               const SizedBox(height: 12),
               if (noticed.isNotEmpty)
-                InfoCard(title: "What we've noticed", body: noticed.join('\n')),
+                InfoCard(title: strings.noticedTitle, body: noticed.join('\n')),
               for (final day in _viewModel.listed) _row(day),
             ],
           );

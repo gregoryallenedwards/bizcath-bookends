@@ -27,15 +27,6 @@ class Line {
   final bool favourite;
   final DateTime createdAt;
 
-  /// Shown under the line. A found quote reads "Author, Work, Year".
-  String get attribution => switch (source) {
-    LineSource.toast => 'From Toast',
-    LineSource.own => 'Your own line',
-    LineSource.found => '$author, $work, $year',
-  };
-
-  String get shareText => '$text\n— $attribution';
-
   Line withFavourite(bool value) => _copy(favourite: value);
 
   Line withText(String value) => _copy(text: value);

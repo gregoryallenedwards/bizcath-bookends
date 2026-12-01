@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import '../../l10n/strings.dart';
+
 import 'package:flutter/foundation.dart';
 
 import '../../data/repositories/clock_repository.dart';
@@ -9,13 +11,15 @@ import '../../domain/models/line.dart';
 import '../../domain/models/note.dart';
 
 enum LinesTab {
-  saved('Saved'),
-  own('My own'),
-  notes('Notes');
+  saved,
+  own,
+  notes;
 
-  const LinesTab(this.label);
-
-  final String label;
+  String get label => switch (this) {
+    saved => strings.linesSavedTab,
+    own => strings.linesOwnTab,
+    notes => strings.linesNotesTab,
+  };
 }
 
 /// Screen L.

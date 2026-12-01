@@ -1,4 +1,5 @@
 // Copyright the BizCath contributors.
+import 'package:bookends/l10n/labels.dart';
 import 'package:bookends/domain/models/day_record.dart';
 import 'package:bookends/domain/models/feeling.dart';
 import 'package:bookends/domain/models/note.dart';

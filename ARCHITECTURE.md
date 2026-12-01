@@ -25,6 +25,16 @@ android/          including the native widget code
 - Each view model and repository has a test file.
 - No file is longer than 400 lines.
 
+## Words
+
+Every word the app shows or speaks is in `lib/l10n/app_en.arb` or, for what
+Android shows by itself, in `res/values/strings.xml`. Code reads them through
+`strings` (`lib/l10n/strings.dart`); models hold no words, and
+`lib/l10n/labels.dart` names their values. The debug menu is the exception.
+`docs/WORDS.md` is made from the two lists and a test keeps it in step.
+The generated `app_localizations*.dart` files, and the ARB list itself, are
+exempt from the 400-line rule.
+
 ## Storage
 
 Data is kept in a local database (drift). Repositories read it into memory at

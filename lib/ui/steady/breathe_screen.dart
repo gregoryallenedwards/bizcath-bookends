@@ -1,4 +1,7 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -49,8 +52,8 @@ class _BreatheScreenState extends State<BreatheScreen> {
       appBar: AppBar(
         title: Text(
           length == null
-              ? 'One slow breath'
-              : 'Breathe · ${length.inMinutes} min',
+              ? strings.oneSlowBreath
+              : strings.breatheTitle(length.inMinutes),
         ),
       ),
       body: SafeArea(
@@ -65,7 +68,7 @@ class _BreatheScreenState extends State<BreatheScreen> {
               if (length == null)
                 OutlinedButton(
                   onPressed: () => context.pop(),
-                  child: const Text('Stop'),
+                  child: Text(strings.stop),
                 ),
             ],
           ),
@@ -79,7 +82,7 @@ class _BreatheScreenState extends State<BreatheScreen> {
       return [
         FilledButton(
           onPressed: () => context.go(Routes.today),
-          child: const Text('Done'),
+          child: Text(strings.done),
         ),
       ];
     }
@@ -88,7 +91,7 @@ class _BreatheScreenState extends State<BreatheScreen> {
         child: TextButton.icon(
           onPressed: _viewModel.togglePause,
           icon: Icon(_viewModel.paused ? Icons.play_arrow : Icons.pause),
-          label: Text(_viewModel.paused ? 'Resume' : 'Pause'),
+          label: Text(_viewModel.paused ? strings.resume : strings.pause),
         ),
       ),
       Wrap(
@@ -104,12 +107,12 @@ class _BreatheScreenState extends State<BreatheScreen> {
         ],
       ),
       SwitchListTile(
-        title: const Text('Gentle haptics'),
-        subtitle: const Text('Sound: off'),
+        title: Text(strings.gentleHaptics),
+        subtitle: Text(strings.soundOff),
         value: _viewModel.haptics,
         onChanged: _viewModel.setHaptics,
       ),
-      OutlinedButton(onPressed: () => context.pop(), child: const Text('Stop')),
+      OutlinedButton(onPressed: () => context.pop(), child: Text(strings.stop)),
     ];
   }
 }

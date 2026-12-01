@@ -1,7 +1,9 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 
-import '../../domain/models/feeling.dart';
 import '../common/character.dart';
 import '../common/check_in_form.dart';
 import '../common/info_card.dart';
@@ -18,7 +20,7 @@ List<Widget> howAreYouStep(MorningViewModel viewModel) {
     CharacterSays(
       character: Character.toast,
       words: [
-        if (note != null) 'Cocoa left a note: “$note”',
+        if (note != null) strings.cocoaLeftNote(note),
         viewModel.question,
       ].join('\n\n'),
     ),
@@ -33,10 +35,10 @@ List<Widget> howAreYouStep(MorningViewModel viewModel) {
       onWhy: viewModel.setWhy,
     ),
     _gap,
-    FilledButton(onPressed: viewModel.next, child: const Text('Next')),
+    FilledButton(onPressed: viewModel.next, child: Text(strings.next)),
     TextButton(
       onPressed: viewModel.skipFeeling,
-      child: const Text('Skip for today'),
+      child: Text(strings.skipForToday),
     ),
   ];
 }
@@ -48,16 +50,16 @@ List<Widget> smallThingStep(MorningViewModel viewModel) => [
   InfoCard(
     title: viewModel.suggestion,
     body: viewModel.checkIn.feeling == null
-        ? 'a suggestion'
-        : 'suggested for ${viewModel.checkIn.feeling!.label} mornings',
+        ? strings.suggestionPlain
+        : strings.suggestionFor(viewModel.checkIn.feeling!.label),
   ),
   const SizedBox(height: 8),
   Wrap(
     spacing: 8,
     children: [
-      ActionChip(label: const Text('Another'), onPressed: viewModel.another),
+      ActionChip(label: Text(strings.another), onPressed: viewModel.another),
       ChoiceChip(
-        label: const Text('Write my own'),
+        label: Text(strings.writeMyOwn),
         selected: viewModel.choice == GoalChoice.own,
         onSelected: (selected) =>
             selected ? viewModel.writeOwn() : viewModel.useSuggestion(),
@@ -71,19 +73,19 @@ List<Widget> smallThingStep(MorningViewModel viewModel) => [
       maxLength: 60,
       autofocus: true,
       onChanged: viewModel.setOwnGoal,
-      decoration: const InputDecoration(
-        labelText: 'One small thing',
-        border: OutlineInputBorder(),
+      decoration: InputDecoration(
+        labelText: strings.oneSmallThing,
+        border: const OutlineInputBorder(),
       ),
     ),
   ],
   _gap,
   OutlinedButton(
     onPressed: viewModel.noGoal,
-    child: const Text("No goal today — that's fine"),
+    child: Text(strings.noGoalButton),
   ),
   _gap,
-  FilledButton(onPressed: viewModel.next, child: const Text('Next')),
+  FilledButton(onPressed: viewModel.next, child: Text(strings.next)),
 ];
 
 /// Screen D.
@@ -93,7 +95,7 @@ List<Widget> lineStep(
 }) {
   final checkIn = viewModel.checkIn.toCheckIn();
   return [
-    const CharacterSays(character: Character.toast, words: 'One for the road.'),
+    CharacterSays(character: Character.toast, words: strings.oneForTheRoad),
     _gap,
     LineCard(
       line: viewModel.line,
@@ -102,17 +104,17 @@ List<Widget> lineStep(
     ),
     _gap,
     InfoCard(
-      title: 'Today',
+      title: strings.tabToday,
       body: [
-        feelingLabel(checkIn.feeling, checkIn.strength) ?? 'no check-in',
-        viewModel.goal ?? 'no goal',
+        feelingLabel(checkIn.feeling, checkIn.strength) ?? strings.noCheckIn,
+        viewModel.goal ?? strings.noGoal,
       ].join(' · '),
     ),
     _gap,
     if (viewModel.failed) const SaveFailed(),
     FilledButton(
       onPressed: viewModel.saving ? null : onDone,
-      child: const Text('Have a good day'),
+      child: Text(strings.haveAGoodDay),
     ),
   ];
 }

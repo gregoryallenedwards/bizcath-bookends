@@ -1,4 +1,7 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -11,7 +14,6 @@ import '../../data/repositories/line_repository.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../domain/content/words.dart';
 import '../../domain/models/day_record.dart';
-import '../../domain/models/feeling.dart';
 import '../../domain/models/line.dart';
 import '../../domain/models/note.dart';
 import '../../domain/models/today_state.dart';
@@ -55,9 +57,9 @@ class TodayViewModel extends ChangeNotifier {
   bool get isDark => state == TodayState.evening || state == TodayState.night;
 
   String get greeting => switch (now.hour) {
-    < 12 => 'Good morning',
-    < 17 => 'Good afternoon',
-    _ => 'Good evening',
+    < 12 => strings.greetingMorning,
+    < 17 => strings.greetingAfternoon,
+    _ => strings.greetingEvening,
   };
 
   String get toastWords => wordsFor(_date, toastTodayWords);

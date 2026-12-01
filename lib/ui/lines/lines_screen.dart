@@ -1,4 +1,7 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../domain/models/line.dart';
@@ -38,7 +41,7 @@ class _LinesScreenState extends State<LinesScreen> {
     title: Text(line.text),
     subtitle: Text(line.attribution),
     trailing: IconButton(
-      tooltip: line.favourite ? 'Remove from saved' : 'Save',
+      tooltip: line.favourite ? strings.removeFromSaved : strings.save,
       icon: Icon(line.favourite ? Icons.favorite : Icons.favorite_border),
       onPressed: () => _viewModel.toggleSave(line),
     ),
@@ -53,12 +56,12 @@ class _LinesScreenState extends State<LinesScreen> {
 
   List<Widget> _content(BuildContext context) => switch (_viewModel.tab) {
     LinesTab.saved => [
-      if (_viewModel.saved.isEmpty) _empty('Lines you save appear here.'),
+      if (_viewModel.saved.isEmpty) _empty(strings.linesSavedEmpty),
       for (final line in _viewModel.saved) _line(line),
     ],
     LinesTab.own => [
       SwitchListTile(
-        title: const Text('Let Toast use my lines some mornings'),
+        title: Text(strings.useMyLines),
         value: _viewModel.useMyLines,
         onChanged: _viewModel.setUseMyLines,
       ),
@@ -66,14 +69,13 @@ class _LinesScreenState extends State<LinesScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: OutlinedButton(
           onPressed: _write,
-          child: const Text('+ Write a line of my own'),
+          child: Text(strings.writeALine),
         ),
       ),
       for (final line in _viewModel.own) _line(line),
     ],
     LinesTab.notes => [
-      if (_viewModel.notes.isEmpty)
-        _empty('Notes between Toast and Cocoa appear here.'),
+      if (_viewModel.notes.isEmpty) _empty(strings.linesNotesEmpty),
       for (final day in _viewModel.notes.entries) ...[
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
@@ -87,8 +89,8 @@ class _LinesScreenState extends State<LinesScreen> {
             title: Text(note.text),
             subtitle: Text(
               note.from == NoteAuthor.toast
-                  ? 'Toast to Cocoa'
-                  : 'Cocoa to Toast',
+                  ? strings.toastToCocoa
+                  : strings.cocoaToToast,
             ),
           ),
       ],
@@ -98,7 +100,7 @@ class _LinesScreenState extends State<LinesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Lines')),
+      appBar: AppBar(title: Text(strings.tabLines)),
       body: ListenableBuilder(
         listenable: _viewModel,
         builder: (context, _) => ListView(

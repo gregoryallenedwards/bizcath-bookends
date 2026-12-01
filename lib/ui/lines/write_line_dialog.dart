@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 
 /// Returns the typed line, or null. With [text] it edits that line.
@@ -18,7 +20,7 @@ class _WriteLineDialogState extends State<WriteLineDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text(_editing ? 'Edit my line' : 'A line of my own'),
+      title: Text(_editing ? strings.editLineTitle : strings.newLineTitle),
       scrollable: true,
       content: TextFormField(
         initialValue: widget.text,
@@ -32,11 +34,11 @@ class _WriteLineDialogState extends State<WriteLineDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(strings.cancel),
         ),
         FilledButton(
           onPressed: () => Navigator.pop(context, _text),
-          child: Text(_editing ? 'Save' : 'Add'),
+          child: Text(_editing ? strings.save : strings.add),
         ),
       ],
     );

@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="Need a moment?"
+        android:text="@string/widget_need_a_moment"
         android:textColor="@color/widget_ink"
         android:textSize="12sp" />
 
@@ -23,7 +23,7 @@
         android:layout_weight="1"
         android:background="@drawable/widget_button"
         android:gravity="center"
-        android:text="Breathe · 1 min"
+        android:text="@string/widget_breathe"
         android:textColor="@color/widget_ink"
         android:textSize="13sp" />
 
@@ -35,7 +35,7 @@
         android:layout_weight="1"
         android:background="@drawable/widget_button"
         android:gravity="center"
-        android:text="Ground · 3 min"
+        android:text="@string/widget_ground"
         android:textColor="@color/widget_ink"
         android:textSize="13sp" />
 
@@ -47,7 +47,7 @@
         android:layout_weight="1"
         android:background="@drawable/widget_button"
         android:gravity="center"
-        android:text="Refocus · 3 min"
+        android:text="@string/widget_refocus"
         android:textColor="@color/widget_ink"
         android:textSize="13sp" />
 </LinearLayout>

@@ -1,4 +1,7 @@
 // Copyright the BizCath contributors.
+import '../l10n/app_localizations.dart';
+import '../l10n/strings.dart';
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -95,7 +98,9 @@ class _BookendsAppState extends State<BookendsApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'BizCath Bookends',
+      title: strings.appName,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: dayTheme,
       routerConfig: _router,
     );

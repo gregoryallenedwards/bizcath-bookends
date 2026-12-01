@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -31,29 +33,29 @@ class _RefocusScreenState extends State<RefocusScreen> {
       RefocusStep.breathe => [
         BreatheView(viewModel: _viewModel.breath),
         const SizedBox(height: 16),
-        TextButton(onPressed: _viewModel.toQuestion, child: const Text('Skip')),
+        TextButton(onPressed: _viewModel.toQuestion, child: Text(strings.skip)),
       ],
       RefocusStep.comingBack => [
-        Text('What are you coming back to?', style: title),
+        Text(strings.comingBackTo, style: title),
         const SizedBox(height: 16),
-        if (goal != null) Text('Toast is carrying: $goal'),
+        if (goal != null) Text(strings.toastCarrying(goal)),
         const SizedBox(height: 16),
-        const TextField(
+        TextField(
           maxLength: 80,
           decoration: InputDecoration(
-            labelText: 'Something else (optional)',
-            border: OutlineInputBorder(),
+            labelText: strings.somethingElse,
+            border: const OutlineInputBorder(),
           ),
         ),
-        FilledButton(onPressed: _viewModel.finish, child: const Text('Next')),
-        TextButton(onPressed: _viewModel.finish, child: const Text('Skip')),
+        FilledButton(onPressed: _viewModel.finish, child: Text(strings.next)),
+        TextButton(onPressed: _viewModel.finish, child: Text(strings.skip)),
       ],
       RefocusStep.offYouGo => [
-        Text('Off you go.', style: title, textAlign: TextAlign.center),
+        Text(strings.offYouGo, style: title, textAlign: TextAlign.center),
         const SizedBox(height: 24),
         FilledButton(
           onPressed: () => context.go(Routes.today),
-          child: const Text('Back to Today'),
+          child: Text(strings.backToToday),
         ),
       ],
     };
@@ -62,7 +64,7 @@ class _RefocusScreenState extends State<RefocusScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Refocus')),
+      appBar: AppBar(title: Text(strings.refocus)),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: _viewModel,

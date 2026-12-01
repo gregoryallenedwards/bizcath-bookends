@@ -1,4 +1,7 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'package:flutter/foundation.dart';
 
 import '../../app/day_clock.dart';
@@ -36,10 +39,10 @@ class SteadyViewModel extends ChangeNotifier {
 
   String get suggestionText {
     final feeling = _morning;
-    final first = '${suggested.label} is suggested first.';
+    final first = strings.suggestedFirst(suggested.label);
     return feeling == null
         ? first
-        : 'Feeling ${feeling.label} this morning? $first';
+        : strings.feelingSuggested(feeling.label, first);
   }
 
   void setMinutes(int minutes) {

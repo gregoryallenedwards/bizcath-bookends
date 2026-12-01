@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import '../../l10n/strings.dart';
+
 import 'package:flutter/foundation.dart';
 
 import '../../data/repositories/device_repository.dart';
@@ -18,7 +20,8 @@ class AboutViewModel extends ChangeNotifier {
   static final channel = Uri.parse('https://www.youtube.com/@bizarrecathedral');
   static final moreApps = Uri.parse('https://bizarrecathedral.com');
 
-  String get buildType => debugBuild ? 'debug' : 'official';
+  String get buildType =>
+      debugBuild ? strings.buildDebug : strings.buildOfficial;
 
   Future<bool> open(Uri address) => _device.openLink(address);
 }

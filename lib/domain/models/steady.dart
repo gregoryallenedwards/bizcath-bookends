@@ -1,15 +1,6 @@
 // Copyright the BizCath contributors.
 
-enum SteadyKind {
-  breathe('Breathe'),
-  ground('Ground yourself'),
-  refocus('Refocus'),
-  focus('Focus session');
-
-  const SteadyKind(this.label);
-
-  final String label;
-}
+enum SteadyKind { breathe, ground, refocus, focus }
 
 class SteadySession {
   const SteadySession({
@@ -25,26 +16,16 @@ class SteadySession {
   final bool completed;
 }
 
-enum BreathPhase {
-  breatheIn('breathe in'),
-  holdIn('hold'),
-  breatheOut('breathe out'),
-  holdOut('hold');
-
-  const BreathPhase(this.words);
-
-  final String words;
-}
+enum BreathPhase { breatheIn, holdIn, breatheOut, holdOut }
 
 /// Seconds for each phase of a breath.
 enum BreathPattern {
-  even('Even', [4, 0, 4, 0]),
-  longerOut('Longer out', [4, 0, 6, 0]),
-  box('Box', [4, 4, 4, 4]);
+  even([4, 0, 4, 0]),
+  longerOut([4, 0, 6, 0]),
+  box([4, 4, 4, 4]);
 
-  const BreathPattern(this.label, this.seconds);
+  const BreathPattern(this.seconds);
 
-  final String label;
   final List<int> seconds;
 
   Duration get cycle => Duration(seconds: seconds.fold(0, (a, b) => a + b));

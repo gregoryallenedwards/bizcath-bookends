@@ -2,37 +2,39 @@
 //
 // Placeholder words from docs/SPEC.md sections 9 and 14.
 
-const toastTodayWords = [
-  "Ready when you are. Today's going to go well.",
-  'Morning! Something good is on its way.',
-  'Here we go. A fresh day.',
-  "Good to see you. Let's start gently.",
-  'Today has room for you.',
+import '../../l10n/strings.dart';
+
+List<String> get toastTodayWords => [
+  strings.toastToday1,
+  strings.toastToday2,
+  strings.toastToday3,
+  strings.toastToday4,
+  strings.toastToday5,
 ];
 
-const toastQuestions = [
-  'Morning! How are you feeling?',
-  'How are you, this morning?',
-  'Before we start: how are you?',
-  "How's the start of your day?",
+List<String> get toastQuestions => [
+  strings.toastQuestion1,
+  strings.toastQuestion2,
+  strings.toastQuestion3,
+  strings.toastQuestion4,
 ];
 
-const cocoaQuestions = [
-  'Evening. How are you feeling now?',
-  'There you are. How are you now?',
-  "The day's nearly done. How are you?",
-  'Come and sit. How are you feeling?',
+List<String> get cocoaQuestions => [
+  strings.cocoaQuestion1,
+  strings.cocoaQuestion2,
+  strings.cocoaQuestion3,
+  strings.cocoaQuestion4,
 ];
 
-const goodnightWords = [
-  'Everything is exactly where it needs to be. Goodnight.',
-  "The day is done, and that's enough. Goodnight.",
-  'Nothing left to do tonight. Rest well.',
-  'It all counts. Sleep well.',
-  'You can put the day down now. Goodnight.',
+List<String> get goodnightWords => [
+  strings.goodnight1,
+  strings.goodnight2,
+  strings.goodnight3,
+  strings.goodnight4,
+  strings.goodnight5,
 ];
 
-const cocoaEveningToday = "Cocoa's here. How are you now?";
+String get cocoaEveningToday => strings.cocoaEveningToday;
 
 /// One per day, never the same as the day before.
 String wordsFor(DateTime date, List<String> choices) {

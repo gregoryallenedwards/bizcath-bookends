@@ -1,4 +1,5 @@
 // Copyright the BizCath contributors.
+import 'package:bookends/l10n/labels.dart';
 import 'package:bookends/ui/lines/lines_view_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright the BizCath contributors. -->
+<!-- Each comment gives where the string appears and its source, for docs/WORDS.md. -->
+<resources>
+    <!-- spec | Launcher name -->
+    <string name="app_name">BizCath Bookends</string>
+    <!-- builder placeholder | Widget picker -->
+    <string name="widget_main_name">Bookends: Toast and Cocoa</string>
+    <!-- builder placeholder | Widget picker -->
+    <string name="widget_steady_name">Bookends: Steady</string>
+    <!-- spec | Morning notification -->
+    <string name="reminder_morning">Toast is up. How are you this morning?</string>
+    <!-- spec | Evening notification -->
+    <string name="reminder_evening">Cocoa\'s here when you\'re ready.</string>
+    <!-- builder placeholder | Notification channel in system settings -->
+    <string name="channel_reminders">Morning and evening reminders</string>
+    <!-- builder placeholder | Notification channel in system settings -->
+    <string name="channel_focus">Focus session</string>
+    <!-- builder placeholder | Notification channel in system settings -->
+    <string name="channel_focus_done">Focus session done</string>
+    <!-- builder placeholder | Notification while a session runs -->
+    <string name="focus_title">Focus session</string>
+    <!-- builder placeholder | Notification while a session is paused -->
+    <string name="focus_paused_title">Focus session paused</string>
+    <!-- spec | Notification at the end of a session -->
+    <string name="session_done">Session done</string>
+    <!-- spec | Widget label under Toast -->
+    <string name="widget_toast_badge">TOAST</string>
+    <!-- spec | Widget label under Cocoa -->
+    <string name="widget_cocoa_badge">COCOA</string>
+    <!-- spec | Screen reader: widget figure -->
+    <string name="widget_toast_description">Toast, the morning character</string>
+    <!-- spec | Screen reader: widget figure -->
+    <string name="widget_cocoa_description">Cocoa, the evening character</string>
+    <!-- spec | Widget before the app has sent words -->
+    <string name="widget_tap_to_start">Tap to start</string>
+    <!-- spec | Steady widget -->
+    <string name="widget_need_a_moment">Need a moment?</string>
+    <!-- spec | Steady widget button -->
+    <string name="widget_breathe">Breathe · 1 min</string>
+    <!-- builder placeholder | Steady widget button -->
+    <string name="widget_ground">Ground · 3 min</string>
+    <!-- builder placeholder | Steady widget button -->
+    <string name="widget_refocus">Refocus · 3 min</string>
+</resources>

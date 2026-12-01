@@ -1,6 +1,7 @@
 // Copyright the BizCath contributors.
 //
 // Section 9.5 of the spec: "What we've noticed". Plain words, never numbers.
+import '../../l10n/strings.dart';
 import '../models/day_record.dart';
 import 'tones.dart';
 
@@ -20,7 +21,7 @@ int? _clearDifference(List<int> first, List<int> second) {
 /// samples marked true, [second] the others.
 String? _compare(
   Iterable<(bool, int)> samples, {
-  required String start,
+  required String Function(Object) sentence,
   required String first,
   required String second,
 }) {
@@ -35,7 +36,7 @@ String? _compare(
     ],
   );
   if (direction == null) return null;
-  return '$start ${direction > 0 ? first : second}.';
+  return sentence(direction > 0 ? first : second);
 }
 
 /// At most two sentences.
@@ -47,18 +48,15 @@ List<String> noticedPatterns(List<DayRecord> days) {
   if (both.length < _daysNeeded) return const [];
   final byDate = {for (final day in days) day.date: day};
 
-  const evenings = 'Evenings were calmer on days';
-  const mornings = 'Mornings started brighter after';
-
   final outside = _compare(
     [
       for (final day in days)
         if (toneOf(day.evening?.checkIn.feeling) case final tone?)
           (day.evening!.goodKind == GoodKind.outside, tone),
     ],
-    start: evenings,
-    first: 'you went outside',
-    second: 'you stayed in',
+    sentence: strings.eveningsCalmer,
+    first: strings.patternOutside,
+    second: strings.patternStayedIn,
   );
 
   final goal = _compare(
@@ -71,9 +69,9 @@ List<String> noticedPatterns(List<DayRecord> days) {
           else if (day.morning != null && day.morning!.goal == null)
             (false, tone),
     ],
-    start: evenings,
-    first: 'you got to your goal',
-    second: 'without a goal',
+    sentence: strings.eveningsCalmer,
+    first: strings.patternGoal,
+    second: strings.patternNoGoal,
   );
 
   bool late(DateTime at) => at.hour >= 23 || at.hour < 4;
@@ -86,9 +84,9 @@ List<String> noticedPatterns(List<DayRecord> days) {
           if (toneOf(day.morning?.checkIn.feeling) case final tone?)
             (late(evening.completedAt), tone),
     ],
-    start: mornings,
-    first: 'later evenings',
-    second: 'earlier evenings',
+    sentence: strings.morningsBrighter,
+    first: strings.patternLater,
+    second: strings.patternEarlier,
   );
 
   return [?outside, ?goal, ?lateNights].take(2).toList();

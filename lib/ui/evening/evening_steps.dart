@@ -1,4 +1,7 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../domain/models/day_record.dart';
@@ -18,8 +21,8 @@ List<Widget> howNowStep(EveningViewModel viewModel) {
     _gap,
     InfoCard(
       title: morning == null
-          ? "No check-in this morning, and that's fine."
-          : 'This morning',
+          ? strings.noCheckInThisMorning
+          : strings.thisMorning,
       body: morning,
     ),
     _gap,
@@ -33,10 +36,10 @@ List<Widget> howNowStep(EveningViewModel viewModel) {
       onWhy: viewModel.setWhy,
     ),
     _gap,
-    FilledButton(onPressed: viewModel.next, child: const Text('Next')),
+    FilledButton(onPressed: viewModel.next, child: Text(strings.next)),
     TextButton(
       onPressed: viewModel.skipFeeling,
-      child: const Text('Skip for tonight'),
+      child: Text(strings.skipForTonight),
     ),
   ];
 }
@@ -47,16 +50,14 @@ List<Widget> theDayStep(EveningViewModel viewModel) {
   return [
     CharacterSays(
       character: Character.cocoa,
-      words: goal == null
-          ? 'One good thing from today?'
-          : 'Toast passed this on from this morning:',
+      words: goal == null ? strings.oneGoodThing : strings.toastPassedOn,
     ),
     _gap,
     if (goal != null) ...[
       Card(
         child: Padding(padding: const EdgeInsets.all(16), child: Text(goal)),
       ),
-      const Text('How did it go?'),
+      Text(strings.howDidItGo),
       const SizedBox(height: 8),
       Wrap(
         spacing: 8,
@@ -70,10 +71,9 @@ List<Widget> theDayStep(EveningViewModel viewModel) {
             ),
         ],
       ),
-      if (viewModel.outcome != null)
-        const Text("Whatever happened, the day is done. That's fine."),
+      if (viewModel.outcome != null) Text(strings.dayIsDone),
       _gap,
-      const Text('One good thing from today?'),
+      Text(strings.oneGoodThing),
     ],
     Wrap(
       spacing: 8,
@@ -94,15 +94,15 @@ List<Widget> theDayStep(EveningViewModel viewModel) {
         maxLength: 120,
         autofocus: true,
         onChanged: viewModel.setGoodText,
-        decoration: const InputDecoration(
-          labelText: 'Write it (optional)',
-          border: OutlineInputBorder(),
+        decoration: InputDecoration(
+          labelText: strings.goodField,
+          border: const OutlineInputBorder(),
         ),
       ),
     ],
     _gap,
-    FilledButton(onPressed: viewModel.next, child: const Text('Next')),
-    TextButton(onPressed: viewModel.skipDay, child: const Text('Skip')),
+    FilledButton(onPressed: viewModel.next, child: Text(strings.next)),
+    TextButton(onPressed: viewModel.skipDay, child: Text(strings.skip)),
   ];
 }
 
@@ -119,19 +119,19 @@ List<Widget> goodnightStep(
     minLines: 2,
     maxLines: null,
     onChanged: viewModel.editNote,
-    decoration: const InputDecoration(
-      labelText: 'A note for Toast',
-      border: OutlineInputBorder(),
+    decoration: InputDecoration(
+      labelText: strings.noteForToastField,
+      border: const OutlineInputBorder(),
     ),
   ),
   _gap,
-  OutlinedButton(onPressed: onBreath, child: const Text('One slow breath')),
+  OutlinedButton(onPressed: onBreath, child: Text(strings.oneSlowBreath)),
   _gap,
-  const Text('Bookends will stay quiet until morning.'),
+  Text(strings.staysQuiet),
   const SizedBox(height: 8),
   if (viewModel.failed) const SaveFailed(),
   FilledButton(
     onPressed: viewModel.saving ? null : onClose,
-    child: const Text('Close the day'),
+    child: Text(strings.closeTheDay),
   ),
 ];

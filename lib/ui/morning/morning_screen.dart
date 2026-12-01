@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -39,7 +41,7 @@ class _MorningScreenState extends State<MorningScreen> {
     return ListenableBuilder(
       listenable: _viewModel,
       builder: (context, _) => FlowScaffold(
-        stepLabel: 'Morning · ${_viewModel.step + 1} of 3',
+        stepLabel: strings.morningStep(_viewModel.step + 1),
         onBack: _back,
         children: switch (_viewModel.step) {
           0 => howAreYouStep(_viewModel),

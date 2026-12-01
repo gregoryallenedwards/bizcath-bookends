@@ -26,7 +26,7 @@ object FocusNotification {
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL,
-                "Focus session",
+                context.getString(R.string.channel_focus),
                 NotificationManager.IMPORTANCE_LOW,
             ),
         )
@@ -40,7 +40,11 @@ object FocusNotification {
         }
         val builder = Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(if (paused) "Focus session paused" else "Focus session")
+            .setContentTitle(
+                context.getString(
+                    if (paused) R.string.focus_paused_title else R.string.focus_title,
+                ),
+            )
             .setContentIntent(back(context))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -89,7 +93,7 @@ object FocusNotification {
         manager.deleteNotificationChannel(SILENT_DONE_CHANNEL)
         val channel = NotificationChannel(
             DONE_CHANNEL,
-            "Focus session done",
+            context.getString(R.string.channel_focus_done),
             NotificationManager.IMPORTANCE_HIGH,
         )
         channel.enableVibration(true)
@@ -99,7 +103,7 @@ object FocusNotification {
             DONE_ID,
             Notification.Builder(context, DONE_CHANNEL)
                 .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle("Session done")
+                .setContentTitle(context.getString(R.string.session_done))
                 .setContentIntent(back(context))
                 .setAutoCancel(true)
                 .setCategory(Notification.CATEGORY_ALARM)

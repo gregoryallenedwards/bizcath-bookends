@@ -1,4 +1,7 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../domain/models/app_settings.dart';
@@ -61,7 +64,7 @@ class BreatheView extends StatelessWidget {
         if (still)
           Text('${moment.second}', style: theme.textTheme.displayMedium),
         const SizedBox(height: 8),
-        Text('${countdownLabel(viewModel.left)} left'),
+        Text(strings.timeLeft(countdownLabel(viewModel.left))),
       ],
     );
   }

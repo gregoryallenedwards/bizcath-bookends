@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 
 /// Two separate steps; true only if both are confirmed.
@@ -13,7 +15,7 @@ Future<bool> confirmDeleteEverything(BuildContext context) async {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+              child: Text(strings.cancel),
             ),
             TextButton(
               onPressed: () => Navigator.pop(context, true),
@@ -25,10 +27,10 @@ Future<bool> confirmDeleteEverything(BuildContext context) async {
       false;
 
   final first = await ask(
-    'Delete everything?',
-    'Your days, lines, notes and settings on this phone will be removed.',
-    'Continue',
+    strings.deleteAllTitle,
+    strings.deleteAllBody,
+    strings.continueLabel,
   );
   if (!first || !context.mounted) return false;
-  return ask('Are you sure?', 'This cannot be undone.', 'Delete');
+  return ask(strings.areYouSure, strings.cannotBeUndone, strings.delete);
 }

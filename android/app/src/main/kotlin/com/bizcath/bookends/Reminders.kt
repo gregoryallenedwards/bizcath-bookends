@@ -12,9 +12,9 @@ import java.util.Locale
 
 /** The two daily reminders. There are no others. */
 object Reminders {
-    private enum class Kind(val id: Int, val text: String, val route: String) {
-        morning(1, "Toast is up. How are you this morning?", "/morning"),
-        evening(2, "Cocoa's here when you're ready.", "/evening"),
+    private enum class Kind(val id: Int, val text: Int, val route: String) {
+        morning(1, R.string.reminder_morning, "/morning"),
+        evening(2, R.string.reminder_evening, "/evening"),
     }
 
     private const val ACTION = "com.bizcath.bookends.REMIND."
@@ -110,13 +110,13 @@ object Reminders {
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL,
-                "Morning and evening reminders",
+                context.getString(R.string.channel_reminders),
                 NotificationManager.IMPORTANCE_DEFAULT,
             ),
         )
         val notification = Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(kind.text)
+            .setContentTitle(context.getString(kind.text))
             .setStyle(Notification.BigTextStyle())
             .setContentIntent(Alarms.open(context, kind.route))
             .setAutoCancel(true)

@@ -1,7 +1,7 @@
 // Copyright the BizCath contributors.
-import 'package:flutter/material.dart';
+import '../../l10n/strings.dart';
 
-import 'messages.dart';
+import 'package:flutter/material.dart';
 
 /// Shown above a button whose save did not work.
 class SaveFailed extends StatelessWidget {
@@ -10,6 +10,6 @@ class SaveFailed extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 8),
-    child: Semantics(liveRegion: true, child: const Text(saveFailedMessage)),
+    child: Semantics(liveRegion: true, child: Text(strings.saveFailed)),
   );
 }

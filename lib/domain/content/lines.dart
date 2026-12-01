@@ -1,29 +1,30 @@
 // Copyright the BizCath contributors.
 //
 // Section 9.3 of the spec.
+import '../../l10n/strings.dart';
 import '../models/line.dart';
 
-const _toastLines = [
-  'Here is a fine place to start.',
-  'Small steps still count.',
-  "Today doesn't have to be perfect to be good.",
-  "You've done hard days before.",
-  'One thing at a time.',
-  'Kindness counts, especially to yourself.',
-  'The day is still wide open.',
-  'Slow is still moving.',
-  "You're allowed to take up space.",
-  'Good things can be small.',
-  'Rest is part of the work.',
-  'Notice one nice thing today.',
-  "You don't have to carry it all at once.",
-  'Let today be simple.',
-  'Breathe first, then decide.',
-  'You can start again at lunch.',
-  "It's fine to ask for help.",
-  'Finished is good enough today.',
-  'Today, just show up.',
-  'Something good is on its way.',
+List<String> get _toastLines => [
+  strings.toastLine1,
+  strings.toastLine2,
+  strings.toastLine3,
+  strings.toastLine4,
+  strings.toastLine5,
+  strings.toastLine6,
+  strings.toastLine7,
+  strings.toastLine8,
+  strings.toastLine9,
+  strings.toastLine10,
+  strings.toastLine11,
+  strings.toastLine12,
+  strings.toastLine13,
+  strings.toastLine14,
+  strings.toastLine15,
+  strings.toastLine16,
+  strings.toastLine17,
+  strings.toastLine18,
+  strings.toastLine19,
+  strings.toastLine20,
 ];
 
 final List<Line> placeholderLines = [
@@ -36,11 +37,11 @@ final List<Line> placeholderLines = [
     ),
   Line(
     id: 'found-1',
-    text: '[found quote placeholder — to be sourced and checked]',
+    text: strings.foundLine,
     source: LineSource.found,
-    author: 'Author',
-    work: 'Work',
-    year: 'Year',
+    author: strings.foundAuthor,
+    work: strings.foundWork,
+    year: strings.foundYear,
     createdAt: DateTime(2026, 11, 26),
   ),
 ];

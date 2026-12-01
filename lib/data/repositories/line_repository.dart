@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+
 import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
 
@@ -23,11 +25,14 @@ class LineRepository extends ChangeNotifier {
         mode: InsertMode.insertOrIgnore,
       ),
     );
+    // The app's own lines take their current wording, not what an earlier
+    // build stored.
+    final builtIn = {for (final line in placeholderLines) line.id: line};
     _lines.clear();
     for (final row in await _db.select(_db.lines).get()) {
       _lines[row.id] = model.Line(
         id: row.id,
-        text: row.body,
+        text: builtIn[row.id]?.text ?? row.body,
         source: model.LineSource.values.byName(row.source),
         author: row.author,
         work: row.work,

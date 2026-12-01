@@ -20,13 +20,13 @@
             android:layout_height="40dp"
             android:src="@drawable/widget_toast"
             android:tint="@color/widget_ink"
-            android:contentDescription="Toast, the morning character" />
+            android:contentDescription="@string/widget_toast_description" />
 
         <TextView
             android:id="@+id/widget_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="TOAST"
+            android:text="@string/widget_toast_badge"
             android:textColor="@color/widget_ink"
             android:textSize="11sp"
             android:importantForAccessibility="no" />
@@ -43,7 +43,7 @@
             android:id="@+id/widget_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Tap to start"
+            android:text="@string/widget_tap_to_start"
             android:textColor="@color/widget_ink"
             android:textSize="15sp" />
 

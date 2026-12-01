@@ -1,13 +1,15 @@
 // Copyright the BizCath contributors.
 //
 // Section 9.4 of the spec.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
 import '../models/day_record.dart';
 import '../models/feeling.dart';
 
-String _name(String? firstName) {
-  final name = firstName?.trim() ?? '';
-  return name.isEmpty ? 'They' : name;
-}
+bool _hasName(String? firstName) => (firstName?.trim() ?? '').isNotEmpty;
+
+String _name(String? firstName) =>
+    _hasName(firstName) ? firstName!.trim() : strings.noteNoName;
 
 String _sentence(String text) =>
     RegExp(r'[.!?]$').hasMatch(text) ? text : '$text.';
@@ -20,31 +22,35 @@ String cocoaNote({
   String? goodThing,
 }) {
   final name = _name(firstName);
-  final was = name == 'They' ? 'were' : 'was';
   var first = feeling == null
-      ? '$name stopped by tonight'
-      : '$name $was ${feeling.label} tonight';
+      ? strings.noteStoppedBy(name)
+      : _hasName(firstName)
+      ? strings.noteWasTonight(name, feeling.label)
+      : strings.noteWereTonight(name, feeling.label);
   if (goal != null && outcome != null) {
-    final verb = switch (outcome) {
-      GoalOutcome.did => 'did',
-      GoalOutcome.partly => 'partly did',
-      GoalOutcome.notToday => "didn't get to",
+    first = switch (outcome) {
+      GoalOutcome.did => strings.noteAndDid(first, goal),
+      GoalOutcome.partly => strings.noteAndPartly(first, goal),
+      GoalOutcome.notToday => strings.noteAndNot(first, goal),
     };
-    first = '$first and $verb $goal';
   }
   return [
     _sentence(first),
-    if (goodThing != null) _sentence('Something good today: $goodThing'),
-    'Be gentle with them in the morning.',
+    if (goodThing != null) _sentence(strings.noteGoodThing(goodThing)),
+    strings.noteBeGentle,
   ].join(' ');
 }
 
 String toastNote({required String? firstName, Feeling? feeling, String? goal}) {
-  final started = [
-    '${_name(firstName)} started the day',
-    if (feeling != null) feeling.label,
-    'and ${_name(firstName) == 'They' ? 'are' : 'is'} carrying',
-    goal ?? 'nothing in particular',
-  ].join(' ');
-  return '${_sentence(started)} Look after them tonight.';
+  final name = _name(firstName);
+  final carrying = goal ?? strings.noteNothing;
+  final named = _hasName(firstName);
+  final started = feeling == null
+      ? named
+            ? strings.noteStartedIs(name, carrying)
+            : strings.noteStartedAre(name, carrying)
+      : named
+      ? strings.noteStartedFeelingIs(name, feeling.label, carrying)
+      : strings.noteStartedFeelingAre(name, feeling.label, carrying);
+  return '${_sentence(started)} ${strings.noteLookAfter}';
 }

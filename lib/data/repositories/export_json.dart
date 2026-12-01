@@ -1,4 +1,5 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
 import '../../domain/models/app_settings.dart';
 import '../../domain/models/day_record.dart';
 import '../../domain/models/line.dart';

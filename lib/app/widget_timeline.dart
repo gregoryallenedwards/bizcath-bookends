@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import '../l10n/labels.dart';
+import '../l10n/strings.dart';
 import '../domain/content/words.dart';
 import '../domain/models/day_record.dart';
 import '../domain/models/line.dart';
@@ -66,29 +68,29 @@ WidgetEntry _entry(
   return switch (state) {
     TodayState.beforeMorning => WidgetEntry(
       from: moment,
-      title: 'Tap to start',
-      footer: 'Morning',
+      title: strings.widgetTapToStart,
+      footer: strings.widgetMorning,
       route: Routes.morning,
     ),
     TodayState.duringDay => WidgetEntry(
       from: moment,
-      title: 'Today',
+      title: strings.tabToday,
       body: lineFor(morning?.lineId)?.text ?? '',
       footer: showFeelingAndGoal
-          ? [?feeling, morning?.goal ?? 'no goal today'].join(' · ')
+          ? [?feeling, morning?.goal ?? strings.widgetNoGoalToday].join(' · ')
           : '',
       route: Routes.today,
     ),
     TodayState.evening => WidgetEntry(
       from: moment,
       cocoa: true,
-      title: 'How are you now?',
-      body: 'Talk to Cocoa',
+      title: strings.widgetHowNow,
+      body: strings.talkToCocoa,
       footer: !showFeelingAndGoal
           ? ''
           : feeling == null
-          ? 'No check-in this morning'
-          : 'This morning: $feeling',
+          ? strings.widgetNoCheckIn
+          : strings.widgetThisMorning(feeling),
       route: Routes.evening,
     ),
     TodayState.night => WidgetEntry(

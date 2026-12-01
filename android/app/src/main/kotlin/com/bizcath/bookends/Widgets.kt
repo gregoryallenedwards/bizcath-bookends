@@ -82,11 +82,20 @@ object Widgets {
         views.setInt(R.id.widget_figure, "setColorFilter", ink)
         views.setContentDescription(
             R.id.widget_figure,
-            if (cocoa) "Cocoa, the evening character" else "Toast, the morning character",
+            context.getString(
+                if (cocoa) {
+                    R.string.widget_cocoa_description
+                } else {
+                    R.string.widget_toast_description
+                },
+            ),
         )
         val values = mapOf(
-            R.id.widget_name to if (cocoa) "COCOA" else "TOAST",
-            R.id.widget_title to text("title", "Tap to start"),
+            R.id.widget_name to context.getString(
+                if (cocoa) R.string.widget_cocoa_badge else R.string.widget_toast_badge,
+            ),
+            R.id.widget_title to
+                text("title", context.getString(R.string.widget_tap_to_start)),
             R.id.widget_body to text("body"),
             R.id.widget_footer to text("footer"),
         )

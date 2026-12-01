@@ -1,4 +1,7 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../domain/models/line.dart';
@@ -43,12 +46,14 @@ class LineCard extends StatelessWidget {
                       icon: Icon(
                         line.favourite ? Icons.favorite : Icons.favorite_border,
                       ),
-                      label: Text(line.favourite ? 'Saved' : 'Save'),
+                      label: Text(
+                        line.favourite ? strings.saved : strings.save,
+                      ),
                     ),
                     TextButton.icon(
                       onPressed: onShare,
                       icon: const Icon(Icons.share_outlined),
-                      label: const Text('Share'),
+                      label: Text(strings.share),
                     ),
                   ],
                 ),

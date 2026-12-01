@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -26,7 +28,7 @@ class _GroundScreenState extends State<GroundScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Ground yourself')),
+      appBar: AppBar(title: Text(strings.ground)),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: _viewModel,
@@ -49,7 +51,7 @@ class _GroundScreenState extends State<GroundScreen> {
                   onPressed: _viewModel.done
                       ? () => context.go(Routes.today)
                       : _viewModel.next,
-                  child: Text(_viewModel.done ? 'Done' : 'Next'),
+                  child: Text(_viewModel.done ? strings.done : strings.next),
                 ),
               ],
             ),

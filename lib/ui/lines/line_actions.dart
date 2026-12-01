@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../domain/models/line.dart';
@@ -20,11 +22,11 @@ Future<void> showOwnLineActions(
       children: [
         SimpleDialogOption(
           onPressed: () => Navigator.pop(context, _Action.edit),
-          child: const Text('Edit'),
+          child: Text(strings.edit),
         ),
         SimpleDialogOption(
           onPressed: () => Navigator.pop(context, _Action.delete),
-          child: const Text('Delete'),
+          child: Text(strings.delete),
         ),
       ],
     ),
@@ -41,17 +43,17 @@ Future<void> showOwnLineActions(
       final sure = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Delete this line?'),
+          title: Text(strings.deleteLineTitle),
           scrollable: true,
           content: Text(line.text),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Keep it'),
+              child: Text(strings.keepIt),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Delete line'),
+              child: Text(strings.deleteLine),
             ),
           ],
         ),

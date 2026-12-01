@@ -1,4 +1,7 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -14,7 +17,7 @@ import 'today_view_model.dart';
 const _gap = SizedBox(height: 16);
 
 Widget _dateLine(BuildContext context, DateTime now) => Text(
-  '${timeLabel(now)} · ${dateLabel(now)}',
+  strings.dateAndTime(timeLabel(now), dateLabel(now)),
   style: Theme.of(context).textTheme.bodyMedium,
 );
 
@@ -34,18 +37,18 @@ List<Widget> beforeMorning(BuildContext context, TodayViewModel viewModel) {
     CharacterSays(
       character: Character.toast,
       words: [
-        if (note != null) 'Cocoa left a note: “$note”',
+        if (note != null) strings.cocoaLeftNote(note),
         viewModel.toastWords,
       ].join('\n\n'),
     ),
     _gap,
     FilledButton(
       onPressed: () => context.push(Routes.morning),
-      child: const Text('Start the day with Toast'),
+      child: Text(strings.startTheDay),
     ),
     _gap,
-    if (lastNight != null) ...[Text('Last night you said: $lastNight'), _gap],
-    InfoCard(title: 'Days you showed up: ${viewModel.daysShownUp}'),
+    if (lastNight != null) ...[Text(strings.lastNight(lastNight)), _gap],
+    InfoCard(title: strings.daysShownUp(viewModel.daysShownUp)),
   ];
 }
 
@@ -57,7 +60,7 @@ List<Widget> duringDay(BuildContext context, TodayViewModel viewModel) {
   final feeling = morning?.checkIn.feeling?.label;
   return [
     _dateLine(context, viewModel.now),
-    _title(context, 'Today'),
+    _title(context, strings.tabToday),
     _gap,
     if (line != null) ...[
       LineCard(
@@ -68,23 +71,20 @@ List<Widget> duringDay(BuildContext context, TodayViewModel viewModel) {
       _gap,
     ],
     InfoCard(
-      title: 'Toast is carrying',
+      title: strings.toastIsCarrying,
       body: [
-        goal ?? 'No goal today',
-        if (feeling != null) '$feeling this morning',
+        goal ?? strings.noGoalTodayCard,
+        if (feeling != null) strings.feelingThisMorning(feeling),
       ].join(' · '),
     ),
     if (goal != null) ...[
       const SizedBox(height: 8),
-      Text(
-        'Cocoa will ask how it went this evening.',
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
+      Text(strings.cocoaWillAsk, style: Theme.of(context).textTheme.bodySmall),
     ],
     _gap,
     InfoCard(
-      title: 'Need a moment?',
-      body: 'Breathe, ground yourself, or refocus',
+      title: strings.needAMoment,
+      body: strings.needAMomentBody,
       onTap: () => context.push(Routes.steady),
     ),
   ];
@@ -93,11 +93,11 @@ List<Widget> duringDay(BuildContext context, TodayViewModel viewModel) {
 List<Widget> eveningState(BuildContext context, TodayViewModel viewModel) => [
   _dateLine(context, viewModel.now),
   _gap,
-  const CharacterSays(character: Character.cocoa, words: cocoaEveningToday),
+  CharacterSays(character: Character.cocoa, words: cocoaEveningToday),
   _gap,
   FilledButton(
     onPressed: () => context.push(Routes.evening),
-    child: const Text('Talk to Cocoa'),
+    child: Text(strings.talkToCocoa),
   ),
 ];
 
@@ -108,20 +108,23 @@ List<Widget> nightState(BuildContext context, TodayViewModel viewModel) {
   final outcome = evening?.outcome;
   final goodThing = evening?.goodThing;
   final note = viewModel.noteForToast;
-  String told(Feeling? feeling) => feeling?.label ?? 'no check-in';
+  String told(Feeling? feeling) => feeling?.label ?? strings.noCheckIn;
   return [
     _dateLine(context, viewModel.now),
     _gap,
     CharacterSays(character: Character.cocoa, words: viewModel.goodnight),
     _gap,
     InfoCard(
-      title: 'Today',
+      title: strings.tabToday,
       body: [
-        '${told(morning?.checkIn.feeling)} → ${told(evening?.checkIn.feeling)}',
+        strings.fromTo(
+          told(morning?.checkIn.feeling),
+          told(evening?.checkIn.feeling),
+        ),
         if (goal != null)
-          'Goal: $goal${outcome == null ? '' : ' · ${outcome.label}'}',
-        if (goodThing != null) 'Good thing: $goodThing',
-        if (note != null) 'Note for Toast: $note',
+          [strings.nightGoal(goal), ?outcome?.label].join(' · '),
+        if (goodThing != null) strings.nightGoodThing(goodThing),
+        if (note != null) strings.nightNote(note),
       ].join('\n'),
     ),
   ];

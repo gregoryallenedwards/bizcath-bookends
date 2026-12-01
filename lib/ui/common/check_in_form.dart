@@ -1,4 +1,7 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../domain/models/feeling.dart';
@@ -49,11 +52,14 @@ class CheckInForm extends StatelessWidget {
           alignment: WrapAlignment.spaceBetween,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text('How strongly? ${strength?.label ?? '(optional)'}'),
+            Text(strings.howStrongly(strength?.label ?? strings.optionalMark)),
             if (strength != null)
               TextButton(
                 onPressed: () => onStrength(null),
-                child: const Text('Clear', semanticsLabel: 'Clear strength'),
+                child: Text(
+                  strings.clear,
+                  semanticsLabel: strings.clearStrength,
+                ),
               ),
           ],
         ),
@@ -66,10 +72,12 @@ class CheckInForm extends StatelessWidget {
           semanticFormatterCallback: (value) =>
               Strength.values[value.round()].label,
         ),
-        const Row(
+        Row(
           children: [
-            Expanded(child: Text('a little')),
-            Expanded(child: Text('a lot', textAlign: TextAlign.end)),
+            Expanded(child: Text(strings.strengthLittle)),
+            Expanded(
+              child: Text(strings.strengthLot, textAlign: TextAlign.end),
+            ),
           ],
         ),
         const SizedBox(height: 16),
@@ -77,9 +85,9 @@ class CheckInForm extends StatelessWidget {
           initialValue: why,
           maxLength: 80,
           onChanged: onWhy,
-          decoration: const InputDecoration(
-            labelText: 'A word about why (optional)',
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            labelText: strings.whyField,
+            border: const OutlineInputBorder(),
           ),
         ),
       ],
