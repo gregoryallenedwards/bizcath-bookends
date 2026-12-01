@@ -50,6 +50,12 @@ void main() {
     expect(app.deps.steady.all.single.completed, isTrue);
     expect(app.deps.lines.byId('toast-2')!.favourite, isTrue);
     expect(app.deps.progress.all, isEmpty);
-    expect(app.deps.database.schemaVersion, 4);
+    expect(app.deps.database.schemaVersion, 5);
+    // The finished morning and evening count as visits.
+    final progress = app.deps.visits.progress;
+    expect(progress.morningsCounted, 1);
+    expect(progress.eveningsCounted, 1);
+    expect(progress.dayCounted(date), isTrue);
+    expect(progress.lastVisitDay, date);
   });
 }

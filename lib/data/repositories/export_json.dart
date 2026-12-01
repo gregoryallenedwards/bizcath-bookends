@@ -5,6 +5,7 @@ import '../../domain/models/day_record.dart';
 import '../../domain/models/line.dart';
 import '../../domain/models/note.dart';
 import '../../domain/models/steady.dart';
+import '../../domain/models/visit.dart';
 import 'day_mapping.dart';
 
 Map<String, Object?> _checkIn(CheckIn checkIn) => {
@@ -44,6 +45,7 @@ Map<String, Object?> _day(DayRecord day) {
 Map<String, Object?> exportDocument({
   required DateTime at,
   required List<DayRecord> days,
+  List<Visit> visits = const [],
   required List<Line> lines,
   required List<Note> notes,
   required List<SteadySession> sessions,
@@ -53,6 +55,15 @@ Map<String, Object?> exportDocument({
   'app': 'BizCath Bookends',
   'exportedAt': at.toIso8601String(),
   'days': [for (final day in days) _day(day)],
+  'visits': [
+    for (final visit in visits)
+      {
+        'day': dateKey(visit.day),
+        'kind': visit.kind.name,
+        'completedAt': visit.completedAt.toIso8601String(),
+        'goodThing': visit.goodThing,
+      },
+  ],
   'lines': [
     for (final line in lines)
       {

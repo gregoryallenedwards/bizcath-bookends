@@ -27,6 +27,7 @@ void main() {
       );
       await db.customStatement('ALTER TABLE days DROP COLUMN line_text');
       await db.customStatement('DROP TABLE progress_rows');
+      await db.customStatement('DROP TABLE visits');
       await db.customStatement('PRAGMA user_version = 1');
       await db.close();
 
