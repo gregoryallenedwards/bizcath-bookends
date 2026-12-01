@@ -47,6 +47,10 @@ rewritten after "Delete everything" and after an upgrade. Nothing is backed up
 to a cloud; the backup rules let the database move directly to the user's own
 new phone (Android 9 and later).
 
+Progress (the kitchen, windowsill and night sky of
+`docs/CORE_LOOP_SPEC.md`) is never stored. Only counted visits are, in the
+`visits` table, and `Progress.fromVisits` works the rest out from them.
+
 Things under way (an unfinished morning or evening, a focus session) are kept
 in the database too, so that closing the app loses nothing.
 

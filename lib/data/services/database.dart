@@ -99,15 +99,37 @@ class ProgressRows extends Table {
   Set<Column> get primaryKey => {kind};
 }
 
+/// A counted visit: the rewards screen of a morning or an evening was
+/// reached. [day] is "yyyy-mm-dd" and [kind] is "morning" or "evening". All
+/// progress is calculated from these.
+@DataClassName('VisitRow')
+class Visits extends Table {
+  TextColumn get day => text()();
+  TextColumn get kind => text()();
+  DateTimeColumn get completedAt => dateTime()();
+  TextColumn get goodThing => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {day, kind};
+}
+
 @DriftDatabase(
-  tables: [Days, Lines, Notes, SteadySessions, SettingsRows, ProgressRows],
+  tables: [
+    Days,
+    Lines,
+    Notes,
+    SteadySessions,
+    SettingsRows,
+    ProgressRows,
+    Visits,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
     : super(executor ?? driftDatabase(name: 'bookends'));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -134,6 +156,21 @@ class AppDatabase extends _$AppDatabase {
         await customStatement(
           'UPDATE days SET line_text = '
           '(SELECT body FROM lines WHERE lines.id = days.line_id)',
+        );
+      }
+      if (from < 5) {
+        await migrator.createTable(visits);
+        // Days with a finished morning or evening count as visits, so what
+        // was earned before is not lost.
+        await customStatement(
+          "INSERT OR IGNORE INTO visits (day, kind, completed_at, good_thing) "
+          "SELECT date, 'morning', morning_completed_at, NULL FROM days "
+          "WHERE morning_completed_at IS NOT NULL",
+        );
+        await customStatement(
+          "INSERT OR IGNORE INTO visits (day, kind, completed_at, good_thing) "
+          "SELECT date, 'evening', evening_completed_at, good_text FROM days "
+          "WHERE evening_completed_at IS NOT NULL",
         );
       }
     },

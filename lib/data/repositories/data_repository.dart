@@ -12,12 +12,14 @@ import 'progress_repository.dart';
 import 'reminder_repository.dart';
 import 'settings_repository.dart';
 import 'steady_repository.dart';
+import 'visit_repository.dart';
 
 /// Acts on everything stored at once.
 class DataRepository {
   DataRepository({
     required this._db,
     required this._days,
+    required this._visits,
     required this._lines,
     required this._settings,
     required this._steady,
@@ -30,6 +32,7 @@ class DataRepository {
 
   final AppDatabase _db;
   final DayRepository _days;
+  final VisitRepository _visits;
   final LineRepository _lines;
   final SettingsRepository _settings;
   final SteadyRepository _steady;
@@ -43,6 +46,7 @@ class DataRepository {
     await _settings.load();
     await _lines.load();
     await _days.load();
+    await _visits.load();
     await _steady.load();
     await _progress.load();
     await _focus.load();
@@ -52,6 +56,7 @@ class DataRepository {
     exportDocument(
       at: at,
       days: _days.all,
+      visits: _visits.stored,
       lines: _lines.all,
       notes: _days.notes,
       sessions: _steady.all,

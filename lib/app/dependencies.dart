@@ -10,6 +10,7 @@ import '../data/repositories/line_repository.dart';
 import '../data/repositories/reminder_repository.dart';
 import '../data/repositories/settings_repository.dart';
 import '../data/repositories/steady_repository.dart';
+import '../data/repositories/visit_repository.dart';
 import '../data/repositories/widget_repository.dart';
 import '../data/services/clock_service.dart';
 import '../data/services/database.dart';
@@ -43,6 +44,7 @@ class Dependencies {
     reminders = ReminderRepository(platform);
     widgets = WidgetRepository(platform);
     days = DayRepository(_database);
+    visits = VisitRepository(_database);
     lines = LineRepository(_database, share);
     settings = SettingsRepository(_database);
     steady = SteadyRepository(_database);
@@ -57,6 +59,7 @@ class Dependencies {
     data = DataRepository(
       db: _database,
       days: days,
+      visits: visits,
       lines: lines,
       settings: settings,
       steady: steady,
@@ -72,6 +75,7 @@ class Dependencies {
   final ClockRepository clock;
   final DeviceRepository device;
   late final DayRepository days;
+  late final VisitRepository visits;
   late final LineRepository lines;
   late final SettingsRepository settings;
   late final SteadyRepository steady;
@@ -95,6 +99,7 @@ class Dependencies {
     focus.dispose();
     clock.dispose();
     days.dispose();
+    visits.dispose();
     lines.dispose();
     settings.dispose();
     steady.dispose();
