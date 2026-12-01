@@ -8,6 +8,8 @@ import '../../app/routes.dart';
 import '../common/character.dart';
 import '../common/date_labels.dart';
 import 'first_run_view_model.dart';
+import '../common/screen_bar.dart';
+import '../common/labelled_field.dart';
 
 const _gap = SizedBox(height: 16);
 
@@ -62,14 +64,14 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
     if (!_viewModel.timesInOrder)
       Semantics(liveRegion: true, child: Text(strings.timesOrder)),
     _gap,
-    TextFormField(
-      initialValue: _viewModel.firstName,
-      maxLength: 40,
-      onChanged: _viewModel.setFirstName,
-      textCapitalization: TextCapitalization.words,
-      decoration: InputDecoration(
-        labelText: strings.firstName,
-        border: const OutlineInputBorder(),
+    LabelledField(
+      label: strings.firstName,
+      child: TextFormField(
+        initialValue: _viewModel.firstName,
+        maxLength: 40,
+        onChanged: _viewModel.setFirstName,
+        textCapitalization: TextCapitalization.words,
+        decoration: const InputDecoration(border: OutlineInputBorder()),
       ),
     ),
     _gap,
@@ -101,11 +103,12 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
           if (!didPop) _viewModel.back();
         },
         child: Scaffold(
-          appBar: AppBar(
+          appBar: screenBar(
+            context,
+            strings.welcomeStep(_viewModel.page + 1),
             leading: _viewModel.page == 0
                 ? null
                 : BackButton(onPressed: _viewModel.back),
-            title: Text(strings.welcomeStep(_viewModel.page + 1)),
           ),
           body: SafeArea(
             child: ListView(

@@ -7,6 +7,8 @@ import 'package:go_router/go_router.dart';
 import '../../app/routes.dart';
 import 'breathe_view.dart';
 import 'refocus_view_model.dart';
+import '../common/screen_bar.dart';
+import '../common/labelled_field.dart';
 
 class RefocusScreen extends StatefulWidget {
   const RefocusScreen({super.key, required this.createViewModel});
@@ -40,11 +42,11 @@ class _RefocusScreenState extends State<RefocusScreen> {
         const SizedBox(height: 16),
         if (goal != null) Text(strings.toastCarrying(goal)),
         const SizedBox(height: 16),
-        TextField(
-          maxLength: 80,
-          decoration: InputDecoration(
-            labelText: strings.somethingElse,
-            border: const OutlineInputBorder(),
+        LabelledField(
+          label: strings.somethingElse,
+          child: TextField(
+            maxLength: 80,
+            decoration: const InputDecoration(border: OutlineInputBorder()),
           ),
         ),
         FilledButton(onPressed: _viewModel.finish, child: Text(strings.next)),
@@ -72,7 +74,7 @@ class _RefocusScreenState extends State<RefocusScreen> {
           if (!didPop) _viewModel.back();
         },
         child: Scaffold(
-          appBar: AppBar(title: Text(strings.refocus)),
+          appBar: screenBar(context, strings.refocus),
           body: SafeArea(
             child: ListView(
               key: ValueKey(_viewModel.step),

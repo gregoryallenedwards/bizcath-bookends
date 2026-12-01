@@ -54,7 +54,10 @@ class BreatheView extends StatelessWidget {
             ),
           ),
         const SizedBox(height: 16),
+        // Announced as it changes, and apart from the countdown, which would
+        // otherwise be read out every second.
         Semantics(
+          container: true,
           liveRegion: true,
           child: Text(
             moment.phase.words,
@@ -62,9 +65,18 @@ class BreatheView extends StatelessWidget {
           ),
         ),
         if (still)
-          Text('${moment.second}', style: theme.textTheme.displayMedium),
+          Semantics(
+            container: true,
+            child: Text(
+              '${moment.second}',
+              style: theme.textTheme.displayMedium,
+            ),
+          ),
         const SizedBox(height: 8),
-        Text(strings.timeLeft(countdownLabel(viewModel.left))),
+        Semantics(
+          container: true,
+          child: Text(strings.timeLeft(countdownLabel(viewModel.left))),
+        ),
       ],
     );
   }

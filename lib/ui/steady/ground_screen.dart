@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
 import 'ground_view_model.dart';
+import '../common/screen_bar.dart';
 
 class GroundScreen extends StatefulWidget {
   const GroundScreen({super.key, required this.createViewModel});
@@ -36,7 +37,7 @@ class _GroundScreenState extends State<GroundScreen> {
           if (!didPop) _viewModel.back();
         },
         child: Scaffold(
-          appBar: AppBar(title: Text(strings.ground)),
+          appBar: screenBar(context, strings.ground),
           body: SafeArea(
             child: InkWell(
               onTap: _viewModel.done ? null : _viewModel.next,

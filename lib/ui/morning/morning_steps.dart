@@ -10,6 +10,8 @@ import '../common/info_card.dart';
 import '../common/line_card.dart';
 import '../common/save_failed.dart';
 import 'morning_view_model.dart';
+import '../common/labelled_field.dart';
+import '../common/chip_group.dart';
 
 const _gap = SizedBox(height: 16);
 
@@ -54,12 +56,14 @@ List<Widget> smallThingStep(MorningViewModel viewModel) => [
         : strings.suggestionFor(viewModel.checkIn.feeling!.label),
   ),
   const SizedBox(height: 8),
-  Wrap(
-    spacing: 8,
+  ChipGroup(
     children: [
-      ActionChip(label: Text(strings.another), onPressed: viewModel.another),
+      ActionChip(
+        label: Text(strings.another, softWrap: true, maxLines: 3),
+        onPressed: viewModel.another,
+      ),
       ChoiceChip(
-        label: Text(strings.writeMyOwn),
+        label: Text(strings.writeMyOwn, softWrap: true, maxLines: 3),
         selected: viewModel.choice == GoalChoice.own,
         onSelected: (selected) =>
             selected ? viewModel.writeOwn() : viewModel.useSuggestion(),
@@ -68,14 +72,14 @@ List<Widget> smallThingStep(MorningViewModel viewModel) => [
   ),
   if (viewModel.choice == GoalChoice.own) ...[
     const SizedBox(height: 8),
-    TextFormField(
-      initialValue: viewModel.ownGoal,
-      maxLength: 60,
-      autofocus: true,
-      onChanged: viewModel.setOwnGoal,
-      decoration: InputDecoration(
-        labelText: strings.oneSmallThing,
-        border: const OutlineInputBorder(),
+    LabelledField(
+      label: strings.oneSmallThing,
+      child: TextFormField(
+        initialValue: viewModel.ownGoal,
+        maxLength: 60,
+        autofocus: true,
+        onChanged: viewModel.setOwnGoal,
+        decoration: const InputDecoration(border: OutlineInputBorder()),
       ),
     ),
   ],

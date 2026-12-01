@@ -9,6 +9,8 @@ import '../../app/routes.dart';
 import '../../domain/models/steady.dart';
 import '../common/open_link.dart';
 import 'steady_view_model.dart';
+import '../common/screen_bar.dart';
+import '../common/chip_group.dart';
 
 class SteadyScreen extends StatefulWidget {
   const SteadyScreen({super.key, required this.createViewModel});
@@ -45,7 +47,7 @@ class _SteadyScreenState extends State<SteadyScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(strings.steady)),
+      appBar: screenBar(context, strings.steady),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: _viewModel,
@@ -57,12 +59,15 @@ class _SteadyScreenState extends State<SteadyScreen> {
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
               const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
+              ChipGroup(
                 children: [
                   for (final minutes in const [1, 3, 5])
                     ChoiceChip(
-                      label: Text(strings.minutes(minutes)),
+                      label: Text(
+                        strings.minutes(minutes),
+                        softWrap: true,
+                        maxLines: 3,
+                      ),
                       selected: _viewModel.minutes == minutes,
                       onSelected: (_) => _viewModel.setMinutes(minutes),
                     ),

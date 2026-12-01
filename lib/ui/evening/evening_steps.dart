@@ -10,6 +10,8 @@ import '../common/check_in_form.dart';
 import '../common/info_card.dart';
 import '../common/save_failed.dart';
 import 'evening_view_model.dart';
+import '../common/labelled_field.dart';
+import '../common/chip_group.dart';
 
 const _gap = SizedBox(height: 16);
 
@@ -59,12 +61,11 @@ List<Widget> theDayStep(EveningViewModel viewModel) {
       ),
       Text(strings.howDidItGo),
       const SizedBox(height: 8),
-      Wrap(
-        spacing: 8,
+      ChipGroup(
         children: [
           for (final outcome in GoalOutcome.values)
             ChoiceChip(
-              label: Text(outcome.label),
+              label: Text(outcome.label, softWrap: true, maxLines: 3),
               selected: viewModel.outcome == outcome,
               onSelected: (selected) =>
                   viewModel.setOutcome(selected ? outcome : null),
@@ -75,12 +76,11 @@ List<Widget> theDayStep(EveningViewModel viewModel) {
       _gap,
       Text(strings.oneGoodThing),
     ],
-    Wrap(
-      spacing: 8,
+    ChipGroup(
       children: [
         for (final kind in GoodKind.values)
           ChoiceChip(
-            label: Text(kind.label),
+            label: Text(kind.label, softWrap: true, maxLines: 3),
             selected: viewModel.goodKind == kind,
             onSelected: (selected) =>
                 viewModel.setGoodKind(selected ? kind : null),
@@ -89,14 +89,14 @@ List<Widget> theDayStep(EveningViewModel viewModel) {
     ),
     if (viewModel.goodKind == GoodKind.own) ...[
       const SizedBox(height: 8),
-      TextFormField(
-        initialValue: viewModel.goodText,
-        maxLength: 120,
-        autofocus: true,
-        onChanged: viewModel.setGoodText,
-        decoration: InputDecoration(
-          labelText: strings.goodField,
-          border: const OutlineInputBorder(),
+      LabelledField(
+        label: strings.goodField,
+        child: TextFormField(
+          initialValue: viewModel.goodText,
+          maxLength: 120,
+          autofocus: true,
+          onChanged: viewModel.setGoodText,
+          decoration: const InputDecoration(border: OutlineInputBorder()),
         ),
       ),
     ],
@@ -114,14 +114,14 @@ List<Widget> goodnightStep(
 }) => [
   CharacterSays(character: Character.cocoa, words: viewModel.goodnight),
   _gap,
-  TextFormField(
-    initialValue: viewModel.note,
-    minLines: 2,
-    maxLines: null,
-    onChanged: viewModel.editNote,
-    decoration: InputDecoration(
-      labelText: strings.noteForToastField,
-      border: const OutlineInputBorder(),
+  LabelledField(
+    label: strings.noteForToastField,
+    child: TextFormField(
+      initialValue: viewModel.note,
+      minLines: 2,
+      maxLines: null,
+      onChanged: viewModel.editNote,
+      decoration: const InputDecoration(border: OutlineInputBorder()),
     ),
   ),
   _gap,

@@ -48,3 +48,17 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+// The checks of Schedule.kt are an ordinary program: ./gradlew app:scheduleTest
+tasks.register<JavaExec>("scheduleTest") {
+    group = "verification"
+    dependsOn("compileDebugUnitTestKotlin")
+    mainClass.set("com.bizcath.bookends.ScheduleTestKt")
+    val compiled = tasks.named("compileDebugUnitTestKotlin").get().outputs.files
+    classpath(
+        compiled,
+        tasks.named("compileDebugKotlin").get().outputs.files,
+        // For the Kotlin standard library.
+        configurations.named("kotlinCompilerClasspath"),
+    )
+}

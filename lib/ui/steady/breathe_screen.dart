@@ -9,6 +9,8 @@ import '../../app/routes.dart';
 import '../../domain/models/steady.dart';
 import 'breathe_view.dart';
 import 'breathe_view_model.dart';
+import '../common/screen_bar.dart';
+import '../common/chip_group.dart';
 
 /// Screen G. With no length it is the single breath offered on screen J,
 /// which returns there by itself.
@@ -49,12 +51,11 @@ class _BreatheScreenState extends State<BreatheScreen> {
   Widget build(BuildContext context) {
     final length = _viewModel.length;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          length == null
-              ? strings.oneSlowBreath
-              : strings.breatheTitle(length.inMinutes),
-        ),
+      appBar: screenBar(
+        context,
+        length == null
+            ? strings.oneSlowBreath
+            : strings.breatheTitle(length.inMinutes),
       ),
       body: SafeArea(
         child: ListenableBuilder(
@@ -94,13 +95,13 @@ class _BreatheScreenState extends State<BreatheScreen> {
           label: Text(_viewModel.paused ? strings.resume : strings.pause),
         ),
       ),
-      Wrap(
+      ChipGroup(
         alignment: WrapAlignment.center,
-        spacing: 8,
+
         children: [
           for (final pattern in BreathPattern.values)
             ChoiceChip(
-              label: Text(pattern.label),
+              label: Text(pattern.label, softWrap: true, maxLines: 3),
               selected: _viewModel.pattern == pattern,
               onSelected: (_) => _viewModel.setPattern(pattern),
             ),

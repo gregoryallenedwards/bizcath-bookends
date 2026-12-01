@@ -11,6 +11,8 @@ import '../common/date_labels.dart';
 import '../common/open_link.dart';
 import 'delete_dialogs.dart';
 import 'settings_view_model.dart';
+import '../common/screen_bar.dart';
+import '../common/chip_group.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key, required this.createViewModel});
@@ -86,7 +88,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(strings.tabSettings)),
+      appBar: screenBar(context, strings.tabSettings),
       body: ListenableBuilder(
         listenable: _viewModel,
         builder: (context, _) {
@@ -136,16 +138,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               ListTile(
                 title: Text(strings.reducedMotion),
-                subtitle: Wrap(
-                  spacing: 8,
+                subtitle: ChipGroup(
                   children: [
                     for (final value in ReducedMotion.values)
                       ChoiceChip(
-                        label: Text(switch (value) {
-                          ReducedMotion.system => strings.motionSystem,
-                          ReducedMotion.on => strings.motionOn,
-                          ReducedMotion.off => strings.motionOff,
-                        }),
+                        label: Text(
+                          switch (value) {
+                            ReducedMotion.system => strings.motionSystem,
+                            ReducedMotion.on => strings.motionOn,
+                            ReducedMotion.off => strings.motionOff,
+                          },
+                          softWrap: true,
+                          maxLines: 3,
+                        ),
                         selected: settings.reducedMotion == value,
                         onSelected: (_) =>
                             change(settings.copyWith(reducedMotion: value)),

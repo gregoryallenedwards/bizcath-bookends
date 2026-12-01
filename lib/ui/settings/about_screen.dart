@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/routes.dart';
 import '../common/open_link.dart';
 import 'about_view_model.dart';
+import '../common/screen_bar.dart';
 
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key, required this.createViewModel});
@@ -36,7 +37,7 @@ class _AboutScreenState extends State<AboutScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(strings.about)),
+      appBar: screenBar(context, strings.about),
       body: ListView(
         children: [
           ListTile(title: Text(strings.appName)),

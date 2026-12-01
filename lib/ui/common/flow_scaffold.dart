@@ -1,6 +1,8 @@
 // Copyright the BizCath contributors.
 import 'package:flutter/material.dart';
 
+import '../common/screen_bar.dart';
+
 /// One step of a guided flow: a step label, a back control and the content.
 /// The system back gesture does the same as the back control.
 class FlowScaffold extends StatelessWidget {
@@ -23,9 +25,10 @@ class FlowScaffold extends StatelessWidget {
         if (!didPop) onBack();
       },
       child: Scaffold(
-        appBar: AppBar(
+        appBar: screenBar(
+          context,
+          stepLabel,
           leading: BackButton(onPressed: onBack),
-          title: Text(stepLabel),
         ),
         body: SafeArea(
           child: ListView(

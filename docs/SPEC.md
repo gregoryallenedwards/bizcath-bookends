@@ -65,8 +65,12 @@ minimum in 6.0; translations.
 
 ## 5. Platform and architecture
 
-- Flutter (current stable), Dart 3. Android first: `minSdkVersion` 26, target the current SDK.
-  Package name `com.bizcath.bookends` (placeholder until the company is registered).
+*Updated to match sections 14–18; their meaning is unchanged.*
+
+- Flutter (current stable), Dart 3. Android first: `minSdkVersion` 26; `targetSdk` is Flutter's
+  default for the prototype (14.7), set deliberately before a store build (16.21).
+  Package name `com.bizcath.bookends` (placeholder until the company is registered). Release
+  signing stays as it is until a store build (16.21, 18.21).
 - Structure: MVVM as described in Flutter's architecture guide.
   ```
   lib/
@@ -77,18 +81,22 @@ minimum in 6.0; translations.
     data/
       repositories/ the source of truth
       services/     database, notifications, widget bridge, clock, export
+    l10n/           every user-facing string (18.1, D29)
   test/             mirrors lib/
-  android/          including the native widget code
+  android/          including the native widget, notification and alarm code
   ```
 - Rules: a view talks only to its view model; view models hold repositories privately; only
   repositories use services; models are plain and immutable. Each view model and repository has
-  a test file. No file over 400 lines.
-- Suggested packages (all permissively licensed; check before adding): `drift` (+ `sqlite3_flutter_libs`)
-  for storage, `flutter_local_notifications` and `timezone` for reminders, `home_widget` for
-  the Android widget, `go_router` for navigation, `share_plus` for export, `url_launcher` for
-  the helpline link.
+  a test file. No file over 400 lines; generated code is exempt (15.7).
+- Packages (all permissively licensed; check before adding): `drift` for storage, `go_router`
+  for navigation, `share_plus` for export, `url_launcher` for links, `path_provider`, and
+  Flutter's localisation packages. Reminders and widgets use the app's own Android code, not
+  `flutter_local_notifications`, `timezone` or `home_widget` (section 16, recorded as built).
 - **Privacy:** the release build declares no `INTERNET` permission. Nothing leaves the phone.
+  App data is excluded from cloud backup and may move directly to the user's own new phone;
+  deleting leaves no readable copy (18.11–18.14, D28).
 - **Time:** all time-of-day logic reads from a `ClockService` so the debug menu can override it.
+  The debug clock does not move reminders or widgets (section 18).
 
 ## 6. Screens
 
@@ -256,18 +264,29 @@ you are.
 
 ## 7. Reminders and widgets
 
-**Reminders.** Exactly two local notifications a day, at the morning reminder time ("Toast is up.
-How are you this morning?") and the evening time ("Cocoa's here when you're ready."). Each can be
-switched off. No other notifications, except the ongoing one during a focus session. Tapping a
-reminder opens B or H. Reschedule on time-zone change and after reboot.
+*Updated to match sections 14–18; their meaning is unchanged.*
 
-**Widgets (Android, native, via `home_widget`).**
+**Reminders.** Exactly two local reminders a day, at the morning reminder time ("Toast is up.
+How are you this morning?") and the evening time ("Cocoa's here when you're ready."). Each can be
+switched off. They are windowed alarms and may arrive up to 15 minutes late (16.19, 17.1). A
+reminder is not shown if that moment is already done that day (16.15). The only other
+notifications belong to a focus session: the ongoing one while it runs, and "Session done" at
+its end, which arrives on time with a vibration, using an exact alarm, and not if the app is
+open on screen (16.20, section 17, D26). Tapping a reminder opens B or H, or the draft of an
+unfinished one (18.5); it never cancels a running focus session (18.7). Reschedule on time-zone
+change and after reboot. The permission is asked after the first completed morning (or a later
+one if never asked) and at the first focus session (16.16). If notifications are off for the
+app, Settings says so (18.10).
+
+**Widgets (Android, native).** Named "BizCath Bookends" and "BizCath Bookends: Steady" (18.8).
 1. **Main widget (medium):** before the morning: Toast and "Tap to start" → B. During the day:
-   today's line, feeling and goal → E. Evening: Cocoa and "How are you now?" with this morning's
-   feeling → H. Night: Cocoa's goodnight words → Today.
+   today's line → E. Evening: Cocoa and "How are you now?" → H. Night: Cocoa's goodnight words →
+   Today. The whole widget is the button (16.18). The day's feeling and goal appear only if "Show
+   feeling and goal on widgets" is on, default off (16.17, D23).
 2. **Steady widget (small, optional):** three buttons: Breathe 1 min → G, Ground 3 min →
    F2, Refocus 3 min → F3.
-Widgets update when a moment is completed and at the evening time.
+Widgets update when a moment is completed and at the evening time (up to 15 minutes late), and
+keep updating each day whether or not the app is opened (18.9).
 
 ## 8. Data (stored on the phone with drift)
 

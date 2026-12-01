@@ -7,6 +7,9 @@ import 'package:go_router/go_router.dart';
 import '../../app/routes.dart';
 import 'breathe_view.dart';
 import 'focus_view_model.dart';
+import '../common/screen_bar.dart';
+import '../common/labelled_field.dart';
+import '../common/chip_group.dart';
 
 const _gap = SizedBox(height: 16);
 
@@ -59,12 +62,11 @@ class _FocusScreenState extends State<FocusScreen> {
 
   List<Widget> _setUp() => [
     Text(strings.chooseLength),
-    Wrap(
-      spacing: 8,
+    ChipGroup(
       children: [
         for (final minutes in const [15, 25, 45])
           ChoiceChip(
-            label: Text(strings.minutes(minutes)),
+            label: Text(strings.minutes(minutes), softWrap: true, maxLines: 3),
             selected: _viewModel.minutes == minutes,
             onSelected: (_) => _viewModel.setMinutes(minutes),
           ),
@@ -76,13 +78,13 @@ class _FocusScreenState extends State<FocusScreen> {
       value: _viewModel.backgroundSound,
       onChanged: _viewModel.setBackgroundSound,
     ),
-    TextFormField(
-      initialValue: _viewModel.workingOn,
-      maxLength: 80,
-      onChanged: (text) => _viewModel.workingOn = text,
-      decoration: InputDecoration(
-        labelText: strings.workingOnField,
-        border: const OutlineInputBorder(),
+    LabelledField(
+      label: strings.workingOnField,
+      child: TextFormField(
+        initialValue: _viewModel.workingOn,
+        maxLength: 80,
+        onChanged: (text) => _viewModel.workingOn = text,
+        decoration: const InputDecoration(border: OutlineInputBorder()),
       ),
     ),
     _gap,
@@ -163,7 +165,7 @@ class _FocusScreenState extends State<FocusScreen> {
           if (!didPop) _askToStop();
         },
         child: Scaffold(
-          appBar: AppBar(title: Text(strings.focusSession)),
+          appBar: screenBar(context, strings.focusSession),
           body: SafeArea(
             child: ListView(
               padding: const EdgeInsets.all(20),

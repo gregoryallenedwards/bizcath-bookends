@@ -7,9 +7,22 @@ import 'package:bookends/ui/debug/sample_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../cut_off.dart';
 import '../support.dart';
 
 void main() {
+  // Filled as each screen is passed.
+  final cutOff = <String>{};
+  final faint = <String>{};
+  var checkContrast = false;
+
+  Future<void> check(WidgetTester tester) async {
+    cutOff.addAll(cutOffText(tester));
+    if (!checkContrast) return;
+    final result = await textContrastGuideline.evaluate(tester);
+    if (!result.passed) faint.add(result.reason!);
+  }
+
   Future<void> tap(WidgetTester tester, String text) async {
     final finder = find.text(text);
     if (finder.evaluate().isEmpty) {
@@ -23,6 +36,7 @@ void main() {
     }
     await tester.ensureVisible(finder.last);
     await tester.pump(const Duration(milliseconds: 400));
+    await check(tester);
     await tester.tap(finder.last);
     // Breathing screens never settle, so wait a fixed time.
     await tester.pump();
@@ -62,17 +76,17 @@ void main() {
     await tap(tester, 'Stop');
     await tap(tester, 'Ground yourself');
     await tap(tester, 'Next');
-    expect(find.text('2 of 5'), findsOneWidget);
+    expect(find.text('2 of 5', skipOffstage: false), findsOneWidget);
     // Back to the first prompt, then out.
     await back(tester);
-    expect(find.text('1 of 5'), findsOneWidget);
+    expect(find.text('1 of 5', skipOffstage: false), findsOneWidget);
     await back(tester);
     await tap(tester, 'Refocus');
     await tap(tester, 'Skip');
     expect(find.text('What are you coming back to?'), findsOneWidget);
     await tap(tester, 'Next');
     expect(find.text('Off you go.'), findsOneWidget);
-    expect(find.text('3 of 3'), findsOneWidget);
+    expect(find.text('3 of 3', skipOffstage: false), findsOneWidget);
     await back(tester);
     await back(tester);
     await back(tester);
@@ -217,8 +231,22 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     final app = await start(tester);
+    cutOff.clear();
     await visitEverything(tester, app);
     expect(tester.takeException(), isNull);
+    expect(cutOff, isEmpty);
+    await quit(tester, app);
+  });
+
+  testWidgets('every screen has enough contrast, by day', (tester) async {
+    final handle = tester.ensureSemantics();
+    final app = await start(tester);
+    faint.clear();
+    checkContrast = true;
+    addTearDown(() => checkContrast = false);
+    await visitEverything(tester, app);
+    expect(faint, isEmpty);
+    handle.dispose();
     await quit(tester, app);
   });
 }

@@ -7,6 +7,7 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../cut_off.dart';
 import '../support.dart';
 
 void main() {
@@ -131,7 +132,7 @@ void main() {
         scrollable: find.byType(Scrollable).last,
       );
       await tapText(tester, 'About Bookends');
-      await tester.longPress(find.text('Version 1.0.0 (build 7)'));
+      await tester.longPress(find.text('Version 1.0.0 (build 8)'));
       await tester.pumpAndSettle();
       await tap(tester, find.widgetWithText(OutlinedButton, jump.key));
       expect(find.textContaining(jump.value), findsOneWidget);
@@ -152,7 +153,9 @@ void main() {
     await tester.pumpWidget(BookendsApp(dependencies: app.deps));
     await tester.pumpAndSettle();
 
+    final cutOff = <String>{};
     Future<void> scrollTap(String text) async {
+      cutOff.addAll(cutOffText(tester));
       await tester.scrollUntilVisible(
         find.text(text),
         150,
@@ -175,7 +178,9 @@ void main() {
     await scrollTap('Next');
     await scrollTap('Next');
     await scrollTap('Close the day');
+    cutOff.addAll(cutOffText(tester));
     expect(tester.takeException(), isNull);
+    expect(cutOff, isEmpty);
     await quit(tester, app);
   });
 }

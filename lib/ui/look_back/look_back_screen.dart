@@ -11,6 +11,8 @@ import '../common/date_labels.dart';
 import '../common/info_card.dart';
 import 'calendar.dart';
 import 'look_back_view_model.dart';
+import '../common/screen_bar.dart';
+import '../common/chip_group.dart';
 
 class LookBackScreen extends StatefulWidget {
   const LookBackScreen({super.key, required this.createViewModel});
@@ -85,7 +87,7 @@ class _LookBackScreenState extends State<LookBackScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(strings.tabLookBack)),
+      appBar: screenBar(context, strings.tabLookBack),
       body: ListenableBuilder(
         listenable: _viewModel,
         builder: (context, _) {
@@ -116,12 +118,11 @@ class _LookBackScreenState extends State<LookBackScreen> {
                   ),
                 ],
               ),
-              Wrap(
-                spacing: 8,
+              ChipGroup(
                 children: [
                   for (final period in LookBackPeriod.values)
                     ChoiceChip(
-                      label: Text(period.label),
+                      label: Text(period.label, softWrap: true, maxLines: 3),
                       selected: _viewModel.period == period,
                       onSelected: (_) => _viewModel.setPeriod(period),
                     ),

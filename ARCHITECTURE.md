@@ -62,7 +62,10 @@ entries for 14 days, and what each later day says if the app is not opened.
 The Android code shows what is current and wakes itself for the next change.
 Alarms, including the end of a running focus session, are set again after a
 reboot, an app update, and a change of clock or time zone. When things happen
-is worked out in `Schedule.kt`, which touches nothing of Android.
+is worked out in `Schedule.kt`, which touches nothing of Android; its checks
+run with `cd android && ./gradlew app:scheduleTest`. They are a plain program,
+because the usual test libraries are not under a licence this project takes.
+Run them, and `docs/DEVICE_CHECKS.md`, before handing over a build.
 
 Reminder alarms are windowed and may run up to 15 minutes late. Dart tells
 Android which of today's moments are done, and a reminder for a done moment is
