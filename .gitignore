@@ -46,3 +46,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Marketing captures stay on this machine (AGENTS.md).
+/marketing-captures/
