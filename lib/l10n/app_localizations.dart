@@ -215,12 +215,6 @@ abstract class AppLocalizations {
   /// **'Back to your session'**
   String get backToSession;
 
-  /// Bottom navigation; card and screen titles
-  ///
-  /// In en, this message translates to:
-  /// **'Today'**
-  String get tabToday;
-
   /// Bottom navigation and title
   ///
   /// In en, this message translates to:
@@ -323,131 +317,11 @@ abstract class AppLocalizations {
   /// **'Good evening'**
   String get greetingEvening;
 
-  /// Screen A, rotating
-  ///
-  /// In en, this message translates to:
-  /// **'Ready when you are. Today\'s going to go well.'**
-  String get toastToday1;
-
-  /// Screen A, rotating
-  ///
-  /// In en, this message translates to:
-  /// **'Morning! Something good is on its way.'**
-  String get toastToday2;
-
-  /// Screen A, rotating
-  ///
-  /// In en, this message translates to:
-  /// **'Here we go. A fresh day.'**
-  String get toastToday3;
-
-  /// Screen A, rotating
-  ///
-  /// In en, this message translates to:
-  /// **'Good to see you. Let\'s start gently.'**
-  String get toastToday4;
-
-  /// Screen A, rotating
-  ///
-  /// In en, this message translates to:
-  /// **'Today has room for you.'**
-  String get toastToday5;
-
-  /// Screen A button
-  ///
-  /// In en, this message translates to:
-  /// **'Start the day with Toast'**
-  String get startTheDay;
-
-  /// Screens A and B
-  ///
-  /// In en, this message translates to:
-  /// **'Cocoa left a note: “{note}”'**
-  String cocoaLeftNote(Object note);
-
-  /// Screen A
-  ///
-  /// In en, this message translates to:
-  /// **'Last night you said: {feeling}'**
-  String lastNight(Object feeling);
-
   /// Screen A card
   ///
   /// In en, this message translates to:
   /// **'Days you showed up: {count}'**
   String daysShownUp(Object count);
-
-  /// Date line on Today
-  ///
-  /// In en, this message translates to:
-  /// **'{time} · {date}'**
-  String dateAndTime(Object time, Object date);
-
-  /// Screen E card
-  ///
-  /// In en, this message translates to:
-  /// **'Toast is carrying'**
-  String get toastIsCarrying;
-
-  /// Screen E card with no goal
-  ///
-  /// In en, this message translates to:
-  /// **'No goal today'**
-  String get noGoalTodayCard;
-
-  /// Screen E card
-  ///
-  /// In en, this message translates to:
-  /// **'{feeling} this morning'**
-  String feelingThisMorning(Object feeling);
-
-  /// Screen E, with a goal
-  ///
-  /// In en, this message translates to:
-  /// **'Cocoa will ask how it went this evening.'**
-  String get cocoaWillAsk;
-
-  /// Screen E card and Steady widget
-  ///
-  /// In en, this message translates to:
-  /// **'Need a moment?'**
-  String get needAMoment;
-
-  /// Screen E card
-  ///
-  /// In en, this message translates to:
-  /// **'Breathe, ground yourself, or refocus'**
-  String get needAMomentBody;
-
-  /// Today in the evening
-  ///
-  /// In en, this message translates to:
-  /// **'Cocoa\'s here. How are you now?'**
-  String get cocoaEveningToday;
-
-  /// Today and widget in the evening
-  ///
-  /// In en, this message translates to:
-  /// **'Talk to Cocoa'**
-  String get talkToCocoa;
-
-  /// Night summary
-  ///
-  /// In en, this message translates to:
-  /// **'Goal: {goal}'**
-  String nightGoal(Object goal);
-
-  /// Night summary
-  ///
-  /// In en, this message translates to:
-  /// **'Good thing: {thing}'**
-  String nightGoodThing(Object thing);
-
-  /// Night summary
-  ///
-  /// In en, this message translates to:
-  /// **'Note for Toast: {note}'**
-  String nightNote(Object note);
 
   /// Night summary, screen D, Look back list
   ///
@@ -527,53 +401,11 @@ abstract class AppLocalizations {
   /// **'Skip for today'**
   String get skipForToday;
 
-  /// Screen C card, no feeling
-  ///
-  /// In en, this message translates to:
-  /// **'a suggestion'**
-  String get suggestionPlain;
-
-  /// Screen C card
-  ///
-  /// In en, this message translates to:
-  /// **'suggested for {feeling} mornings'**
-  String suggestionFor(Object feeling);
-
-  /// Screen C chip
-  ///
-  /// In en, this message translates to:
-  /// **'Another'**
-  String get another;
-
-  /// Screens C chip
-  ///
-  /// In en, this message translates to:
-  /// **'Write my own'**
-  String get writeMyOwn;
-
-  /// Screen C field
-  ///
-  /// In en, this message translates to:
-  /// **'One small thing'**
-  String get oneSmallThing;
-
-  /// Screen C button
-  ///
-  /// In en, this message translates to:
-  /// **'No goal today — that\'s fine'**
-  String get noGoalButton;
-
   /// Screen D, Toast
   ///
   /// In en, this message translates to:
   /// **'One for the road.'**
   String get oneForTheRoad;
-
-  /// Screen D card with no goal
-  ///
-  /// In en, this message translates to:
-  /// **'no goal'**
-  String get noGoal;
 
   /// Screen D button
   ///
@@ -659,18 +491,6 @@ abstract class AppLocalizations {
   /// **'Skip for tonight'**
   String get skipForTonight;
 
-  /// Screen I, with a goal
-  ///
-  /// In en, this message translates to:
-  /// **'Toast passed this on from this morning:'**
-  String get toastPassedOn;
-
-  /// Screen I
-  ///
-  /// In en, this message translates to:
-  /// **'How did it go?'**
-  String get howDidItGo;
-
   /// Screen I chip, day detail
   ///
   /// In en, this message translates to:
@@ -688,12 +508,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not today'**
   String get outcomeNotToday;
-
-  /// Screen I, after an answer
-  ///
-  /// In en, this message translates to:
-  /// **'Whatever happened, the day is done. That\'s fine.'**
-  String get dayIsDone;
 
   /// Screen I
   ///
@@ -743,119 +557,11 @@ abstract class AppLocalizations {
   /// **'Write it (optional)'**
   String get goodField;
 
-  /// Screen J field
-  ///
-  /// In en, this message translates to:
-  /// **'A note for Toast'**
-  String get noteForToastField;
-
   /// Screen J button and the breath's title
   ///
   /// In en, this message translates to:
   /// **'One slow breath'**
   String get oneSlowBreath;
-
-  /// Screen J
-  ///
-  /// In en, this message translates to:
-  /// **'Bookends will stay quiet until morning.'**
-  String get staysQuiet;
-
-  /// Screen J button
-  ///
-  /// In en, this message translates to:
-  /// **'Close the day'**
-  String get closeTheDay;
-
-  /// Notes: used when no first name was given
-  ///
-  /// In en, this message translates to:
-  /// **'They'**
-  String get noteNoName;
-
-  /// Cocoa's note, no evening feeling
-  ///
-  /// In en, this message translates to:
-  /// **'{name} stopped by tonight'**
-  String noteStoppedBy(Object name);
-
-  /// Cocoa's note with a first name
-  ///
-  /// In en, this message translates to:
-  /// **'{name} was {feeling} tonight'**
-  String noteWasTonight(Object name, Object feeling);
-
-  /// Cocoa's note with no name
-  ///
-  /// In en, this message translates to:
-  /// **'{name} were {feeling} tonight'**
-  String noteWereTonight(Object name, Object feeling);
-
-  /// Cocoa's note, goal done
-  ///
-  /// In en, this message translates to:
-  /// **'{start} and did {goal}'**
-  String noteAndDid(Object start, Object goal);
-
-  /// Cocoa's note, goal partly done
-  ///
-  /// In en, this message translates to:
-  /// **'{start} and partly did {goal}'**
-  String noteAndPartly(Object start, Object goal);
-
-  /// Cocoa's note, goal not today
-  ///
-  /// In en, this message translates to:
-  /// **'{start} and didn\'t get to {goal}'**
-  String noteAndNot(Object start, Object goal);
-
-  /// Cocoa's note
-  ///
-  /// In en, this message translates to:
-  /// **'Something good today: {thing}'**
-  String noteGoodThing(Object thing);
-
-  /// End of Cocoa's note
-  ///
-  /// In en, this message translates to:
-  /// **'Be gentle with them in the morning.'**
-  String get noteBeGentle;
-
-  /// Toast's note with a first name
-  ///
-  /// In en, this message translates to:
-  /// **'{name} started the day and is carrying {goal}'**
-  String noteStartedIs(Object name, Object goal);
-
-  /// Toast's note with a first name and feeling
-  ///
-  /// In en, this message translates to:
-  /// **'{name} started the day {feeling} and is carrying {goal}'**
-  String noteStartedFeelingIs(Object name, Object feeling, Object goal);
-
-  /// Toast's note with no name
-  ///
-  /// In en, this message translates to:
-  /// **'{name} started the day and are carrying {goal}'**
-  String noteStartedAre(Object name, Object goal);
-
-  /// Toast's note with no name, with feeling
-  ///
-  /// In en, this message translates to:
-  /// **'{name} started the day {feeling} and are carrying {goal}'**
-  String noteStartedFeelingAre(Object name, Object feeling, Object goal);
-
-  /// Toast's note with no goal
-  ///
-  /// In en, this message translates to:
-  /// **'nothing in particular'**
-  String get noteNothing;
-
-  /// End of Toast's note
-  ///
-  /// In en, this message translates to:
-  /// **'Look after them tonight.'**
-  String get noteLookAfter;
 
   /// Feeling chips and wherever a feeling is named
   ///
@@ -935,47 +641,11 @@ abstract class AppLocalizations {
   /// **'Lovely. Let\'s keep it gentle.'**
   String get replyCalm;
 
-  /// Suggestion: calm or content
-  ///
-  /// In en, this message translates to:
-  /// **'a ten-minute walk'**
-  String get suggestCalm1;
-
-  /// Suggestion: calm or content
-  ///
-  /// In en, this message translates to:
-  /// **'drink a glass of water now'**
-  String get suggestCalm2;
-
-  /// Suggestion: calm or content
-  ///
-  /// In en, this message translates to:
-  /// **'tidy one small surface'**
-  String get suggestCalm3;
-
   /// Screen C: hopeful
   ///
   /// In en, this message translates to:
   /// **'Feeling hopeful? Here\'s something small to carry that along.'**
   String get replyHopeful;
-
-  /// Suggestion: hopeful
-  ///
-  /// In en, this message translates to:
-  /// **'start the thing you\'ve been putting off, for five minutes'**
-  String get suggestHopeful1;
-
-  /// Suggestion: hopeful
-  ///
-  /// In en, this message translates to:
-  /// **'message someone you like'**
-  String get suggestHopeful2;
-
-  /// Suggestion: hopeful
-  ///
-  /// In en, this message translates to:
-  /// **'step outside at lunch'**
-  String get suggestHopeful3;
 
   /// Screen C: tired
   ///
@@ -983,47 +653,11 @@ abstract class AppLocalizations {
   /// **'Tired is allowed. Let\'s keep it small.'**
   String get replyTired;
 
-  /// Suggestion: tired
-  ///
-  /// In en, this message translates to:
-  /// **'one early night'**
-  String get suggestTired1;
-
-  /// Suggestion: tired
-  ///
-  /// In en, this message translates to:
-  /// **'a five-minute rest with eyes closed'**
-  String get suggestTired2;
-
-  /// Suggestion: tired
-  ///
-  /// In en, this message translates to:
-  /// **'one easy meal'**
-  String get suggestTired3;
-
   /// Screen C: anxious or wired
   ///
   /// In en, this message translates to:
   /// **'Let\'s give the day one steady thing.'**
   String get replyEdgy;
-
-  /// Suggestion: anxious or wired
-  ///
-  /// In en, this message translates to:
-  /// **'three slow breaths before each meeting'**
-  String get suggestEdgy1;
-
-  /// Suggestion: anxious or wired
-  ///
-  /// In en, this message translates to:
-  /// **'write the worry down once'**
-  String get suggestEdgy2;
-
-  /// Suggestion: anxious or wired
-  ///
-  /// In en, this message translates to:
-  /// **'a short walk'**
-  String get suggestEdgy3;
 
   /// Screen C: low
   ///
@@ -1031,47 +665,11 @@ abstract class AppLocalizations {
   /// **'Thanks for telling me. Something very small, then.'**
   String get replyLow;
 
-  /// Suggestion: low
-  ///
-  /// In en, this message translates to:
-  /// **'open a window'**
-  String get suggestLow1;
-
-  /// Suggestion: low
-  ///
-  /// In en, this message translates to:
-  /// **'one shower'**
-  String get suggestLow2;
-
-  /// Suggestion: low
-  ///
-  /// In en, this message translates to:
-  /// **'one kind message to yourself'**
-  String get suggestLow3;
-
   /// Screen C: not sure or no feeling
   ///
   /// In en, this message translates to:
   /// **'That\'s fine. Here\'s an easy one.'**
   String get replyUnsure;
-
-  /// Suggestion: not sure or no feeling
-  ///
-  /// In en, this message translates to:
-  /// **'a glass of water'**
-  String get suggestUnsure1;
-
-  /// Suggestion: not sure or no feeling
-  ///
-  /// In en, this message translates to:
-  /// **'a short walk'**
-  String get suggestUnsure2;
-
-  /// Suggestion: not sure or no feeling
-  ///
-  /// In en, this message translates to:
-  /// **'one thing you\'d like to finish'**
-  String get suggestUnsure3;
 
   /// Toast's line
   ///
@@ -1253,23 +851,11 @@ abstract class AppLocalizations {
   /// **'My own'**
   String get linesOwnTab;
 
-  /// Lines tabs
-  ///
-  /// In en, this message translates to:
-  /// **'Notes'**
-  String get linesNotesTab;
-
   /// Saved tab, empty
   ///
   /// In en, this message translates to:
   /// **'Lines you save appear here.'**
   String get linesSavedEmpty;
-
-  /// Notes tab, empty
-  ///
-  /// In en, this message translates to:
-  /// **'Notes between Toast and Cocoa appear here.'**
-  String get linesNotesEmpty;
 
   /// Screen reader and tooltip on a saved line
   ///
@@ -2200,35 +1786,11 @@ abstract class AppLocalizations {
   /// **'Tap to start'**
   String get widgetTapToStart;
 
-  /// Widget label
-  ///
-  /// In en, this message translates to:
-  /// **'Morning'**
-  String get widgetMorning;
-
-  /// Widget footer, privacy switch on
-  ///
-  /// In en, this message translates to:
-  /// **'no goal today'**
-  String get widgetNoGoalToday;
-
-  /// Widget in the evening
-  ///
-  /// In en, this message translates to:
-  /// **'How are you now?'**
-  String get widgetHowNow;
-
   /// Widget footer in the evening
   ///
   /// In en, this message translates to:
   /// **'This morning: {feeling}'**
   String widgetThisMorning(Object feeling);
-
-  /// Widget footer in the evening
-  ///
-  /// In en, this message translates to:
-  /// **'No check-in this morning'**
-  String get widgetNoCheckIn;
 
   /// Bottom navigation
   ///

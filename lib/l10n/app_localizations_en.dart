@@ -72,9 +72,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backToSession => 'Back to your session';
 
   @override
-  String get tabToday => 'Today';
-
-  @override
   String get tabLookBack => 'Look back';
 
   @override
@@ -131,82 +128,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get greetingEvening => 'Good evening';
 
   @override
-  String get toastToday1 => 'Ready when you are. Today\'s going to go well.';
-
-  @override
-  String get toastToday2 => 'Morning! Something good is on its way.';
-
-  @override
-  String get toastToday3 => 'Here we go. A fresh day.';
-
-  @override
-  String get toastToday4 => 'Good to see you. Let\'s start gently.';
-
-  @override
-  String get toastToday5 => 'Today has room for you.';
-
-  @override
-  String get startTheDay => 'Start the day with Toast';
-
-  @override
-  String cocoaLeftNote(Object note) {
-    return 'Cocoa left a note: “$note”';
-  }
-
-  @override
-  String lastNight(Object feeling) {
-    return 'Last night you said: $feeling';
-  }
-
-  @override
   String daysShownUp(Object count) {
     return 'Days you showed up: $count';
-  }
-
-  @override
-  String dateAndTime(Object time, Object date) {
-    return '$time · $date';
-  }
-
-  @override
-  String get toastIsCarrying => 'Toast is carrying';
-
-  @override
-  String get noGoalTodayCard => 'No goal today';
-
-  @override
-  String feelingThisMorning(Object feeling) {
-    return '$feeling this morning';
-  }
-
-  @override
-  String get cocoaWillAsk => 'Cocoa will ask how it went this evening.';
-
-  @override
-  String get needAMoment => 'Need a moment?';
-
-  @override
-  String get needAMomentBody => 'Breathe, ground yourself, or refocus';
-
-  @override
-  String get cocoaEveningToday => 'Cocoa\'s here. How are you now?';
-
-  @override
-  String get talkToCocoa => 'Talk to Cocoa';
-
-  @override
-  String nightGoal(Object goal) {
-    return 'Goal: $goal';
-  }
-
-  @override
-  String nightGoodThing(Object thing) {
-    return 'Good thing: $thing';
-  }
-
-  @override
-  String nightNote(Object note) {
-    return 'Note for Toast: $note';
   }
 
   @override
@@ -255,30 +178,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skipForToday => 'Skip for today';
 
   @override
-  String get suggestionPlain => 'a suggestion';
-
-  @override
-  String suggestionFor(Object feeling) {
-    return 'suggested for $feeling mornings';
-  }
-
-  @override
-  String get another => 'Another';
-
-  @override
-  String get writeMyOwn => 'Write my own';
-
-  @override
-  String get oneSmallThing => 'One small thing';
-
-  @override
-  String get noGoalButton => 'No goal today — that\'s fine';
-
-  @override
   String get oneForTheRoad => 'One for the road.';
-
-  @override
-  String get noGoal => 'no goal';
 
   @override
   String get haveAGoodDay => 'Have a good day';
@@ -327,12 +227,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skipForTonight => 'Skip for tonight';
 
   @override
-  String get toastPassedOn => 'Toast passed this on from this morning:';
-
-  @override
-  String get howDidItGo => 'How did it go?';
-
-  @override
   String get outcomeDid => 'Did it';
 
   @override
@@ -340,9 +234,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get outcomeNotToday => 'Not today';
-
-  @override
-  String get dayIsDone => 'Whatever happened, the day is done. That\'s fine.';
 
   @override
   String get oneGoodThing => 'One good thing from today?';
@@ -369,83 +260,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodField => 'Write it (optional)';
 
   @override
-  String get noteForToastField => 'A note for Toast';
-
-  @override
   String get oneSlowBreath => 'One slow breath';
-
-  @override
-  String get staysQuiet => 'Bookends will stay quiet until morning.';
-
-  @override
-  String get closeTheDay => 'Close the day';
-
-  @override
-  String get noteNoName => 'They';
-
-  @override
-  String noteStoppedBy(Object name) {
-    return '$name stopped by tonight';
-  }
-
-  @override
-  String noteWasTonight(Object name, Object feeling) {
-    return '$name was $feeling tonight';
-  }
-
-  @override
-  String noteWereTonight(Object name, Object feeling) {
-    return '$name were $feeling tonight';
-  }
-
-  @override
-  String noteAndDid(Object start, Object goal) {
-    return '$start and did $goal';
-  }
-
-  @override
-  String noteAndPartly(Object start, Object goal) {
-    return '$start and partly did $goal';
-  }
-
-  @override
-  String noteAndNot(Object start, Object goal) {
-    return '$start and didn\'t get to $goal';
-  }
-
-  @override
-  String noteGoodThing(Object thing) {
-    return 'Something good today: $thing';
-  }
-
-  @override
-  String get noteBeGentle => 'Be gentle with them in the morning.';
-
-  @override
-  String noteStartedIs(Object name, Object goal) {
-    return '$name started the day and is carrying $goal';
-  }
-
-  @override
-  String noteStartedFeelingIs(Object name, Object feeling, Object goal) {
-    return '$name started the day $feeling and is carrying $goal';
-  }
-
-  @override
-  String noteStartedAre(Object name, Object goal) {
-    return '$name started the day and are carrying $goal';
-  }
-
-  @override
-  String noteStartedFeelingAre(Object name, Object feeling, Object goal) {
-    return '$name started the day $feeling and are carrying $goal';
-  }
-
-  @override
-  String get noteNothing => 'nothing in particular';
-
-  @override
-  String get noteLookAfter => 'Look after them tonight.';
 
   @override
   String get feelingCalm => 'calm';
@@ -489,75 +304,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get replyCalm => 'Lovely. Let\'s keep it gentle.';
 
   @override
-  String get suggestCalm1 => 'a ten-minute walk';
-
-  @override
-  String get suggestCalm2 => 'drink a glass of water now';
-
-  @override
-  String get suggestCalm3 => 'tidy one small surface';
-
-  @override
   String get replyHopeful =>
       'Feeling hopeful? Here\'s something small to carry that along.';
-
-  @override
-  String get suggestHopeful1 =>
-      'start the thing you\'ve been putting off, for five minutes';
-
-  @override
-  String get suggestHopeful2 => 'message someone you like';
-
-  @override
-  String get suggestHopeful3 => 'step outside at lunch';
 
   @override
   String get replyTired => 'Tired is allowed. Let\'s keep it small.';
 
   @override
-  String get suggestTired1 => 'one early night';
-
-  @override
-  String get suggestTired2 => 'a five-minute rest with eyes closed';
-
-  @override
-  String get suggestTired3 => 'one easy meal';
-
-  @override
   String get replyEdgy => 'Let\'s give the day one steady thing.';
-
-  @override
-  String get suggestEdgy1 => 'three slow breaths before each meeting';
-
-  @override
-  String get suggestEdgy2 => 'write the worry down once';
-
-  @override
-  String get suggestEdgy3 => 'a short walk';
 
   @override
   String get replyLow => 'Thanks for telling me. Something very small, then.';
 
   @override
-  String get suggestLow1 => 'open a window';
-
-  @override
-  String get suggestLow2 => 'one shower';
-
-  @override
-  String get suggestLow3 => 'one kind message to yourself';
-
-  @override
   String get replyUnsure => 'That\'s fine. Here\'s an easy one.';
-
-  @override
-  String get suggestUnsure1 => 'a glass of water';
-
-  @override
-  String get suggestUnsure2 => 'a short walk';
-
-  @override
-  String get suggestUnsure3 => 'one thing you\'d like to finish';
 
   @override
   String get toastLine1 => 'Here is a fine place to start.';
@@ -655,13 +415,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linesOwnTab => 'My own';
 
   @override
-  String get linesNotesTab => 'Notes';
-
-  @override
   String get linesSavedEmpty => 'Lines you save appear here.';
-
-  @override
-  String get linesNotesEmpty => 'Notes between Toast and Cocoa appear here.';
 
   @override
   String get removeFromSaved => 'Remove from saved';
@@ -1173,21 +927,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get widgetTapToStart => 'Tap to start';
 
   @override
-  String get widgetMorning => 'Morning';
-
-  @override
-  String get widgetNoGoalToday => 'no goal today';
-
-  @override
-  String get widgetHowNow => 'How are you now?';
-
-  @override
   String widgetThisMorning(Object feeling) {
     return 'This morning: $feeling';
   }
-
-  @override
-  String get widgetNoCheckIn => 'No check-in this morning';
 
   @override
   String get tabKitchen => 'Kitchen';

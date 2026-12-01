@@ -43,6 +43,9 @@ class VisitRepository extends ChangeNotifier {
 
   bool get isPreview => _preview != null;
 
+  /// The visits being used: the preview's while there is one.
+  List<Visit> get shown => List.unmodifiable(_preview ?? _visits);
+
   /// What is really stored, whatever is being previewed.
   Progress get storedProgress => Progress.fromVisits(_visits);
 

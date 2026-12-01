@@ -1,21 +1,13 @@
 // Copyright the BizCath contributors.
 import 'package:bookends/domain/content/lines.dart';
 import 'package:bookends/domain/content/words.dart';
-import 'package:bookends/domain/models/day_record.dart';
-import 'package:bookends/domain/models/feeling.dart';
 import 'package:bookends/domain/models/line.dart';
 import 'package:bookends/domain/rules/line_choice.dart';
-import 'package:bookends/domain/rules/note_templates.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('rotating words never repeat on consecutive days', () {
-    for (final choices in [
-      toastTodayWords,
-      toastQuestions,
-      cocoaQuestions,
-      goodnightWords,
-    ]) {
+    for (final choices in [toastQuestions, cocoaQuestions, goodnightWords]) {
       var date = DateTime(2026, 1, 1);
       for (var i = 0; i < 400; i++) {
         final next = DateTime(date.year, date.month, date.day + 1);
@@ -61,52 +53,5 @@ void main() {
 
     expect(count(false), 0);
     expect(count(true), inInclusiveRange(60, 140));
-  });
-
-  test("Cocoa's note follows the answers", () {
-    expect(
-      cocoaNote(
-        firstName: null,
-        feeling: Feeling.tired,
-        goal: 'a short walk',
-        outcome: GoalOutcome.notToday,
-        goodThing: 'outside',
-      ),
-      "They were tired tonight and didn't get to a short walk. "
-      'Something good today: outside. Be gentle with them in the morning.',
-    );
-    expect(
-      cocoaNote(firstName: 'Sam', feeling: Feeling.calm, goal: 'a short walk'),
-      'Sam was calm tonight. Be gentle with them in the morning.',
-    );
-    expect(
-      cocoaNote(firstName: ' ', goodThing: 'Soup!'),
-      'They stopped by tonight. Something good today: Soup! '
-      'Be gentle with them in the morning.',
-    );
-  });
-
-  test("Cocoa's note when the evening feeling was skipped", () {
-    expect(
-      cocoaNote(firstName: 'Sam'),
-      'Sam stopped by tonight. Be gentle with them in the morning.',
-    );
-    expect(
-      cocoaNote(firstName: null),
-      'They stopped by tonight. Be gentle with them in the morning.',
-    );
-  });
-
-  test("Toast's note follows the morning", () {
-    expect(
-      toastNote(firstName: 'Sam', feeling: Feeling.low, goal: 'one shower'),
-      'Sam started the day low and is carrying one shower. '
-      'Look after them tonight.',
-    );
-    expect(
-      toastNote(firstName: null),
-      'They started the day and are carrying nothing in particular. '
-      'Look after them tonight.',
-    );
   });
 }

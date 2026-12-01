@@ -4,14 +4,6 @@
 
 import '../../l10n/strings.dart';
 
-List<String> get toastTodayWords => [
-  strings.toastToday1,
-  strings.toastToday2,
-  strings.toastToday3,
-  strings.toastToday4,
-  strings.toastToday5,
-];
-
 List<String> get toastQuestions => [
   strings.toastQuestion1,
   strings.toastQuestion2,
@@ -33,8 +25,6 @@ List<String> get goodnightWords => [
   strings.goodnight4,
   strings.goodnight5,
 ];
-
-String get cocoaEveningToday => strings.cocoaEveningToday;
 
 /// One per day, never the same as the day before.
 String wordsFor(DateTime date, List<String> choices) {

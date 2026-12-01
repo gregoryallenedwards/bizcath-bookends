@@ -81,7 +81,7 @@ class MorningViewModel extends ChangeNotifier {
   String get question => wordsFor(date, toastQuestions);
 
   /// Toast's one encouraging sentence: the first of the reply to the feeling.
-  String get encouragement => firstSentence(replyFor(checkIn.feeling).sentence);
+  String get encouragement => firstSentence(replyFor(checkIn.feeling));
 
   /// How Toast looks at this step, in words.
   String get expression => switch (_step) {

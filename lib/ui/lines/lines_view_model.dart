@@ -8,17 +8,14 @@ import '../../data/repositories/day_repository.dart';
 import '../../data/repositories/line_repository.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../domain/models/line.dart';
-import '../../domain/models/note.dart';
 
 enum LinesTab {
   saved,
-  own,
-  notes;
+  own;
 
   String get label => switch (this) {
     saved => strings.linesSavedTab,
     own => strings.linesOwnTab,
-    notes => strings.linesNotesTab,
   };
 }
 
@@ -56,15 +53,6 @@ class LinesViewModel extends ChangeNotifier {
   ]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
 
   bool get useMyLines => _settings.current.useMyLines;
-
-  /// Notes grouped by day, newest first.
-  Map<DateTime, List<Note>> get notes {
-    final grouped = <DateTime, List<Note>>{};
-    for (final note in _days.notes) {
-      grouped.putIfAbsent(note.date, () => []).add(note);
-    }
-    return grouped;
-  }
 
   void setTab(LinesTab tab) {
     _tab = tab;
