@@ -118,3 +118,69 @@ The status-bar clocks differ between images because the clock was moved.
 | `07-note-for-toast.png` | Evening note, "Something good today" | 8, release | yes | yes, if the owner chooses |
 | `08-recent-days.png` | Look back, Recent days | 8, release | yes | yes, if the owner chooses |
 | `09-large-text.png` | Focus setup at 200% text | 8, release | yes | yes, if the owner chooses |
+
+## 2 December 2026: the core loop, Toast and Cocoa in a kitchen (build 9)
+
+**Features** (docs/CORE_LOOP_SPEC.md)
+- The Kitchen replaces Today, in words only: whose turn it is, your kitchen, Toast's
+  windowsill, Cocoa's night sky, this week.
+- Making Toast (bread, how are you, butter, jam) and making Cocoa (milk, how are you
+  now, stir, one good thing, cream and a marshmallow), each ending on a "What
+  happened" screen. Expressions are shown in words.
+- Weekly rewards: items on days 2 and 4, a special week and a celebration on day 5;
+  a plant grows each morning and a star is added each evening; a new kitchen after
+  four special weeks.
+- Reminders in new words that pause after a week away (a Settings switch brings
+  them back), a hello on return, and a main widget that shows the Kitchen.
+- Debug tools for visits and days passing (debug builds only).
+
+**Commits and files**
+- Pull requests 13 to 17 (branches `core-loop-rules`, `core-loop-data`,
+  `core-loop-kitchen`, `core-loop-extras`, `core-loop-finish`), stacked and not merged
+  at the time of writing. Capture build is the head of pull request 17 (`c10d022`).
+- `flutter analyze` with no issues; 155 tests and 27 Kotlin checks passing.
+
+**Verified by the agent** (Android 15 emulator, release build 9)
+- First run, then a morning on each of five days of one week and an evening: the
+  plant, items on days 2 and 4, the celebration on day 5, the Kitchen text, a star
+  with its good thing, all as the spec says.
+- After the clock moved 9 days on with no visit: the hello showed and Settings said
+  the reminders were paused.
+
+**Limitations and not covered**
+- Nothing tried on a phone. Pausing with the app closed, the new widget text, and
+  TalkBack speech were not checked. Kitchen moves, finished constellations and
+  keepsakes were checked in tests and the debug tools only, not by hand.
+- Notifications were refused on the emulator, so the new reminder words were not seen.
+- Wireframe prototype, placeholder words, Android only.
+
+**Captures** (permission given by the owner, 2 December 2026)
+
+All are genuine screenshots of the running release build on the emulator, unedited,
+with made-up data (one week of mornings and an evening entered through the app).
+Android's demo mode tidied the status bar, and the emulator clock was moved to reach
+each day. Kept outside git in `marketing-captures/2026-12-02-build9/` on the owner's
+computer. The status-bar clocks differ between images because the clock was moved.
+
+| File | Shows | Build (version 1.0.0) | Current | Publishable |
+|---|---|---|---|---|
+| `01-kitchen-morning.png` | Kitchen, "Make Toast" | 9, release | yes | yes, if the owner chooses |
+| `02-toast-bread.png` | Toast the bread (sleepy) | 9, release | yes | yes, if the owner chooses |
+| `03-how-are-you.png` | How are you, with Toast warm | 9, release | yes | yes, if the owner chooses |
+| `04-butter.png` | Add butter: one encouraging sentence | 9, release | yes | yes, if the owner chooses |
+| `05-jam.png` | Add jam: the line for the day | 9, release | yes | yes, if the owner chooses |
+| `06-rewards-day1.png` | What happened: the plant grew | 9, release | yes | yes, if the owner chooses |
+| `07-rewards-day2-item.png` | Day 2: something new in the kitchen | 9, release | yes | yes, if the owner chooses |
+| `08-rewards-day4-item.png` | Day 4: a second item | 9, release | yes | yes, if the owner chooses |
+| `09-rewards-day5-celebration.png` | Day 5: the special week and celebration | 9, release | yes | yes, if the owner chooses |
+| `10-kitchen-special-week.png` | Kitchen after the special week | 9, release | yes | yes, if the owner chooses |
+| `11-cocoa-milk.png` | Warm the milk (Cocoa cool) | 9, release | yes | yes, if the owner chooses |
+| `12-cocoa-how-now.png` | How are you now | 9, release | yes | yes, if the owner chooses |
+| `13-cocoa-good-thing.png` | One good thing | 9, release | yes | yes, if the owner chooses |
+| `14-rewards-evening-star.png` | A new star, with the good thing | 9, release | yes | yes, if the owner chooses |
+| `15-kitchen-night.png` | Kitchen after Cocoa | 9, release | yes | yes, if the owner chooses |
+| `16-kitchen-welcome-back.png` | The hello on return | 9, release | yes | yes, if the owner chooses |
+| `17-settings-reminders-paused.png` | Settings, reminders paused | 9, release | yes | yes, if the owner chooses |
+
+Image 17 also shows "Notifications are off for Bookends", because the emulator
+refused them.

@@ -38,7 +38,6 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 
 | Key | Where | Source | English |
 |---|---|---|---|
-| `tabToday` | Bottom navigation; card and screen titles | spec | Today |
 | `tabLookBack` | Bottom navigation and title | spec | Look back |
 | `tabLines` | Bottom navigation and title | spec | Lines |
 | `tabSettings` | Bottom navigation and title | spec | Settings |
@@ -66,27 +65,7 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | `greetingMorning` | Today before the morning, before 12:00 | spec | Good morning |
 | `greetingAfternoon` | Today before the morning, 12:00 to 16:59 | spec | Good afternoon |
 | `greetingEvening` | Today before the morning, from 17:00 | spec | Good evening |
-| `toastToday1` | Screen A, rotating | spec | Ready when you are. Today's going to go well. |
-| `toastToday2` | Screen A, rotating | spec | Morning! Something good is on its way. |
-| `toastToday3` | Screen A, rotating | spec | Here we go. A fresh day. |
-| `toastToday4` | Screen A, rotating | spec | Good to see you. Let's start gently. |
-| `toastToday5` | Screen A, rotating | spec | Today has room for you. |
-| `startTheDay` | Screen A button | spec | Start the day with Toast |
-| `cocoaLeftNote` | Screens A and B | spec | Cocoa left a note: “{note}” |
-| `lastNight` | Screen A | spec | Last night you said: {feeling} |
 | `daysShownUp` | Screen A card | spec | Days you showed up: {count} |
-| `dateAndTime` | Date line on Today | spec | {time} · {date} |
-| `toastIsCarrying` | Screen E card | spec | Toast is carrying |
-| `noGoalTodayCard` | Screen E card with no goal | spec | No goal today |
-| `feelingThisMorning` | Screen E card | spec | {feeling} this morning |
-| `cocoaWillAsk` | Screen E, with a goal | spec | Cocoa will ask how it went this evening. |
-| `needAMoment` | Screen E card and Steady widget | spec | Need a moment? |
-| `needAMomentBody` | Screen E card | PDF | Breathe, ground yourself, or refocus |
-| `cocoaEveningToday` | Today in the evening | spec | Cocoa's here. How are you now? |
-| `talkToCocoa` | Today and widget in the evening | spec | Talk to Cocoa |
-| `nightGoal` | Night summary | builder placeholder | Goal: {goal} |
-| `nightGoodThing` | Night summary | builder placeholder | Good thing: {thing} |
-| `nightNote` | Night summary | builder placeholder | Note for Toast: {note} |
 | `noCheckIn` | Night summary, screen D, Look back list | builder placeholder | no check-in |
 | `fromTo` | Night summary and Look back list | spec | {morning} → {evening} |
 
@@ -105,14 +84,7 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | `clearStrength` | Screen reader: the same button | builder placeholder | Clear strength |
 | `whyField` | Screens B and H field | spec | A word about why (optional) |
 | `skipForToday` | Screen B | spec | Skip for today |
-| `suggestionPlain` | Screen C card, no feeling | builder placeholder | a suggestion |
-| `suggestionFor` | Screen C card | PDF | suggested for {feeling} mornings |
-| `another` | Screen C chip | spec | Another |
-| `writeMyOwn` | Screens C chip | spec | Write my own |
-| `oneSmallThing` | Screen C field | spec | One small thing |
-| `noGoalButton` | Screen C button | spec | No goal today — that's fine |
 | `oneForTheRoad` | Screen D, Toast | spec | One for the road. |
-| `noGoal` | Screen D card with no goal | builder placeholder | no goal |
 | `haveAGoodDay` | Screen D button | spec | Have a good day |
 
 ### Evening
@@ -132,12 +104,9 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | `thisMorning` | Screen H card | PDF | This morning |
 | `noCheckInThisMorning` | Screen H card with no morning | spec | No check-in this morning, and that's fine. |
 | `skipForTonight` | Screen H | spec | Skip for tonight |
-| `toastPassedOn` | Screen I, with a goal | spec | Toast passed this on from this morning: |
-| `howDidItGo` | Screen I | spec | How did it go? |
 | `outcomeDid` | Screen I chip, day detail | spec | Did it |
 | `outcomePartly` | Screen I chip, day detail | spec | Partly |
 | `outcomeNotToday` | Screen I chip, day detail | spec | Not today |
-| `dayIsDone` | Screen I, after an answer | spec | Whatever happened, the day is done. That's fine. |
 | `oneGoodThing` | Screen I | spec | One good thing from today? |
 | `goodPeople` | Screen I chip and notes | spec | people |
 | `goodRest` | Screen I chip and notes | spec | rest |
@@ -146,30 +115,7 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | `goodWork` | Screen I chip and notes | spec | work |
 | `goodOwn` | Screen I chip | spec | write my own |
 | `goodField` | Screen I field | PDF | Write it (optional) |
-| `noteForToastField` | Screen J field | spec | A note for Toast |
 | `oneSlowBreath` | Screen J button and the breath's title | spec | One slow breath |
-| `staysQuiet` | Screen J | spec | Bookends will stay quiet until morning. |
-| `closeTheDay` | Screen J button | spec | Close the day |
-
-### Notes between the characters
-
-| Key | Where | Source | English |
-|---|---|---|---|
-| `noteNoName` | Notes: used when no first name was given | spec | They |
-| `noteStoppedBy` | Cocoa's note, no evening feeling | spec | {name} stopped by tonight |
-| `noteWasTonight` | Cocoa's note with a first name | spec | {name} was {feeling} tonight |
-| `noteWereTonight` | Cocoa's note with no name | spec | {name} were {feeling} tonight |
-| `noteAndDid` | Cocoa's note, goal done | spec | {start} and did {goal} |
-| `noteAndPartly` | Cocoa's note, goal partly done | spec | {start} and partly did {goal} |
-| `noteAndNot` | Cocoa's note, goal not today | spec | {start} and didn't get to {goal} |
-| `noteGoodThing` | Cocoa's note | spec | Something good today: {thing} |
-| `noteBeGentle` | End of Cocoa's note | spec | Be gentle with them in the morning. |
-| `noteStartedIs` | Toast's note with a first name | spec | {name} started the day and is carrying {goal} |
-| `noteStartedFeelingIs` | Toast's note with a first name and feeling | spec | {name} started the day {feeling} and is carrying {goal} |
-| `noteStartedAre` | Toast's note with no name | spec | {name} started the day and are carrying {goal} |
-| `noteStartedFeelingAre` | Toast's note with no name, with feeling | spec | {name} started the day {feeling} and are carrying {goal} |
-| `noteNothing` | Toast's note with no goal | spec | nothing in particular |
-| `noteLookAfter` | End of Toast's note | spec | Look after them tonight. |
 
 ### Feelings and strength
 
@@ -193,29 +139,11 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | Key | Where | Source | English |
 |---|---|---|---|
 | `replyCalm` | Screen C: calm or content | spec | Lovely. Let's keep it gentle. |
-| `suggestCalm1` | Suggestion: calm or content | spec | a ten-minute walk |
-| `suggestCalm2` | Suggestion: calm or content | spec | drink a glass of water now |
-| `suggestCalm3` | Suggestion: calm or content | spec | tidy one small surface |
 | `replyHopeful` | Screen C: hopeful | spec | Feeling hopeful? Here's something small to carry that along. |
-| `suggestHopeful1` | Suggestion: hopeful | spec | start the thing you've been putting off, for five minutes |
-| `suggestHopeful2` | Suggestion: hopeful | spec | message someone you like |
-| `suggestHopeful3` | Suggestion: hopeful | spec | step outside at lunch |
 | `replyTired` | Screen C: tired | spec | Tired is allowed. Let's keep it small. |
-| `suggestTired1` | Suggestion: tired | spec | one early night |
-| `suggestTired2` | Suggestion: tired | spec | a five-minute rest with eyes closed |
-| `suggestTired3` | Suggestion: tired | spec | one easy meal |
 | `replyEdgy` | Screen C: anxious or wired | spec | Let's give the day one steady thing. |
-| `suggestEdgy1` | Suggestion: anxious or wired | spec | three slow breaths before each meeting |
-| `suggestEdgy2` | Suggestion: anxious or wired | spec | write the worry down once |
-| `suggestEdgy3` | Suggestion: anxious or wired | spec | a short walk |
 | `replyLow` | Screen C: low | spec | Thanks for telling me. Something very small, then. |
-| `suggestLow1` | Suggestion: low | spec | open a window |
-| `suggestLow2` | Suggestion: low | spec | one shower |
-| `suggestLow3` | Suggestion: low | spec | one kind message to yourself |
 | `replyUnsure` | Screen C: not sure or no feeling | spec | That's fine. Here's an easy one. |
-| `suggestUnsure1` | Suggestion: not sure or no feeling | spec | a glass of water |
-| `suggestUnsure2` | Suggestion: not sure or no feeling | spec | a short walk |
-| `suggestUnsure3` | Suggestion: not sure or no feeling | spec | one thing you'd like to finish |
 
 ### Lines
 
@@ -251,9 +179,7 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | `shareLine` | Text handed to the share sheet | builder placeholder | {text} ⏎ — {attribution} |
 | `linesSavedTab` | Lines tabs | spec | Saved |
 | `linesOwnTab` | Lines tabs | spec | My own |
-| `linesNotesTab` | Lines tabs | spec | Notes |
 | `linesSavedEmpty` | Saved tab, empty | builder placeholder | Lines you save appear here. |
-| `linesNotesEmpty` | Notes tab, empty | builder placeholder | Notes between Toast and Cocoa appear here. |
 | `removeFromSaved` | Screen reader and tooltip on a saved line | builder placeholder | Remove from saved |
 | `useMyLines` | My own tab switch | spec | Let Toast use my lines some mornings |
 | `writeALine` | My own tab button | spec | + Write a line of my own |
@@ -438,11 +364,7 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | Key | Where | Source | English |
 |---|---|---|---|
 | `widgetTapToStart` | Widget before the morning | spec | Tap to start |
-| `widgetMorning` | Widget label | builder placeholder | Morning |
-| `widgetNoGoalToday` | Widget footer, privacy switch on | builder placeholder | no goal today |
-| `widgetHowNow` | Widget in the evening | spec | How are you now? |
 | `widgetThisMorning` | Widget footer in the evening | spec | This morning: {feeling} |
-| `widgetNoCheckIn` | Widget footer in the evening | spec | No check-in this morning |
 
 ### Kitchen and visits
 

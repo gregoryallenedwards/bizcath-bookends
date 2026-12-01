@@ -5,8 +5,6 @@ import '../../l10n/strings.dart';
 import 'package:flutter/material.dart';
 
 import '../../domain/models/line.dart';
-import '../../domain/models/note.dart';
-import '../common/date_labels.dart';
 import 'line_actions.dart';
 import 'lines_view_model.dart';
 import 'write_line_dialog.dart';
@@ -75,27 +73,6 @@ class _LinesScreenState extends State<LinesScreen> {
         ),
       ),
       for (final line in _viewModel.own) _line(line),
-    ],
-    LinesTab.notes => [
-      if (_viewModel.notes.isEmpty) _empty(strings.linesNotesEmpty),
-      for (final day in _viewModel.notes.entries) ...[
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-          child: Text(
-            dateLabel(day.key),
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-        ),
-        for (final note in day.value)
-          ListTile(
-            title: Text(note.text),
-            subtitle: Text(
-              note.from == NoteAuthor.toast
-                  ? strings.toastToCocoa
-                  : strings.cocoaToToast,
-            ),
-          ),
-      ],
     ],
   };
 

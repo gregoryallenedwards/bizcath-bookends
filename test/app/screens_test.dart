@@ -172,7 +172,6 @@ void main() {
     await tap(tester, 'Delete');
     await tap(tester, 'Delete line');
     expect(find.text('New words.'), findsNothing);
-    await tap(tester, 'Notes');
     await tap(tester, 'Saved');
 
     await tap(tester, 'Settings');

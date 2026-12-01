@@ -16,6 +16,20 @@ import '../../domain/models/feeling.dart';
 import '../../domain/models/today_state.dart';
 import '../../domain/models/visit.dart';
 import 'sample_data.dart';
+import 'state_text.dart';
+
+/// Which days get visits when days are simulated.
+enum DayPattern {
+  everyDay('Every day'),
+  mornings('Mornings only'),
+  evenings('Evenings only'),
+  everyOtherDay('Every other day'),
+  none('None');
+
+  const DayPattern(this.label);
+
+  final String label;
+}
 
 /// Debug builds only.
 class DebugViewModel extends ChangeNotifier {
@@ -38,6 +52,71 @@ class DebugViewModel extends ChangeNotifier {
   final DataRepository _data;
   final ReminderRepository _reminders;
   final WidgetRepository _widgets;
+
+  /// With this on, added and simulated visits are stored for real. Off, they
+  /// only change what is shown, until the real clock is used again.
+  bool useRealData = false;
+
+  /// The day the next added visit is for, or null for the clock's day.
+  DateTime? visitDay;
+
+  void setUseRealData(bool on) {
+    useRealData = on;
+    notifyListeners();
+  }
+
+  void setVisitDay(DateTime? day) {
+    visitDay = day == null ? null : DateTime(day.year, day.month, day.day);
+    notifyListeners();
+  }
+
+  /// A counted visit on [visitDay], or on the clock's day.
+  Future<void> addVisit(VisitKind kind) =>
+      _add(visitDay ?? dayDateOf(now), kind);
+
+  Future<void> _add(DateTime day, VisitKind kind) async {
+    final minutes = kind == VisitKind.morning
+        ? _settings.current.morningMinutes
+        : _settings.current.eveningMinutes;
+    final visit = Visit(
+      day: day,
+      kind: kind,
+      completedAt: momentOn(day, minutes),
+    );
+    if (useRealData) {
+      await _visits.record(visit);
+    } else if (!_visits.shown.any((v) => v.day == day && v.kind == kind)) {
+      _visits.preview([..._visits.shown, visit]);
+    }
+  }
+
+  /// [days] days pass from the clock's day: visits on the days the pattern
+  /// gives, then the clock moves to the morning after the last of them.
+  Future<void> simulateDays(int days, DayPattern pattern) async {
+    final first = dayDateOf(now);
+    for (var i = 0; i < days; i++) {
+      final day = DateTime(first.year, first.month, first.day + i);
+      final both =
+          pattern == DayPattern.everyDay ||
+          (pattern == DayPattern.everyOtherDay && i.isEven);
+      if (both || pattern == DayPattern.mornings) {
+        await _add(day, VisitKind.morning);
+      }
+      if (both || pattern == DayPattern.evenings) {
+        await _add(day, VisitKind.evening);
+      }
+    }
+    _moveTo(days, _settings.current.morningMinutes);
+  }
+
+  /// The morning of the next Monday.
+  void jumpToNextMonday() {
+    final date = dayDateOf(now);
+    _moveTo(8 - date.weekday, _settings.current.morningMinutes);
+  }
+
+  /// Everything calculated from the visits being shown, as text.
+  String get stateText => progressStateText(_visits.progress, dayDateOf(now));
 
   DateTime get now => _clock.now();
 
