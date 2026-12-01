@@ -30,3 +30,31 @@ class WidgetEntry {
     'route': route,
   };
 }
+
+/// What the main widget says: dated [entries], and what each later day says
+/// when the app has not been opened to date them.
+class WidgetPlan {
+  const WidgetPlan({
+    required this.entries,
+    this.coveredUntil,
+    this.eveningMinutes,
+    this.laterMorning,
+    this.laterEvening,
+  });
+
+  final List<WidgetEntry> entries;
+
+  /// The first moment the entries say nothing about.
+  final DateTime? coveredUntil;
+  final int? eveningMinutes;
+  final WidgetEntry? laterMorning;
+  final WidgetEntry? laterEvening;
+
+  Map<String, Object?> toJson() => {
+    'entries': [for (final entry in entries) entry.toJson()],
+    'coveredUntil': coveredUntil?.toIso8601String().substring(0, 16),
+    'eveningMinutes': eveningMinutes,
+    'laterMorning': laterMorning?.toJson(),
+    'laterEvening': laterEvening?.toJson(),
+  };
+}

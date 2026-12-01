@@ -1,11 +1,18 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
 import '../../domain/models/app_settings.dart';
+import '../common/date_labels.dart';
+import '../common/open_link.dart';
 import 'delete_dialogs.dart';
 import 'settings_view_model.dart';
+import '../common/screen_bar.dart';
+import '../common/chip_group.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key, required this.createViewModel});
@@ -19,8 +26,17 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   late final SettingsViewModel _viewModel = widget.createViewModel();
 
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _viewModel.checkNotifications);
+  }
+
   @override
   void dispose() {
+    _lifecycle.dispose();
     _viewModel.dispose();
     super.dispose();
   }
@@ -32,12 +48,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     ValueChanged<int> onTime,
     ValueChanged<bool> onSwitch,
   ) {
-    final text =
-        '${(minutes ~/ 60).toString().padLeft(2, '0')}:'
-        '${(minutes % 60).toString().padLeft(2, '0')}';
+    final text = minutesLabel(minutes);
     return ListTile(
       title: Text(label),
-      subtitle: Text(text),
+      subtitle: Text(
+        _viewModel.notificationsOff ? strings.reminderWontArrive(text) : text,
+      ),
       onTap: () async {
         final picked = await showTimePicker(
           context: context,
@@ -46,10 +62,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
         if (picked != null) onTime(picked.hour * 60 + picked.minute);
       },
       trailing: Semantics(
-        label: '$label on',
+        label: strings.switchOn(label),
         child: Switch(value: on, onChanged: onSwitch),
       ),
     );
+  }
+
+  Future<void> _setTimes({int? morning, int? evening}) async {
+    final accepted = await _viewModel.setTimes(
+      morningMinutes: morning,
+      eveningMinutes: evening,
+    );
+    if (accepted || !mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(strings.timesOrder)));
   }
 
   Future<void> _delete() async {
@@ -62,7 +88,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: screenBar(context, strings.tabSettings),
       body: ListenableBuilder(
         listenable: _viewModel,
         builder: (context, _) {
@@ -70,42 +96,60 @@ class _SettingsScreenState extends State<SettingsScreen> {
           void change(AppSettings changed) => _viewModel.change(changed);
           return ListView(
             children: [
+              if (_viewModel.notificationsOff)
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(strings.notificationsOff),
+                      const SizedBox(height: 8),
+                      OutlinedButton(
+                        onPressed: _viewModel.openNotificationSettings,
+                        child: Text(strings.openNotificationSettings),
+                      ),
+                    ],
+                  ),
+                ),
               _time(
-                'Morning reminder',
+                strings.morningReminder,
                 settings.morningMinutes,
                 settings.morningReminderOn,
-                (m) => change(settings.copyWith(morningMinutes: m)),
+                (m) => _setTimes(morning: m),
                 (on) => change(settings.copyWith(morningReminderOn: on)),
               ),
               _time(
-                'Evening time and reminder',
+                strings.eveningReminder,
                 settings.eveningMinutes,
                 settings.eveningReminderOn,
-                (m) => change(settings.copyWith(eveningMinutes: m)),
+                (m) => _setTimes(evening: m),
                 (on) => change(settings.copyWith(eveningReminderOn: on)),
               ),
               SwitchListTile(
-                title: const Text('Show feeling and goal on widgets'),
+                title: Text(strings.widgetPrivacy),
                 value: settings.widgetFeelingAndGoal,
                 onChanged: (on) =>
                     change(settings.copyWith(widgetFeelingAndGoal: on)),
               ),
               SwitchListTile(
-                title: const Text('Haptics'),
+                title: Text(strings.haptics),
                 value: settings.haptics,
                 onChanged: (on) => change(settings.copyWith(haptics: on)),
               ),
               ListTile(
-                title: const Text('Reduced motion'),
-                subtitle: Wrap(
-                  spacing: 8,
+                title: Text(strings.reducedMotion),
+                subtitle: ChipGroup(
                   children: [
                     for (final value in ReducedMotion.values)
                       ChoiceChip(
                         label: Text(
-                          value == ReducedMotion.system
-                              ? 'follow system'
-                              : value.name,
+                          switch (value) {
+                            ReducedMotion.system => strings.motionSystem,
+                            ReducedMotion.on => strings.motionOn,
+                            ReducedMotion.off => strings.motionOff,
+                          },
+                          softWrap: true,
+                          maxLines: 3,
                         ),
                         selected: settings.reducedMotion == value,
                         onSelected: (_) =>
@@ -115,8 +159,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
               ExpansionTile(
-                title: const Text('Feelings'),
-                subtitle: const Text('Show or hide'),
+                title: Text(strings.feelings),
+                subtitle: Text(strings.showOrHide),
                 children: [
                   for (final feeling in _viewModel.hideable)
                     CheckboxListTile(
@@ -129,23 +173,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               const Divider(),
               ListTile(
-                title: const Text('Export my data'),
+                title: Text(strings.exportData),
                 onTap: _viewModel.export,
               ),
-              ListTile(title: const Text('Delete everything'), onTap: _delete),
-              const ListTile(
-                title: Text('Sync & backup'),
-                trailing: Text('later'),
+              ListTile(title: Text(strings.deleteEverything), onTap: _delete),
+              ListTile(
+                title: Text(strings.syncAndBackup),
+                trailing: Text(strings.later),
                 enabled: false,
               ),
               const Divider(),
               ListTile(
-                title: const Text('Help now'),
-                subtitle: const Text('Opens a helpline page'),
-                onTap: _viewModel.openHelpline,
+                title: Text(strings.helpNow),
+                subtitle: Text(strings.helpNowHint),
+                onTap: () => reportLink(context, _viewModel.openHelpline()),
               ),
               ListTile(
-                title: const Text('About Bookends'),
+                title: Text(strings.aboutAppRow),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push(Routes.about),
               ),

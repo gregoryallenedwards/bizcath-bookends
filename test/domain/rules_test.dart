@@ -73,7 +73,7 @@ void main() {
         goodThing: 'outside',
       ),
       "They were tired tonight and didn't get to a short walk. "
-      'They said outside. Be gentle with them in the morning.',
+      'Something good today: outside. Be gentle with them in the morning.',
     );
     expect(
       cocoaNote(firstName: 'Sam', feeling: Feeling.calm, goal: 'a short walk'),
@@ -81,7 +81,7 @@ void main() {
     );
     expect(
       cocoaNote(firstName: ' ', goodThing: 'Soup!'),
-      'They stopped by tonight. They said Soup! '
+      'They stopped by tonight. Something good today: Soup! '
       'Be gentle with them in the morning.',
     );
   });

@@ -83,6 +83,17 @@ class $DaysTable extends Days with TableInfo<$DaysTable, Day> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _lineTextMeta = const VerificationMeta(
+    'lineText',
+  );
+  @override
+  late final GeneratedColumn<String> lineText = GeneratedColumn<String>(
+    'line_text',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _morningCompletedAtMeta =
       const VerificationMeta('morningCompletedAt');
   @override
@@ -180,6 +191,7 @@ class $DaysTable extends Days with TableInfo<$DaysTable, Day> {
     goalText,
     goalSource,
     lineId,
+    lineText,
     morningCompletedAt,
     eveningFeeling,
     eveningStrength,
@@ -249,6 +261,12 @@ class $DaysTable extends Days with TableInfo<$DaysTable, Day> {
       context.handle(
         _lineIdMeta,
         lineId.isAcceptableOrUnknown(data['line_id']!, _lineIdMeta),
+      );
+    }
+    if (data.containsKey('line_text')) {
+      context.handle(
+        _lineTextMeta,
+        lineText.isAcceptableOrUnknown(data['line_text']!, _lineTextMeta),
       );
     }
     if (data.containsKey('morning_completed_at')) {
@@ -351,6 +369,10 @@ class $DaysTable extends Days with TableInfo<$DaysTable, Day> {
         DriftSqlType.string,
         data['${effectivePrefix}line_id'],
       ),
+      lineText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}line_text'],
+      ),
       morningCompletedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}morning_completed_at'],
@@ -400,6 +422,9 @@ class Day extends DataClass implements Insertable<Day> {
   final String? goalText;
   final String? goalSource;
   final String? lineId;
+
+  /// The line as it was shown that day.
+  final String? lineText;
   final DateTime? morningCompletedAt;
   final String? eveningFeeling;
   final String? eveningStrength;
@@ -416,6 +441,7 @@ class Day extends DataClass implements Insertable<Day> {
     this.goalText,
     this.goalSource,
     this.lineId,
+    this.lineText,
     this.morningCompletedAt,
     this.eveningFeeling,
     this.eveningStrength,
@@ -446,6 +472,9 @@ class Day extends DataClass implements Insertable<Day> {
     }
     if (!nullToAbsent || lineId != null) {
       map['line_id'] = Variable<String>(lineId);
+    }
+    if (!nullToAbsent || lineText != null) {
+      map['line_text'] = Variable<String>(lineText);
     }
     if (!nullToAbsent || morningCompletedAt != null) {
       map['morning_completed_at'] = Variable<DateTime>(morningCompletedAt);
@@ -495,6 +524,9 @@ class Day extends DataClass implements Insertable<Day> {
       lineId: lineId == null && nullToAbsent
           ? const Value.absent()
           : Value(lineId),
+      lineText: lineText == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lineText),
       morningCompletedAt: morningCompletedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(morningCompletedAt),
@@ -535,6 +567,7 @@ class Day extends DataClass implements Insertable<Day> {
       goalText: serializer.fromJson<String?>(json['goalText']),
       goalSource: serializer.fromJson<String?>(json['goalSource']),
       lineId: serializer.fromJson<String?>(json['lineId']),
+      lineText: serializer.fromJson<String?>(json['lineText']),
       morningCompletedAt: serializer.fromJson<DateTime?>(
         json['morningCompletedAt'],
       ),
@@ -560,6 +593,7 @@ class Day extends DataClass implements Insertable<Day> {
       'goalText': serializer.toJson<String?>(goalText),
       'goalSource': serializer.toJson<String?>(goalSource),
       'lineId': serializer.toJson<String?>(lineId),
+      'lineText': serializer.toJson<String?>(lineText),
       'morningCompletedAt': serializer.toJson<DateTime?>(morningCompletedAt),
       'eveningFeeling': serializer.toJson<String?>(eveningFeeling),
       'eveningStrength': serializer.toJson<String?>(eveningStrength),
@@ -579,6 +613,7 @@ class Day extends DataClass implements Insertable<Day> {
     Value<String?> goalText = const Value.absent(),
     Value<String?> goalSource = const Value.absent(),
     Value<String?> lineId = const Value.absent(),
+    Value<String?> lineText = const Value.absent(),
     Value<DateTime?> morningCompletedAt = const Value.absent(),
     Value<String?> eveningFeeling = const Value.absent(),
     Value<String?> eveningStrength = const Value.absent(),
@@ -599,6 +634,7 @@ class Day extends DataClass implements Insertable<Day> {
     goalText: goalText.present ? goalText.value : this.goalText,
     goalSource: goalSource.present ? goalSource.value : this.goalSource,
     lineId: lineId.present ? lineId.value : this.lineId,
+    lineText: lineText.present ? lineText.value : this.lineText,
     morningCompletedAt: morningCompletedAt.present
         ? morningCompletedAt.value
         : this.morningCompletedAt,
@@ -633,6 +669,7 @@ class Day extends DataClass implements Insertable<Day> {
           ? data.goalSource.value
           : this.goalSource,
       lineId: data.lineId.present ? data.lineId.value : this.lineId,
+      lineText: data.lineText.present ? data.lineText.value : this.lineText,
       morningCompletedAt: data.morningCompletedAt.present
           ? data.morningCompletedAt.value
           : this.morningCompletedAt,
@@ -666,6 +703,7 @@ class Day extends DataClass implements Insertable<Day> {
           ..write('goalText: $goalText, ')
           ..write('goalSource: $goalSource, ')
           ..write('lineId: $lineId, ')
+          ..write('lineText: $lineText, ')
           ..write('morningCompletedAt: $morningCompletedAt, ')
           ..write('eveningFeeling: $eveningFeeling, ')
           ..write('eveningStrength: $eveningStrength, ')
@@ -687,6 +725,7 @@ class Day extends DataClass implements Insertable<Day> {
     goalText,
     goalSource,
     lineId,
+    lineText,
     morningCompletedAt,
     eveningFeeling,
     eveningStrength,
@@ -707,6 +746,7 @@ class Day extends DataClass implements Insertable<Day> {
           other.goalText == this.goalText &&
           other.goalSource == this.goalSource &&
           other.lineId == this.lineId &&
+          other.lineText == this.lineText &&
           other.morningCompletedAt == this.morningCompletedAt &&
           other.eveningFeeling == this.eveningFeeling &&
           other.eveningStrength == this.eveningStrength &&
@@ -725,6 +765,7 @@ class DaysCompanion extends UpdateCompanion<Day> {
   final Value<String?> goalText;
   final Value<String?> goalSource;
   final Value<String?> lineId;
+  final Value<String?> lineText;
   final Value<DateTime?> morningCompletedAt;
   final Value<String?> eveningFeeling;
   final Value<String?> eveningStrength;
@@ -742,6 +783,7 @@ class DaysCompanion extends UpdateCompanion<Day> {
     this.goalText = const Value.absent(),
     this.goalSource = const Value.absent(),
     this.lineId = const Value.absent(),
+    this.lineText = const Value.absent(),
     this.morningCompletedAt = const Value.absent(),
     this.eveningFeeling = const Value.absent(),
     this.eveningStrength = const Value.absent(),
@@ -760,6 +802,7 @@ class DaysCompanion extends UpdateCompanion<Day> {
     this.goalText = const Value.absent(),
     this.goalSource = const Value.absent(),
     this.lineId = const Value.absent(),
+    this.lineText = const Value.absent(),
     this.morningCompletedAt = const Value.absent(),
     this.eveningFeeling = const Value.absent(),
     this.eveningStrength = const Value.absent(),
@@ -778,6 +821,7 @@ class DaysCompanion extends UpdateCompanion<Day> {
     Expression<String>? goalText,
     Expression<String>? goalSource,
     Expression<String>? lineId,
+    Expression<String>? lineText,
     Expression<DateTime>? morningCompletedAt,
     Expression<String>? eveningFeeling,
     Expression<String>? eveningStrength,
@@ -796,6 +840,7 @@ class DaysCompanion extends UpdateCompanion<Day> {
       if (goalText != null) 'goal_text': goalText,
       if (goalSource != null) 'goal_source': goalSource,
       if (lineId != null) 'line_id': lineId,
+      if (lineText != null) 'line_text': lineText,
       if (morningCompletedAt != null)
         'morning_completed_at': morningCompletedAt,
       if (eveningFeeling != null) 'evening_feeling': eveningFeeling,
@@ -818,6 +863,7 @@ class DaysCompanion extends UpdateCompanion<Day> {
     Value<String?>? goalText,
     Value<String?>? goalSource,
     Value<String?>? lineId,
+    Value<String?>? lineText,
     Value<DateTime?>? morningCompletedAt,
     Value<String?>? eveningFeeling,
     Value<String?>? eveningStrength,
@@ -836,6 +882,7 @@ class DaysCompanion extends UpdateCompanion<Day> {
       goalText: goalText ?? this.goalText,
       goalSource: goalSource ?? this.goalSource,
       lineId: lineId ?? this.lineId,
+      lineText: lineText ?? this.lineText,
       morningCompletedAt: morningCompletedAt ?? this.morningCompletedAt,
       eveningFeeling: eveningFeeling ?? this.eveningFeeling,
       eveningStrength: eveningStrength ?? this.eveningStrength,
@@ -871,6 +918,9 @@ class DaysCompanion extends UpdateCompanion<Day> {
     }
     if (lineId.present) {
       map['line_id'] = Variable<String>(lineId.value);
+    }
+    if (lineText.present) {
+      map['line_text'] = Variable<String>(lineText.value);
     }
     if (morningCompletedAt.present) {
       map['morning_completed_at'] = Variable<DateTime>(
@@ -916,6 +966,7 @@ class DaysCompanion extends UpdateCompanion<Day> {
           ..write('goalText: $goalText, ')
           ..write('goalSource: $goalSource, ')
           ..write('lineId: $lineId, ')
+          ..write('lineText: $lineText, ')
           ..write('morningCompletedAt: $morningCompletedAt, ')
           ..write('eveningFeeling: $eveningFeeling, ')
           ..write('eveningStrength: $eveningStrength, ')
@@ -2918,6 +2969,214 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
   }
 }
 
+class $ProgressRowsTable extends ProgressRows
+    with TableInfo<$ProgressRowsTable, ProgressRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ProgressRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bodyMeta = const VerificationMeta('body');
+  @override
+  late final GeneratedColumn<String> body = GeneratedColumn<String>(
+    'body',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [kind, body];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'progress_rows';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ProgressRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('body')) {
+      context.handle(
+        _bodyMeta,
+        body.isAcceptableOrUnknown(data['body']!, _bodyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bodyMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {kind};
+  @override
+  ProgressRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ProgressRow(
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      body: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}body'],
+      )!,
+    );
+  }
+
+  @override
+  $ProgressRowsTable createAlias(String alias) {
+    return $ProgressRowsTable(attachedDatabase, alias);
+  }
+}
+
+class ProgressRow extends DataClass implements Insertable<ProgressRow> {
+  final String kind;
+  final String body;
+  const ProgressRow({required this.kind, required this.body});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['kind'] = Variable<String>(kind);
+    map['body'] = Variable<String>(body);
+    return map;
+  }
+
+  ProgressRowsCompanion toCompanion(bool nullToAbsent) {
+    return ProgressRowsCompanion(kind: Value(kind), body: Value(body));
+  }
+
+  factory ProgressRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ProgressRow(
+      kind: serializer.fromJson<String>(json['kind']),
+      body: serializer.fromJson<String>(json['body']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'kind': serializer.toJson<String>(kind),
+      'body': serializer.toJson<String>(body),
+    };
+  }
+
+  ProgressRow copyWith({String? kind, String? body}) =>
+      ProgressRow(kind: kind ?? this.kind, body: body ?? this.body);
+  ProgressRow copyWithCompanion(ProgressRowsCompanion data) {
+    return ProgressRow(
+      kind: data.kind.present ? data.kind.value : this.kind,
+      body: data.body.present ? data.body.value : this.body,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProgressRow(')
+          ..write('kind: $kind, ')
+          ..write('body: $body')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(kind, body);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ProgressRow &&
+          other.kind == this.kind &&
+          other.body == this.body);
+}
+
+class ProgressRowsCompanion extends UpdateCompanion<ProgressRow> {
+  final Value<String> kind;
+  final Value<String> body;
+  final Value<int> rowid;
+  const ProgressRowsCompanion({
+    this.kind = const Value.absent(),
+    this.body = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ProgressRowsCompanion.insert({
+    required String kind,
+    required String body,
+    this.rowid = const Value.absent(),
+  }) : kind = Value(kind),
+       body = Value(body);
+  static Insertable<ProgressRow> custom({
+    Expression<String>? kind,
+    Expression<String>? body,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (kind != null) 'kind': kind,
+      if (body != null) 'body': body,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ProgressRowsCompanion copyWith({
+    Value<String>? kind,
+    Value<String>? body,
+    Value<int>? rowid,
+  }) {
+    return ProgressRowsCompanion(
+      kind: kind ?? this.kind,
+      body: body ?? this.body,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (body.present) {
+      map['body'] = Variable<String>(body.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProgressRowsCompanion(')
+          ..write('kind: $kind, ')
+          ..write('body: $body, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2926,6 +3185,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $NotesTable notes = $NotesTable(this);
   late final $SteadySessionsTable steadySessions = $SteadySessionsTable(this);
   late final $SettingsRowsTable settingsRows = $SettingsRowsTable(this);
+  late final $ProgressRowsTable progressRows = $ProgressRowsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2936,6 +3196,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     notes,
     steadySessions,
     settingsRows,
+    progressRows,
   ];
 }
 
@@ -2947,6 +3208,7 @@ typedef $$DaysTableCreateCompanionBuilder = DaysCompanion Function({
   Value<String?> goalText,
   Value<String?> goalSource,
   Value<String?> lineId,
+  Value<String?> lineText,
   Value<DateTime?> morningCompletedAt,
   Value<String?> eveningFeeling,
   Value<String?> eveningStrength,
@@ -2965,6 +3227,7 @@ typedef $$DaysTableUpdateCompanionBuilder = DaysCompanion Function({
   Value<String?> goalText,
   Value<String?> goalSource,
   Value<String?> lineId,
+  Value<String?> lineText,
   Value<DateTime?> morningCompletedAt,
   Value<String?> eveningFeeling,
   Value<String?> eveningStrength,
@@ -3016,6 +3279,11 @@ class $$DaysTableFilterComposer extends Composer<_$AppDatabase, $DaysTable> {
 
   ColumnFilters<String> get lineId => $composableBuilder(
     column: $table.lineId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lineText => $composableBuilder(
+    column: $table.lineText,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3103,6 +3371,11 @@ class $$DaysTableOrderingComposer extends Composer<_$AppDatabase, $DaysTable> {
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get lineText => $composableBuilder(
+    column: $table.lineText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get morningCompletedAt => $composableBuilder(
     column: $table.morningCompletedAt,
     builder: (column) => ColumnOrderings(column),
@@ -3182,6 +3455,9 @@ class $$DaysTableAnnotationComposer
   GeneratedColumn<String> get lineId =>
       $composableBuilder(column: $table.lineId, builder: (column) => column);
 
+  GeneratedColumn<String> get lineText =>
+      $composableBuilder(column: $table.lineText, builder: (column) => column);
+
   GeneratedColumn<DateTime> get morningCompletedAt => $composableBuilder(
     column: $table.morningCompletedAt,
     builder: (column) => column,
@@ -3254,6 +3530,7 @@ class $$DaysTableTableManager
                 Value<String?> goalText = const Value.absent(),
                 Value<String?> goalSource = const Value.absent(),
                 Value<String?> lineId = const Value.absent(),
+                Value<String?> lineText = const Value.absent(),
                 Value<DateTime?> morningCompletedAt = const Value.absent(),
                 Value<String?> eveningFeeling = const Value.absent(),
                 Value<String?> eveningStrength = const Value.absent(),
@@ -3271,6 +3548,7 @@ class $$DaysTableTableManager
                 goalText: goalText,
                 goalSource: goalSource,
                 lineId: lineId,
+                lineText: lineText,
                 morningCompletedAt: morningCompletedAt,
                 eveningFeeling: eveningFeeling,
                 eveningStrength: eveningStrength,
@@ -3290,6 +3568,7 @@ class $$DaysTableTableManager
                 Value<String?> goalText = const Value.absent(),
                 Value<String?> goalSource = const Value.absent(),
                 Value<String?> lineId = const Value.absent(),
+                Value<String?> lineText = const Value.absent(),
                 Value<DateTime?> morningCompletedAt = const Value.absent(),
                 Value<String?> eveningFeeling = const Value.absent(),
                 Value<String?> eveningStrength = const Value.absent(),
@@ -3307,6 +3586,7 @@ class $$DaysTableTableManager
                 goalText: goalText,
                 goalSource: goalSource,
                 lineId: lineId,
+                lineText: lineText,
                 morningCompletedAt: morningCompletedAt,
                 eveningFeeling: eveningFeeling,
                 eveningStrength: eveningStrength,
@@ -4366,6 +4646,153 @@ typedef $$SettingsRowsTableProcessedTableManager =
       SettingsRow,
       PrefetchHooks Function()
     >;
+typedef $$ProgressRowsTableCreateCompanionBuilder =
+    ProgressRowsCompanion Function({
+      required String kind,
+      required String body,
+      Value<int> rowid,
+    });
+typedef $$ProgressRowsTableUpdateCompanionBuilder =
+    ProgressRowsCompanion Function({
+      Value<String> kind,
+      Value<String> body,
+      Value<int> rowid,
+    });
+
+class $$ProgressRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $ProgressRowsTable> {
+  $$ProgressRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ProgressRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ProgressRowsTable> {
+  $$ProgressRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get body => $composableBuilder(
+    column: $table.body,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ProgressRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ProgressRowsTable> {
+  $$ProgressRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get body =>
+      $composableBuilder(column: $table.body, builder: (column) => column);
+}
+
+class $$ProgressRowsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ProgressRowsTable,
+          ProgressRow,
+          $$ProgressRowsTableFilterComposer,
+          $$ProgressRowsTableOrderingComposer,
+          $$ProgressRowsTableAnnotationComposer,
+          $$ProgressRowsTableCreateCompanionBuilder,
+          $$ProgressRowsTableUpdateCompanionBuilder,
+          (
+            ProgressRow,
+            BaseReferences<_$AppDatabase, $ProgressRowsTable, ProgressRow>,
+          ),
+          ProgressRow,
+          PrefetchHooks Function()
+        > {
+  $$ProgressRowsTableTableManager(_$AppDatabase db, $ProgressRowsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ProgressRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ProgressRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ProgressRowsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<String> kind = const Value.absent(),
+            Value<String> body = const Value.absent(),
+            Value<int> rowid = const Value.absent(),
+          }) => ProgressRowsCompanion(kind: kind, body: body, rowid: rowid),
+          createCompanionCallback:
+              ({
+                required String kind,
+                required String body,
+                Value<int> rowid = const Value.absent(),
+              }) => ProgressRowsCompanion.insert(
+                kind: kind,
+                body: body,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ProgressRowsTable, ProgressRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ProgressRowsTable,
+                    ProgressRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ProgressRowsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ProgressRowsTable,
+      ProgressRow,
+      $$ProgressRowsTableFilterComposer,
+      $$ProgressRowsTableOrderingComposer,
+      $$ProgressRowsTableAnnotationComposer,
+      $$ProgressRowsTableCreateCompanionBuilder,
+      $$ProgressRowsTableUpdateCompanionBuilder,
+      (
+        ProgressRow,
+        BaseReferences<_$AppDatabase, $ProgressRowsTable, ProgressRow>,
+      ),
+      ProgressRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -4379,4 +4806,6 @@ class $AppDatabaseManager {
       $$SteadySessionsTableTableManager(_db, _db.steadySessions);
   $$SettingsRowsTableTableManager get settingsRows =>
       $$SettingsRowsTableTableManager(_db, _db.settingsRows);
+  $$ProgressRowsTableTableManager get progressRows =>
+      $$ProgressRowsTableTableManager(_db, _db.progressRows);
 }

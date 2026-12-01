@@ -17,10 +17,45 @@ class RefocusViewModel extends ChangeNotifier {
     required this._days,
     required this._steady,
     required this.minutes,
-    required BreatheViewModel Function(Duration length) createBreath,
+    required this._createBreath,
   }) : _startedAt = _clock.now() {
+    _startBreath();
+  }
+
+  final BreatheViewModel Function(Duration length) _createBreath;
+
+  final ClockRepository _clock;
+  final DayRepository _days;
+  final SteadyRepository _steady;
+  final int minutes;
+  final DateTime _startedAt;
+  late BreatheViewModel breath;
+  RefocusStep _step = RefocusStep.breathe;
+  bool _recorded = false;
+
+  RefocusStep get step => _step;
+
+  String? get goal => _days.dayFor(dayDateOf(_clock.now()))?.morning?.goal;
+
+  /// To the step before. False on the first, where back leaves.
+  bool back() {
+    switch (_step) {
+      case RefocusStep.breathe:
+        return false;
+      case RefocusStep.comingBack:
+        breath.dispose();
+        _startBreath();
+        _step = RefocusStep.breathe;
+      case RefocusStep.offYouGo:
+        _step = RefocusStep.comingBack;
+    }
+    notifyListeners();
+    return true;
+  }
+
+  void _startBreath() {
     // 30, 60 or 90 seconds for 1, 3 or 5 minutes.
-    breath = createBreath(
+    breath = _createBreath(
       Duration(
         seconds: switch (minutes) {
           1 => 30,
@@ -28,22 +63,8 @@ class RefocusViewModel extends ChangeNotifier {
           _ => 90,
         },
       ),
-    );
-    breath.addListener(_breathChanged);
+    )..addListener(_breathChanged);
   }
-
-  final ClockRepository _clock;
-  final DayRepository _days;
-  final SteadyRepository _steady;
-  final int minutes;
-  final DateTime _startedAt;
-  late final BreatheViewModel breath;
-  RefocusStep _step = RefocusStep.breathe;
-  bool _recorded = false;
-
-  RefocusStep get step => _step;
-
-  String? get goal => _days.dayFor(dayDateOf(_clock.now()))?.morning?.goal;
 
   void toQuestion() {
     breath.removeListener(_breathChanged);

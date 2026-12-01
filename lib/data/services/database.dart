@@ -13,6 +13,9 @@ class Days extends Table {
   TextColumn get goalText => text().nullable()();
   TextColumn get goalSource => text().nullable()();
   TextColumn get lineId => text().nullable()();
+
+  /// The line as it was shown that day.
+  TextColumn get lineText => text().nullable()();
   DateTimeColumn get morningCompletedAt => dateTime().nullable()();
   TextColumn get eveningFeeling => text().nullable()();
   TextColumn get eveningStrength => text().nullable()();
@@ -85,16 +88,35 @@ class SettingsRows extends Table {
   Set<Column> get primaryKey => {id};
 }
 
-@DriftDatabase(tables: [Days, Lines, Notes, SteadySessions, SettingsRows])
+/// Things under way: an unfinished morning or evening, a focus session. One
+/// row of JSON for each [kind].
+@DataClassName('ProgressRow')
+class ProgressRows extends Table {
+  TextColumn get kind => text()();
+  TextColumn get body => text()();
+
+  @override
+  Set<Column> get primaryKey => {kind};
+}
+
+@DriftDatabase(
+  tables: [Days, Lines, Notes, SteadySessions, SettingsRows, ProgressRows],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
     : super(executor ?? driftDatabase(name: 'bookends'));
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+    beforeOpen: (details) async {
+      // Whatever is deleted is overwritten, not just marked as free.
+      await customStatement('PRAGMA secure_delete = ON');
+      // Clears out what earlier builds deleted and left in the file.
+      if (details.hadUpgrade) await compact();
+    },
     onUpgrade: (migrator, from, to) async {
       if (from < 2) {
         await migrator.addColumn(settingsRows, settingsRows.backgroundSound);
@@ -105,8 +127,24 @@ class AppDatabase extends _$AppDatabase {
           settingsRows.widgetFeelingAndGoal,
         );
       }
+      if (from < 4) {
+        await migrator.addColumn(days, days.lineText);
+        await migrator.createTable(progressRows);
+        // Earlier days take the line's text as it is now.
+        await customStatement(
+          'UPDATE days SET line_text = '
+          '(SELECT body FROM lines WHERE lines.id = days.line_id)',
+        );
+      }
     },
   );
+
+  /// Rewrites the file so that nothing deleted remains in it. Must not run
+  /// inside a transaction.
+  Future<void> compact() async {
+    await customStatement('VACUUM');
+    await customStatement('PRAGMA wal_checkpoint(TRUNCATE)');
+  }
 
   Future<void> wipe() => transaction(() async {
     for (final table in allTables) {

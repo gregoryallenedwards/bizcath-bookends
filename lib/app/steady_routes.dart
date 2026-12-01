@@ -87,7 +87,7 @@ List<GoRoute> steadyRoutes(Dependencies deps) {
           clock: deps.clock,
           days: deps.days,
           settings: deps.settings,
-          steady: deps.steady,
+          focus: deps.focus,
           device: deps.device,
           reminders: deps.reminders,
           createBreath: breath,

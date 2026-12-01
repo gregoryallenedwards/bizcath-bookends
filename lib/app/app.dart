@@ -1,4 +1,7 @@
 // Copyright the BizCath contributors.
+import '../l10n/app_localizations.dart';
+import '../l10n/strings.dart';
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -31,6 +34,7 @@ class _BookendsAppState extends State<BookendsApp> {
     days: _deps.days,
     lines: _deps.lines,
     settings: _deps.settings,
+    focus: _deps.focus,
   );
   late final DebugViewModel _debug = DebugViewModel(
     clock: _deps.clock,
@@ -54,12 +58,23 @@ class _BookendsAppState extends State<BookendsApp> {
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(onResume: _sync.sync);
+    _lifecycle = AppLifecycleListener(
+      onResume: () {
+        _deps.focus.check();
+        _sync.sync();
+      },
+    );
     _sync.start();
     _requests = _deps.widgets.requestedRoutes.listen(_open);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final route = await _deps.widgets.takeLaunchRoute();
-      if (route != null && mounted) _open(route);
+      if (!mounted) return;
+      if (route != null) {
+        _open(route);
+      } else if (_deps.focus.current != null) {
+        // Reopened with a session under way: show the time left, or the end.
+        _router.push(Routes.focus);
+      }
     });
   }
 
@@ -95,7 +110,9 @@ class _BookendsAppState extends State<BookendsApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'BizCath Bookends',
+      title: strings.appName,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: dayTheme,
       routerConfig: _router,
     );

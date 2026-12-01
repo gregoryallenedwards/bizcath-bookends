@@ -50,6 +50,7 @@ class TabScreens {
       settings: _deps.settings,
       data: _deps.data,
       device: _deps.device,
+      reminders: _deps.reminders,
     ),
   );
 

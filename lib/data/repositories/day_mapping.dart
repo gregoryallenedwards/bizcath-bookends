@@ -32,6 +32,7 @@ DayRecord dayFromRow(Day row) {
             goalSource:
                 _named(GoalSource.values, row.goalSource) ?? GoalSource.none,
             lineId: row.lineId,
+            lineText: row.lineText,
           ),
     evening: eveningAt == null
         ? null
@@ -60,6 +61,7 @@ DaysCompanion rowFromDay(DayRecord day) {
     goalText: Value(morning?.goal),
     goalSource: Value(morning?.goalSource.name),
     lineId: Value(morning?.lineId),
+    lineText: Value(morning?.lineText),
     morningCompletedAt: Value(morning?.completedAt),
     eveningFeeling: Value(evening?.checkIn.feeling?.name),
     eveningStrength: Value(evening?.checkIn.strength?.name),

@@ -3,6 +3,4 @@
 <resources>
     <color name="widget_ink">#1B1B1B</color>
     <color name="widget_ink_dark">#EEEEEE</color>
-    <string name="widget_main_name">Bookends: Toast and Cocoa</string>
-    <string name="widget_steady_name">Bookends: Steady</string>
 </resources>

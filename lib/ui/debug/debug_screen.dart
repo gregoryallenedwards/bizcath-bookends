@@ -53,12 +53,12 @@ class DebugScreen extends StatelessWidget {
               '${timeLabel(viewModel.now)} · ${dateLabel(viewModel.now)}',
             ),
             const SizedBox(height: 16),
-            const Text('Jump to (replaces today with sample data)'),
+            const Text('Jump to (sample data, nothing is saved)'),
             for (final jump in _jumps.entries)
               OutlinedButton(
-                onPressed: () async {
-                  await viewModel.jumpTo(jump.key);
-                  if (context.mounted) context.go(Routes.today);
+                onPressed: () {
+                  viewModel.jumpTo(jump.key);
+                  context.go(Routes.today);
                 },
                 child: Text(jump.value),
               ),

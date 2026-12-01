@@ -20,17 +20,24 @@ object FocusNotification {
     private const val DONE_CHANNEL = "focus_done_buzz"
     private const val SILENT_DONE_CHANNEL = "focus_done"
     private const val DONE_ACTION = "com.bizcath.bookends.FOCUS_DONE"
+    private const val ENDS_AT = "focus_ends_at"
+    private const val HELD = "focus_held"
 
     fun show(context: Context, millisLeft: Long, paused: Boolean) {
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL,
-                "Focus session",
+                context.getString(R.string.channel_focus),
                 NotificationManager.IMPORTANCE_LOW,
             ),
         )
         manager.cancel(DONE_ID)
+        // Remembered, so a restart can set all this again.
+        Alarms.prefs(context).edit()
+            .putLong(ENDS_AT, if (paused) 0 else System.currentTimeMillis() + millisLeft)
+            .putLong(HELD, if (paused) millisLeft else 0)
+            .apply()
         // The end is announced even if Android closes the app. Not while paused.
         val done = Alarms.broadcast(context, DONE_ACTION)
         if (paused) {
@@ -40,7 +47,11 @@ object FocusNotification {
         }
         val builder = Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(if (paused) "Focus session paused" else "Focus session")
+            .setContentTitle(
+                context.getString(
+                    if (paused) R.string.focus_paused_title else R.string.focus_title,
+                ),
+            )
             .setContentIntent(back(context))
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -56,8 +67,30 @@ object FocusNotification {
         manager.notify(ID, builder.build())
     }
 
+    /**
+     * After a restart, an app update or a change of clock: the notification and
+     * the end alarm of a running session are set again. One that ended while the
+     * phone was off is left for the app to show.
+     */
+    fun restore(context: Context) {
+        val prefs = Alarms.prefs(context)
+        val held = prefs.getLong(HELD, 0)
+        val endsAt = prefs.getLong(ENDS_AT, 0)
+        val left = endsAt - System.currentTimeMillis()
+        when {
+            held > 0 -> show(context, held, paused = true)
+            endsAt > 0 && left > 0 -> show(context, left, paused = false)
+            endsAt > 0 -> forget(context)
+        }
+    }
+
+    private fun forget(context: Context) {
+        Alarms.prefs(context).edit().remove(ENDS_AT).remove(HELD).apply()
+    }
+
     /** The session was stopped: nothing is left showing or scheduled. */
     fun hide(context: Context) {
+        forget(context)
         Alarms.cancel(context, Alarms.broadcast(context, DONE_ACTION))
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.cancel(ID)
@@ -70,6 +103,7 @@ object FocusNotification {
             hide(context)
             return
         }
+        forget(context)
         // The alarm may already have said so: leave that one, to buzz once.
         Alarms.cancel(context, Alarms.broadcast(context, DONE_ACTION))
         context.getSystemService(NotificationManager::class.java).cancel(ID)
@@ -79,8 +113,10 @@ object FocusNotification {
     /** True if [action] was the end of a session falling due. */
     fun onAlarm(context: Context, action: String): Boolean {
         if (action != DONE_ACTION) return false
+        forget(context)
         context.getSystemService(NotificationManager::class.java).cancel(ID)
-        showDone(context)
+        // No buzz while the app is on screen.
+        if (!MainActivity.inFront) showDone(context)
         return true
     }
 
@@ -89,7 +125,7 @@ object FocusNotification {
         manager.deleteNotificationChannel(SILENT_DONE_CHANNEL)
         val channel = NotificationChannel(
             DONE_CHANNEL,
-            "Focus session done",
+            context.getString(R.string.channel_focus_done),
             NotificationManager.IMPORTANCE_HIGH,
         )
         channel.enableVibration(true)
@@ -99,7 +135,7 @@ object FocusNotification {
             DONE_ID,
             Notification.Builder(context, DONE_CHANNEL)
                 .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle("Session done")
+                .setContentTitle(context.getString(R.string.session_done))
                 .setContentIntent(back(context))
                 .setAutoCancel(true)
                 .setCategory(Notification.CATEGORY_ALARM)

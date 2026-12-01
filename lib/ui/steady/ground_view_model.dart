@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import '../../l10n/strings.dart';
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -7,12 +9,12 @@ import '../../data/repositories/clock_repository.dart';
 import '../../data/repositories/steady_repository.dart';
 import '../../domain/models/steady.dart';
 
-const groundPrompts = [
-  'Notice five things you can see.',
-  'Notice four things you can feel.',
-  'Notice three things you can hear.',
-  'Notice two things you can smell.',
-  'Notice one thing you can taste.',
+List<String> get groundPrompts => [
+  strings.groundPrompt1,
+  strings.groundPrompt2,
+  strings.groundPrompt3,
+  strings.groundPrompt4,
+  strings.groundPrompt5,
 ];
 
 /// Screen F2. The chosen length sets how long each prompt stays.
@@ -35,7 +37,7 @@ class GroundViewModel extends ChangeNotifier {
   Duration get pace => Duration(seconds: minutes * 60 ~/ groundPrompts.length);
   int get index => _index;
   bool get done => _index >= groundPrompts.length;
-  String get prompt => done ? 'That was all five.' : groundPrompts[_index];
+  String get prompt => done ? strings.groundDone : groundPrompts[_index];
 
   void next() {
     if (done) return;
@@ -47,6 +49,16 @@ class GroundViewModel extends ChangeNotifier {
       _schedule();
     }
     notifyListeners();
+  }
+
+  /// To the prompt before. False on the first, where back leaves.
+  bool back() {
+    if (_index == 0) return false;
+    _index--;
+    _timer?.cancel();
+    _schedule();
+    notifyListeners();
+    return true;
   }
 
   void _schedule() => _timer = Timer(pace, next);

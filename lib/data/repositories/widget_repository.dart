@@ -10,9 +10,8 @@ class WidgetRepository {
 
   final PlatformService _platform;
 
-  Future<void> publish(List<WidgetEntry> entries) => _platform.publishWidgets(
-    jsonEncode([for (final entry in entries) entry.toJson()]),
-  );
+  Future<void> publish(WidgetPlan plan) =>
+      _platform.publishWidgets(jsonEncode(plan.toJson()));
 
   Future<void> refresh() => _platform.refreshWidgets();
 

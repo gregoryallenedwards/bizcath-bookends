@@ -23,4 +23,23 @@ void main() {
     expect(settings.eveningMinutes, 1320);
     expect(settings.firstName, 'Sam');
   });
+
+  test('the evening has to be later than the morning', () async {
+    final app = await TestApp.loaded();
+    addTearDown(app.deps.close);
+    final viewModel = FirstRunViewModel(settings: app.deps.settings);
+    addTearDown(viewModel.dispose);
+    viewModel
+      ..next()
+      ..setMorning(8 * 60)
+      ..setEvening(8 * 60)
+      ..next();
+    expect(viewModel.timesInOrder, isFalse);
+    expect(viewModel.page, 1);
+    // After midnight still belongs to the same day.
+    viewModel
+      ..setEvening(60)
+      ..next();
+    expect(viewModel.page, 2);
+  });
 }

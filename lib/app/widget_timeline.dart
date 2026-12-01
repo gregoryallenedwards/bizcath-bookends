@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import '../l10n/labels.dart';
+import '../l10n/strings.dart';
 import '../domain/content/words.dart';
 import '../domain/models/day_record.dart';
 import '../domain/models/line.dart';
@@ -14,7 +16,7 @@ List<WidgetEntry> widgetTimeline({
   required DateTime now,
   required int eveningMinutes,
   required DayRecord? Function(DateTime date) dayFor,
-  required Line? Function(String? id) lineFor,
+  required Line? Function(Morning? morning) lineFor,
   bool showFeelingAndGoal = false,
   int days = 14,
 }) {
@@ -49,11 +51,47 @@ List<WidgetEntry> widgetTimeline({
   ];
 }
 
+/// The whole plan for the main widget. Before the first run there is nothing
+/// to change to, so nothing is ever woken for.
+WidgetPlan widgetPlan({
+  required DateTime now,
+  required bool firstRunDone,
+  required int eveningMinutes,
+  required DayRecord? Function(DateTime date) dayFor,
+  required Line? Function(Morning? morning) lineFor,
+  bool showFeelingAndGoal = false,
+  int days = 14,
+}) {
+  WidgetEntry nothingDone(DateTime moment) =>
+      _entry(moment, eveningMinutes, null, lineFor, showFeelingAndGoal);
+  final today = dayDateOf(now);
+  if (!firstRunDone) {
+    return WidgetPlan(
+      entries: [nothingDone(momentOn(today, dayStartHour * 60))],
+    );
+  }
+  final after = DateTime(today.year, today.month, today.day + days);
+  return WidgetPlan(
+    entries: widgetTimeline(
+      now: now,
+      eveningMinutes: eveningMinutes,
+      dayFor: dayFor,
+      lineFor: lineFor,
+      showFeelingAndGoal: showFeelingAndGoal,
+      days: days,
+    ),
+    coveredUntil: momentOn(after, dayStartHour * 60),
+    eveningMinutes: eveningMinutes,
+    laterMorning: nothingDone(momentOn(after, dayStartHour * 60)),
+    laterEvening: nothingDone(momentOn(after, eveningMinutes)),
+  );
+}
+
 WidgetEntry _entry(
   DateTime moment,
   int eveningMinutes,
   DayRecord? day,
-  Line? Function(String? id) lineFor,
+  Line? Function(Morning? morning) lineFor,
   bool showFeelingAndGoal,
 ) {
   final morning = day?.morning;
@@ -66,29 +104,29 @@ WidgetEntry _entry(
   return switch (state) {
     TodayState.beforeMorning => WidgetEntry(
       from: moment,
-      title: 'Tap to start',
-      footer: 'Morning',
+      title: strings.widgetTapToStart,
+      footer: strings.widgetMorning,
       route: Routes.morning,
     ),
     TodayState.duringDay => WidgetEntry(
       from: moment,
-      title: 'Today',
-      body: lineFor(morning?.lineId)?.text ?? '',
+      title: strings.tabToday,
+      body: lineFor(morning)?.text ?? '',
       footer: showFeelingAndGoal
-          ? [?feeling, morning?.goal ?? 'no goal today'].join(' · ')
+          ? [?feeling, morning?.goal ?? strings.widgetNoGoalToday].join(' · ')
           : '',
       route: Routes.today,
     ),
     TodayState.evening => WidgetEntry(
       from: moment,
       cocoa: true,
-      title: 'How are you now?',
-      body: 'Talk to Cocoa',
+      title: strings.widgetHowNow,
+      body: strings.talkToCocoa,
       footer: !showFeelingAndGoal
           ? ''
           : feeling == null
-          ? 'No check-in this morning'
-          : 'This morning: $feeling',
+          ? strings.widgetNoCheckIn
+          : strings.widgetThisMorning(feeling),
       route: Routes.evening,
     ),
     TodayState.night => WidgetEntry(

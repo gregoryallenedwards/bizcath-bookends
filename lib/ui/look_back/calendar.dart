@@ -1,4 +1,7 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../domain/models/day_record.dart';
@@ -8,10 +11,11 @@ import '../common/date_labels.dart';
 
 typedef DayLookup = DayRecord? Function(DateTime date);
 
-String daySummary(DateTime date, DayRecord? day) =>
-    '${dateLabel(date)}: '
-    'morning ${day?.morning?.checkIn.feeling?.label ?? 'blank'}, '
-    'evening ${day?.evening?.checkIn.feeling?.label ?? 'blank'}';
+String daySummary(DateTime date, DayRecord? day) => strings.daySummary(
+  dateLabel(date),
+  day?.morning?.checkIn.feeling?.label ?? strings.blank,
+  day?.evening?.checkIn.feeling?.label ?? strings.blank,
+);
 
 /// Half a day: a grey tone for the feeling, hatched for "not sure", and
 /// nothing at all when there is nothing.
@@ -92,7 +96,15 @@ class DayGrid extends StatelessWidget {
           ExcludeSemantics(
             child: Row(
               children: [
-                for (final letter in const ['M', 'T', 'W', 'T', 'F', 'S', 'S'])
+                for (final letter in [
+                  strings.dayLetterMon,
+                  strings.dayLetterTue,
+                  strings.dayLetterWed,
+                  strings.dayLetterThu,
+                  strings.dayLetterFri,
+                  strings.dayLetterSat,
+                  strings.dayLetterSun,
+                ])
                   Expanded(child: Text(letter, textAlign: TextAlign.center)),
               ],
             ),
@@ -124,17 +136,27 @@ class DayGrid extends StatelessWidget {
         ],
       ),
     );
-    // The year view is only an overview; the list below says it in words.
-    if (compact) return ExcludeSemantics(child: content);
+    final tappable = open != null && (day?.showedUp ?? false);
+    // In the year view an empty day says nothing and does nothing.
+    if (compact && !tappable) {
+      return ExcludeSemantics(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 24),
+          child: content,
+        ),
+      );
+    }
     return Semantics(
       label: daySummary(date, day),
       button: day?.showedUp ?? false,
       excludeSemantics: true,
+      onTap: tappable ? () => open(date) : null,
       child: InkWell(
-        onTap: open != null && (day?.showedUp ?? false)
-            ? () => open(date)
-            : null,
-        child: content,
+        onTap: tappable ? () => open(date) : null,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: compact ? 24 : 0),
+          child: content,
+        ),
       ),
     );
   }

@@ -1,10 +1,15 @@
 // Copyright the BizCath contributors.
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
 import 'breathe_view.dart';
 import 'focus_view_model.dart';
+import '../common/screen_bar.dart';
+import '../common/labelled_field.dart';
+import '../common/chip_group.dart';
 
 const _gap = SizedBox(height: 16);
 
@@ -34,14 +39,34 @@ class _FocusScreenState extends State<FocusScreen> {
     super.dispose();
   }
 
+  Future<void> _askToStop() async {
+    final stop = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(strings.stopSessionQuestion),
+        scrollable: true,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(strings.stop),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(strings.keepGoing),
+          ),
+        ],
+      ),
+    );
+    if (stop ?? false) await _viewModel.stop();
+  }
+
   List<Widget> _setUp() => [
-    const Text('Choose a length'),
-    Wrap(
-      spacing: 8,
+    Text(strings.chooseLength),
+    ChipGroup(
       children: [
         for (final minutes in const [15, 25, 45])
           ChoiceChip(
-            label: Text('$minutes min'),
+            label: Text(strings.minutes(minutes), softWrap: true, maxLines: 3),
             selected: _viewModel.minutes == minutes,
             onSelected: (_) => _viewModel.setMinutes(minutes),
           ),
@@ -49,21 +74,21 @@ class _FocusScreenState extends State<FocusScreen> {
     ),
     SwitchListTile(
       contentPadding: EdgeInsets.zero,
-      title: const Text('Background sound'),
+      title: Text(strings.backgroundSound),
       value: _viewModel.backgroundSound,
       onChanged: _viewModel.setBackgroundSound,
     ),
-    TextFormField(
-      initialValue: _viewModel.workingOn,
-      maxLength: 80,
-      onChanged: (text) => _viewModel.workingOn = text,
-      decoration: const InputDecoration(
-        labelText: 'What are you working on? (optional)',
-        border: OutlineInputBorder(),
+    LabelledField(
+      label: strings.workingOnField,
+      child: TextFormField(
+        initialValue: _viewModel.workingOn,
+        maxLength: 80,
+        onChanged: (text) => _viewModel.workingOn = text,
+        decoration: const InputDecoration(border: OutlineInputBorder()),
       ),
     ),
     _gap,
-    FilledButton(onPressed: _viewModel.start, child: const Text('Start')),
+    FilledButton(onPressed: _viewModel.start, child: Text(strings.start)),
   ];
 
   List<Widget> _running(BuildContext context) => [
@@ -80,7 +105,7 @@ class _FocusScreenState extends State<FocusScreen> {
               value: _viewModel.progress,
               strokeWidth: 6,
               backgroundColor: Theme.of(context).colorScheme.outlineVariant,
-              semanticsLabel: 'Progress',
+              semanticsLabel: strings.progress,
             ),
             Padding(
               padding: const EdgeInsets.all(32),
@@ -99,9 +124,9 @@ class _FocusScreenState extends State<FocusScreen> {
     _gap,
     FilledButton(
       onPressed: _viewModel.togglePause,
-      child: Text(_viewModel.paused ? 'Resume' : 'Pause'),
+      child: Text(_viewModel.paused ? strings.resume : strings.pause),
     ),
-    OutlinedButton(onPressed: _viewModel.stop, child: const Text('Stop')),
+    OutlinedButton(onPressed: _viewModel.stop, child: Text(strings.stop)),
   ];
 
   List<Widget> _content(BuildContext context) => switch (_viewModel.stage) {
@@ -112,19 +137,19 @@ class _FocusScreenState extends State<FocusScreen> {
       _gap,
       TextButton(
         onPressed: _viewModel.finishBreather,
-        child: const Text('Skip'),
+        child: Text(strings.skip),
       ),
     ],
     FocusStage.done => [
       Text(
-        "Nice work. That's done.",
+        strings.niceWork,
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.headlineSmall,
       ),
       _gap,
       FilledButton(
         onPressed: () => context.go(Routes.today),
-        child: const Text('Back to Today'),
+        child: Text(strings.backToToday),
       ),
     ],
   };
@@ -133,14 +158,14 @@ class _FocusScreenState extends State<FocusScreen> {
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: _viewModel,
-      // Back during a session stops it first.
+      // Back during a session asks before stopping it.
       builder: (context, _) => PopScope(
         canPop: _viewModel.stage != FocusStage.running,
         onPopInvokedWithResult: (didPop, result) {
-          if (!didPop) _viewModel.stop();
+          if (!didPop) _askToStop();
         },
         child: Scaffold(
-          appBar: AppBar(title: const Text('Focus session')),
+          appBar: screenBar(context, strings.focusSession),
           body: SafeArea(
             child: ListView(
               padding: const EdgeInsets.all(20),

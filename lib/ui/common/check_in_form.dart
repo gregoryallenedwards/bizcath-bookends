@@ -1,7 +1,12 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../domain/models/feeling.dart';
+import '../common/labelled_field.dart';
+import '../common/chip_group.dart';
 
 /// Feeling chips, strength slider and the optional why field (screens B, H).
 class CheckInForm extends StatelessWidget {
@@ -21,7 +26,7 @@ class CheckInForm extends StatelessWidget {
   final Strength? strength;
   final String why;
   final ValueChanged<Feeling?> onFeeling;
-  final ValueChanged<Strength> onStrength;
+  final ValueChanged<Strength?> onStrength;
   final ValueChanged<String> onWhy;
 
   @override
@@ -33,42 +38,71 @@ class CheckInForm extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Wrap(
-          spacing: 8,
+        ChipGroup(
           children: [
             for (final option in feelings)
               ChoiceChip(
-                label: Text(option.label),
+                label: Text(option.label, softWrap: true, maxLines: 3),
                 selected: feeling == option,
                 onSelected: (selected) => onFeeling(selected ? option : null),
               ),
           ],
         ),
         const SizedBox(height: 16),
-        Text('How strongly? ${strength?.label ?? '(optional)'}'),
-        Slider(
-          value: position,
-          max: 2,
-          divisions: 2,
-          onChangeStart: setStrength,
-          onChanged: setStrength,
-          semanticFormatterCallback: (value) =>
-              Strength.values[value.round()].label,
-        ),
-        const Row(
-          children: [
-            Expanded(child: Text('a little')),
-            Expanded(child: Text('a lot', textAlign: TextAlign.end)),
-          ],
+        // Its own group, so its words are not read before the chips.
+        Semantics(
+          container: true,
+          explicitChildNodes: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    strings.howStrongly(
+                      strength?.label ?? strings.optionalMark,
+                    ),
+                  ),
+                  if (strength != null)
+                    TextButton(
+                      onPressed: () => onStrength(null),
+                      child: Text(
+                        strings.clear,
+                        semanticsLabel: strings.clearStrength,
+                      ),
+                    ),
+                ],
+              ),
+              Slider(
+                value: position,
+                max: 2,
+                divisions: 2,
+                onChangeStart: setStrength,
+                onChanged: setStrength,
+                semanticFormatterCallback: (value) =>
+                    Strength.values[value.round()].label,
+              ),
+              Row(
+                children: [
+                  Expanded(child: Text(strings.strengthLittle)),
+                  Expanded(
+                    child: Text(strings.strengthLot, textAlign: TextAlign.end),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 16),
-        TextFormField(
-          initialValue: why,
-          maxLength: 80,
-          onChanged: onWhy,
-          decoration: const InputDecoration(
-            labelText: 'A word about why (optional)',
-            border: OutlineInputBorder(),
+        LabelledField(
+          label: strings.whyField,
+          child: TextFormField(
+            initialValue: why,
+            maxLength: 80,
+            onChanged: onWhy,
+            decoration: const InputDecoration(border: OutlineInputBorder()),
           ),
         ),
       ],

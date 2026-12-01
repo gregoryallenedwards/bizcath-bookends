@@ -1,10 +1,16 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
 import '../../domain/models/steady.dart';
+import '../common/open_link.dart';
 import 'steady_view_model.dart';
+import '../common/screen_bar.dart';
+import '../common/chip_group.dart';
 
 class SteadyScreen extends StatefulWidget {
   const SteadyScreen({super.key, required this.createViewModel});
@@ -32,16 +38,16 @@ class _SteadyScreenState extends State<SteadyScreen> {
   };
 
   static String _hint(SteadyKind kind) => switch (kind) {
-    SteadyKind.breathe => 'slow, guided',
-    SteadyKind.ground => 'notice five things',
-    SteadyKind.refocus => 'settle, then back to it',
-    SteadyKind.focus => 'a stretch of work',
+    SteadyKind.breathe => strings.hintBreathe,
+    SteadyKind.ground => strings.hintGround,
+    SteadyKind.refocus => strings.hintRefocus,
+    SteadyKind.focus => strings.hintFocus,
   };
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Steady')),
+      appBar: screenBar(context, strings.steady),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: _viewModel,
@@ -49,16 +55,19 @@ class _SteadyScreenState extends State<SteadyScreen> {
             padding: const EdgeInsets.all(20),
             children: [
               Text(
-                'How long have you got?',
+                strings.howLong,
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
               const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
+              ChipGroup(
                 children: [
                   for (final minutes in const [1, 3, 5])
                     ChoiceChip(
-                      label: Text('$minutes min'),
+                      label: Text(
+                        strings.minutes(minutes),
+                        softWrap: true,
+                        maxLines: 3,
+                      ),
                       selected: _viewModel.minutes == minutes,
                       onSelected: (_) => _viewModel.setMinutes(minutes),
                     ),
@@ -76,8 +85,8 @@ class _SteadyScreenState extends State<SteadyScreen> {
               Text(_viewModel.suggestionText),
               const SizedBox(height: 24),
               TextButton(
-                onPressed: _viewModel.openHelpline,
-                child: const Text('Need more help? Talk to someone now'),
+                onPressed: () => reportLink(context, _viewModel.openHelpline()),
+                child: Text(strings.needHelp),
               ),
             ],
           ),

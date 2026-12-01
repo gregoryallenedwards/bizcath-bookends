@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../common/date_labels.dart';
 import '../common/info_card.dart';
 import 'day_detail_view_model.dart';
+import '../common/screen_bar.dart';
 
 class DayDetailScreen extends StatefulWidget {
   const DayDetailScreen({super.key, required this.createViewModel});
@@ -26,7 +27,7 @@ class _DayDetailScreenState extends State<DayDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(dateLabel(_viewModel.date))),
+      appBar: screenBar(context, dateLabel(_viewModel.date)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),

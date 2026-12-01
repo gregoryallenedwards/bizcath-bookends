@@ -15,3 +15,17 @@ DateTime dayDateOf(DateTime now) => now.hour < dayStartHour
 /// midnight.
 int minutesIntoDay(int minutesAfterMidnight) =>
     (minutesAfterMidnight - dayStartHour * 60) % (24 * 60);
+
+/// The moment at which [minutesAfterMidnight] falls within the day [date].
+DateTime momentOn(DateTime date, int minutesAfterMidnight) => DateTime(
+  date.year,
+  date.month,
+  date.day,
+  dayStartHour,
+  minutesIntoDay(minutesAfterMidnight),
+);
+
+/// Within a day, which starts at 04:00, the evening must come after the
+/// morning reminder.
+bool eveningIsAfterMorning(int morningMinutes, int eveningMinutes) =>
+    minutesIntoDay(eveningMinutes) > minutesIntoDay(morningMinutes);

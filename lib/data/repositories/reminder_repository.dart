@@ -4,7 +4,7 @@ import '../services/platform_service.dart';
 
 enum ReminderKind { morning, evening }
 
-/// Everything that appears as a notification.
+/// The morning and evening reminders.
 class ReminderRepository {
   ReminderRepository(this._platform);
 
@@ -37,12 +37,13 @@ class ReminderRepository {
 
   Future<void> fireNow(ReminderKind kind) => _platform.fireReminder(kind.name);
 
-  Future<void> showFocus(Duration left, {required bool paused}) =>
-      _platform.showFocus(left, paused: paused);
+  /// False if the user has switched the app's notifications off.
+  Future<bool> notificationsOn() => _platform.notificationsOn();
 
-  /// The session ended; says so if the app is not in front.
-  Future<void> finishFocus() => _platform.finishFocus();
+  Future<void> openNotificationSettings() =>
+      _platform.openNotificationSettings();
 
-  /// Stopped: no notification, now or later.
-  Future<void> hideFocus() => _platform.hideFocus();
+  /// Cancels every alarm and notification, and forgets that permission was
+  /// ever asked for.
+  Future<void> reset() => _platform.reset();
 }

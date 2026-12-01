@@ -1,4 +1,5 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
 import '../../domain/models/app_settings.dart';
 import '../../domain/models/day_record.dart';
 import '../../domain/models/line.dart';
@@ -24,6 +25,7 @@ Map<String, Object?> _day(DayRecord day) {
             'goal': morning.goal,
             'goalSource': morning.goalSource.name,
             'lineId': morning.lineId,
+            'lineText': morning.lineText,
             'completedAt': morning.completedAt.toIso8601String(),
           },
     'evening': evening == null
@@ -46,6 +48,7 @@ Map<String, Object?> exportDocument({
   required List<Note> notes,
   required List<SteadySession> sessions,
   required AppSettings settings,
+  Map<String, Object?> inProgress = const {},
 }) => {
   'app': 'BizCath Bookends',
   'exportedAt': at.toIso8601String(),
@@ -77,6 +80,7 @@ Map<String, Object?> exportDocument({
         'completed': session.completed,
       },
   ],
+  'inProgress': inProgress,
   'settings': {
     'morningMinutes': settings.morningMinutes,
     'eveningMinutes': settings.eveningMinutes,

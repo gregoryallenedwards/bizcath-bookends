@@ -1,4 +1,7 @@
 // Copyright the BizCath contributors.
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../domain/models/line.dart';
@@ -13,7 +16,9 @@ class LineCard extends StatelessWidget {
   });
 
   final Line line;
-  final VoidCallback onToggleSave;
+
+  /// Null when the line can no longer be saved.
+  final VoidCallback? onToggleSave;
   final VoidCallback onShare;
 
   @override
@@ -38,17 +43,22 @@ class LineCard extends StatelessWidget {
                 Wrap(
                   alignment: WrapAlignment.center,
                   children: [
-                    TextButton.icon(
-                      onPressed: onToggleSave,
-                      icon: Icon(
-                        line.favourite ? Icons.favorite : Icons.favorite_border,
+                    if (onToggleSave != null)
+                      TextButton.icon(
+                        onPressed: onToggleSave,
+                        icon: Icon(
+                          line.favourite
+                              ? Icons.favorite
+                              : Icons.favorite_border,
+                        ),
+                        label: Text(
+                          line.favourite ? strings.saved : strings.save,
+                        ),
                       ),
-                      label: Text(line.favourite ? 'Saved' : 'Save'),
-                    ),
                     TextButton.icon(
                       onPressed: onShare,
                       icon: const Icon(Icons.share_outlined),
-                      label: const Text('Share'),
+                      label: Text(strings.share),
                     ),
                   ],
                 ),

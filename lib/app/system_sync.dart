@@ -21,19 +21,24 @@ class SystemSync {
     // The real time: the debug clock does not move reminders or widgets.
     final now = _deps.clock.systemNow();
     final date = dayDateOf(now);
-    final today = _deps.days.dayFor(date);
+    await _deps.drafts.purge(
+      now: _deps.clock.now(),
+      eveningMinutes: _deps.settings.current.eveningMinutes,
+    );
+    final today = _deps.days.storedDayFor(date);
     await _deps.reminders.apply(
       _deps.settings.current,
       morningDoneOn: today?.morningDone ?? false ? date : null,
       eveningDoneOn: today?.eveningDone ?? false ? date : null,
     );
     await _deps.widgets.publish(
-      widgetTimeline(
+      widgetPlan(
         now: now,
+        firstRunDone: _deps.settings.current.firstRunDone,
         showFeelingAndGoal: _deps.settings.current.widgetFeelingAndGoal,
         eveningMinutes: _deps.settings.current.eveningMinutes,
-        dayFor: _deps.days.dayFor,
-        lineFor: _deps.lines.byId,
+        dayFor: _deps.days.storedDayFor,
+        lineFor: _deps.lines.shownOn,
       ),
     );
   }

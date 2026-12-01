@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright the BizCath contributors. -->
+<!-- Android 9 to 11: only a direct move to a new phone, never the cloud. The
+     database is in app_flutter. -->
+<full-backup-content>
+    <include domain="root" path="app_flutter" requireFlags="deviceToDeviceTransfer" />
+</full-backup-content>

@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -30,8 +32,8 @@ class _EveningScreenState extends State<EveningScreen> {
   }
 
   Future<void> _close() async {
-    await _viewModel.closeDay();
-    if (mounted) context.go(Routes.today);
+    final saved = await _viewModel.closeDay();
+    if (saved && mounted) context.go(Routes.today);
   }
 
   @override
@@ -39,7 +41,7 @@ class _EveningScreenState extends State<EveningScreen> {
     return ListenableBuilder(
       listenable: _viewModel,
       builder: (context, _) => FlowScaffold(
-        stepLabel: 'Evening · ${_viewModel.step + 1} of 3',
+        stepLabel: strings.eveningStep(_viewModel.step + 1),
         onBack: _back,
         children: switch (_viewModel.step) {
           0 => howNowStep(_viewModel),

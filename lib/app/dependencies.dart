@@ -3,6 +3,9 @@ import '../data/repositories/clock_repository.dart';
 import '../data/repositories/data_repository.dart';
 import '../data/repositories/day_repository.dart';
 import '../data/repositories/device_repository.dart';
+import '../data/repositories/draft_repository.dart';
+import '../data/repositories/focus_repository.dart';
+import '../data/repositories/progress_repository.dart';
 import '../data/repositories/line_repository.dart';
 import '../data/repositories/reminder_repository.dart';
 import '../data/repositories/settings_repository.dart';
@@ -43,14 +46,25 @@ class Dependencies {
     lines = LineRepository(_database, share);
     settings = SettingsRepository(_database);
     steady = SteadyRepository(_database);
+    progress = ProgressRepository(_database);
+    drafts = DraftRepository(progress);
+    focus = FocusRepository(
+      clock: clock,
+      progress: progress,
+      steady: steady,
+      platform: platform,
+    );
     data = DataRepository(
       db: _database,
       days: days,
       lines: lines,
       settings: settings,
       steady: steady,
+      progress: progress,
+      focus: focus,
       export: exportService ?? ExportService(),
       share: share,
+      reminders: reminders,
     );
   }
 
@@ -61,13 +75,24 @@ class Dependencies {
   late final LineRepository lines;
   late final SettingsRepository settings;
   late final SteadyRepository steady;
+  late final ProgressRepository progress;
+  late final DraftRepository drafts;
+  late final FocusRepository focus;
   late final ReminderRepository reminders;
   late final WidgetRepository widgets;
   late final DataRepository data;
 
-  Future<void> load() => data.loadAll();
+  /// For tests that need to break or inspect the storage.
+  AppDatabase get database => _database;
+
+  /// At the start of the app.
+  Future<void> load() async {
+    await data.clearExports();
+    await data.loadAll();
+  }
 
   Future<void> close() async {
+    focus.dispose();
     clock.dispose();
     days.dispose();
     lines.dispose();

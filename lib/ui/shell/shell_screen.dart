@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -33,22 +35,22 @@ class ShellScreen extends StatelessWidget {
                 index,
                 initialLocation: index == navigationShell.currentIndex,
               ),
-              destinations: const [
+              destinations: [
                 NavigationDestination(
-                  icon: Icon(Icons.today_outlined),
-                  label: 'Today',
+                  icon: const Icon(Icons.today_outlined),
+                  label: strings.tabToday,
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.calendar_month_outlined),
-                  label: 'Look back',
+                  icon: const Icon(Icons.calendar_month_outlined),
+                  label: strings.tabLookBack,
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.notes_outlined),
-                  label: 'Lines',
+                  icon: const Icon(Icons.notes_outlined),
+                  label: strings.tabLines,
                 ),
                 NavigationDestination(
-                  icon: Icon(Icons.settings_outlined),
-                  label: 'Settings',
+                  icon: const Icon(Icons.settings_outlined),
+                  label: strings.tabSettings,
                 ),
               ],
             ),

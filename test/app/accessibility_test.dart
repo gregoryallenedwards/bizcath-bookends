@@ -64,7 +64,6 @@ void main() {
     await activate(tester, 'calm');
     await activate(tester, 'Next');
     await check(tester, 'C');
-    await activate(tester, 'Use this');
     await activate(tester, 'Next');
     await check(tester, 'D');
     await activate(tester, 'Have a good day');
@@ -86,7 +85,7 @@ void main() {
       widgets: app.deps.widgets,
     );
     for (final state in [TodayState.evening, TodayState.night]) {
-      await tester.runAsync(() => debug.jumpTo(state));
+      debug.jumpTo(state);
       await tester.pumpAndSettle();
       await check(tester, state.name);
     }

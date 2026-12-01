@@ -25,6 +25,7 @@ class SystemReceiver : BroadcastReceiver() {
             Intent.ACTION_TIMEZONE_CHANGED,
             -> {
                 Reminders.scheduleAll(context)
+                FocusNotification.restore(context)
                 Widgets.refresh(context)
             }
         }

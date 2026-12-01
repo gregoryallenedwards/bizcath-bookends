@@ -1,6 +1,7 @@
 // Copyright the BizCath contributors.
 import 'package:flutter/foundation.dart';
 
+import '../../app/day_clock.dart';
 import '../../data/repositories/settings_repository.dart';
 
 class FirstRunViewModel extends ChangeNotifier {
@@ -19,6 +20,9 @@ class FirstRunViewModel extends ChangeNotifier {
   int get eveningMinutes => _eveningMinutes;
   String get firstName => _firstName;
 
+  bool get timesInOrder =>
+      eveningIsAfterMorning(_morningMinutes, _eveningMinutes);
+
   void setMorning(int minutes) {
     _morningMinutes = minutes;
     notifyListeners();
@@ -32,6 +36,7 @@ class FirstRunViewModel extends ChangeNotifier {
   void setFirstName(String name) => _firstName = name;
 
   void next() {
+    if (_page == 1 && !timesInOrder) return;
     _page++;
     notifyListeners();
   }

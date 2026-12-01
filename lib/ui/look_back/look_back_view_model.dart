@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import '../../l10n/strings.dart';
+
 import 'package:flutter/foundation.dart';
 
 import '../../app/day_clock.dart';
@@ -9,13 +11,27 @@ import '../../domain/rules/patterns.dart';
 import '../common/date_labels.dart';
 
 enum LookBackPeriod {
-  week('Week'),
-  month('Month'),
-  year('Year');
+  week,
+  month,
+  year;
 
-  const LookBackPeriod(this.label);
+  String get label => switch (this) {
+    week => strings.periodWeek,
+    month => strings.periodMonth,
+    year => strings.periodYear,
+  };
 
-  final String label;
+  String get previousLabel => switch (this) {
+    week => strings.previousWeek,
+    month => strings.previousMonth,
+    year => strings.previousYear,
+  };
+
+  String get nextLabel => switch (this) {
+    week => strings.nextWeek,
+    month => strings.nextMonth,
+    year => strings.nextYear,
+  };
 }
 
 /// Screen K: a week, month or year, back to the first stored day.
@@ -37,23 +53,32 @@ class LookBackViewModel extends ChangeNotifier {
   DateTime get today => dayDateOf(_clock.now());
 
   String get title => switch (_period) {
-    LookBackPeriod.week when _back == 0 => 'This week',
+    LookBackPeriod.week when _back == 0 => strings.thisWeek,
     LookBackPeriod.week => _weekTitle,
     LookBackPeriod.month when first.year == today.year => monthName(
       first.month,
     ),
-    LookBackPeriod.month => '${monthName(first.month)} ${first.year}',
+    LookBackPeriod.month => strings.titleAndYear(
+      monthName(first.month),
+      first.year,
+    ),
     LookBackPeriod.year => '${first.year}',
   };
 
-  /// Short enough to sit between the two buttons: "16–22 November".
+  /// "16–22 November", or "29 December – 4 January" across a year end.
   String get _weekTitle {
     final last = DateTime(first.year, first.month, first.day + 6);
-    final from = first.month == last.month
-        ? '${first.day}–'
-        : '${first.day} ${monthName(first.month)} – ';
-    final year = last.year == today.year ? '' : ' ${last.year}';
-    return '$from${last.day} ${monthName(last.month)}$year';
+    final range = first.month == last.month
+        ? strings.weekSameMonth(first.day, last.day, monthName(last.month))
+        : strings.weekTwoMonths(
+            first.day,
+            monthName(first.month),
+            last.day,
+            monthName(last.month),
+          );
+    return last.year == today.year || first.year != last.year
+        ? range
+        : strings.titleAndYear(range, last.year);
   }
 
   /// The first date of the period showing.
@@ -65,12 +90,6 @@ class LookBackViewModel extends ChangeNotifier {
     ),
     LookBackPeriod.month => DateTime(today.year, today.month - _back),
     LookBackPeriod.year => DateTime(today.year - _back),
-  };
-
-  DateTime get _afterLast => switch (_period) {
-    LookBackPeriod.week => DateTime(first.year, first.month, first.day + 7),
-    LookBackPeriod.month => DateTime(first.year, first.month + 1),
-    LookBackPeriod.year => DateTime(first.year + 1),
   };
 
   /// True while there is something stored before the period showing.
@@ -93,14 +112,18 @@ class LookBackViewModel extends ChangeNotifier {
 
   DayRecord? dayFor(DateTime date) => _days.dayFor(date);
 
-  /// The days of the period that have something in them, newest first.
-  List<DayRecord> get listed => [
-    for (final day in _days.all)
-      if (day.showedUp &&
-          !day.date.isBefore(first) &&
-          day.date.isBefore(_afterLast))
-        day,
-  ];
+  /// The days among the last 14 that have something in them, newest first,
+  /// whatever period the calendar shows.
+  List<DayRecord> get recent {
+    final from = DateTime(today.year, today.month, today.day - 13);
+    return [
+      for (final day in _days.all)
+        if (day.showedUp &&
+            !day.date.isBefore(from) &&
+            !day.date.isAfter(today))
+          day,
+    ];
+  }
 
   List<String> get noticed => noticedPatterns(_days.all);
 

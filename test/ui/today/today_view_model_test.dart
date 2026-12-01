@@ -17,6 +17,7 @@ void main() {
       days: app.deps.days,
       lines: app.deps.lines,
       settings: app.deps.settings,
+      focus: app.deps.focus,
     );
     addTearDown(viewModel.dispose);
     String at(int hour, int minute) {
@@ -41,6 +42,7 @@ void main() {
       days: app.deps.days,
       lines: app.deps.lines,
       settings: app.deps.settings,
+      focus: app.deps.focus,
     );
     addTearDown(viewModel.dispose);
     expect(viewModel.lastNight, isNull);

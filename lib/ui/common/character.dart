@@ -1,14 +1,16 @@
 // Copyright the BizCath contributors.
+import '../../l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 
 enum Character {
-  toast('TOAST', 'Toast, the morning character'),
-  cocoa('COCOA', 'Cocoa, the evening character');
+  toast,
+  cocoa;
 
-  const Character(this.label, this.announcement);
+  String get label => this == toast ? strings.toastBadge : strings.cocoaBadge;
 
-  final String label;
-  final String announcement;
+  String get announcement =>
+      this == toast ? strings.toastAnnouncement : strings.cocoaAnnouncement;
 }
 
 /// A wireframe character with its words in a plain speech bubble.
