@@ -21,7 +21,7 @@ class SystemSync {
     // The real time: the debug clock does not move reminders or widgets.
     final now = _deps.clock.systemNow();
     final date = dayDateOf(now);
-    final today = _deps.days.dayFor(date);
+    final today = _deps.days.storedDayFor(date);
     await _deps.reminders.apply(
       _deps.settings.current,
       morningDoneOn: today?.morningDone ?? false ? date : null,
@@ -32,7 +32,7 @@ class SystemSync {
         now: now,
         showFeelingAndGoal: _deps.settings.current.widgetFeelingAndGoal,
         eveningMinutes: _deps.settings.current.eveningMinutes,
-        dayFor: _deps.days.dayFor,
+        dayFor: _deps.days.storedDayFor,
         lineFor: _deps.lines.byId,
       ),
     );

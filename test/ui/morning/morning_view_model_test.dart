@@ -30,15 +30,61 @@ void main() {
   test('suggestions follow the feeling, one at a time', () {
     viewModel.setFeeling(Feeling.low);
     expect(viewModel.suggestion, 'open a window');
-    viewModel.useSuggestion();
     expect(viewModel.goal, 'open a window');
     viewModel.another();
     expect(viewModel.suggestion, 'one shower');
-    expect(viewModel.goal, isNull);
-    viewModel.useSuggestion();
+    expect(viewModel.goal, 'one shower');
     viewModel.setFeeling(Feeling.tired);
-    expect(viewModel.suggestion, 'one early night');
+    expect(viewModel.goal, 'one early night');
+  });
+
+  test('"Next" takes the suggestion, "No goal today" takes none', () async {
+    viewModel
+      ..next()
+      ..next();
+    expect(viewModel.goal, viewModel.suggestion);
+    viewModel
+      ..back()
+      ..noGoal();
     expect(viewModel.goal, isNull);
+    // Back again, and "Next" takes the suggestion that is showing.
+    viewModel
+      ..back()
+      ..next();
+    expect(viewModel.goal, viewModel.suggestion);
+    await viewModel.finish();
+    expect(
+      app.deps.days.dayFor(date)!.morning!.goalSource,
+      GoalSource.suggested,
+    );
+  });
+
+  test('a strength can be cleared and is not kept without a feeling', () async {
+    viewModel
+      ..setFeeling(Feeling.calm)
+      ..setStrength(Strength.aLot)
+      ..setStrength(null);
+    expect(viewModel.checkIn.strength, isNull);
+    viewModel
+      ..setStrength(Strength.aLot)
+      ..setFeeling(null);
+    await viewModel.finish();
+    expect(app.deps.days.dayFor(date)!.morning!.checkIn.strength, isNull);
+  });
+
+  test('a failed save can be tried again', () async {
+    await app.deps.database.customStatement(
+      'ALTER TABLE days RENAME TO days_away',
+    );
+    expect(await viewModel.finish(), isFalse);
+    expect(viewModel.failed, isTrue);
+    expect(viewModel.saving, isFalse);
+    expect(app.platform.permissionAsks, 0);
+    await app.deps.database.customStatement(
+      'ALTER TABLE days_away RENAME TO days',
+    );
+    expect(await viewModel.finish(), isTrue);
+    expect(viewModel.failed, isFalse);
   });
 
   test('saves the morning, the line and the note for Cocoa', () async {

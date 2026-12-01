@@ -34,6 +34,10 @@ class EveningViewModel extends ChangeNotifier {
   String _goodText = '';
   String? _editedNote;
   bool _saving = false;
+  bool _failed = false;
+
+  /// The last try at saving did not work.
+  bool get failed => _failed;
 
   int get step => _step;
   GoalOutcome? get outcome => _outcome;
@@ -80,7 +84,7 @@ class EveningViewModel extends ChangeNotifier {
     _changed();
   }
 
-  void setStrength(Strength strength) {
+  void setStrength(Strength? strength) {
     checkIn.strength = strength;
     notifyListeners();
   }
@@ -131,11 +135,25 @@ class EveningViewModel extends ChangeNotifier {
     next();
   }
 
-  /// Saves the evening and the note Cocoa leaves for Toast.
-  Future<void> closeDay() async {
-    if (_saving) return;
+  /// Saves the evening and the note Cocoa leaves for Toast. False means it
+  /// could not be saved and may be tried again.
+  Future<bool> closeDay() async {
+    if (_saving) return false;
     _saving = true;
+    _failed = false;
     notifyListeners();
+    try {
+      await _save();
+      return true;
+    } on Exception {
+      _saving = false;
+      _failed = true;
+      notifyListeners();
+      return false;
+    }
+  }
+
+  Future<void> _save() async {
     final text = note.trim();
     final goodThing = _goodThing;
     await _days.save(
@@ -153,6 +171,8 @@ class EveningViewModel extends ChangeNotifier {
       note: text.isEmpty
           ? null
           : Note(date: date, from: NoteAuthor.cocoa, text: text),
+      // A note the user cleared is not kept.
+      removeNoteFrom: text.isEmpty ? NoteAuthor.cocoa : null,
     );
   }
 

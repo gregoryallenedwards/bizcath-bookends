@@ -70,4 +70,27 @@ void main() {
     await viewModel.closeDay();
     expect(app.deps.days.dayFor(date)!.eveningDone, isTrue);
   });
+
+  test('clearing the note removes the one stored for that day', () async {
+    final (app, viewModel) = await start();
+    await app.deps.days.save(
+      app.deps.days.dayFor(date)!,
+      note: Note(date: date, from: NoteAuthor.cocoa, text: 'An older note.'),
+    );
+    viewModel.editNote('  ');
+    expect(await viewModel.closeDay(), isTrue);
+    expect(app.deps.days.noteFor(date, NoteAuthor.cocoa), isNull);
+    await app.deps.days.load();
+    expect(app.deps.days.noteFor(date, NoteAuthor.cocoa), isNull);
+  });
+
+  test('a failed save can be tried again', () async {
+    final (app, viewModel) = await start();
+    await app.deps.database.customStatement(
+      'ALTER TABLE days RENAME TO days_away',
+    );
+    expect(await viewModel.closeDay(), isFalse);
+    expect(viewModel.failed, isTrue);
+    expect(viewModel.saving, isFalse);
+  });
 }

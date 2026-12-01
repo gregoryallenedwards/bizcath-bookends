@@ -5,6 +5,7 @@ import '../../domain/models/day_record.dart';
 import '../common/character.dart';
 import '../common/check_in_form.dart';
 import '../common/info_card.dart';
+import '../common/save_failed.dart';
 import 'evening_view_model.dart';
 
 const _gap = SizedBox(height: 16);
@@ -16,8 +17,10 @@ List<Widget> howNowStep(EveningViewModel viewModel) {
     CharacterSays(character: Character.cocoa, words: viewModel.question),
     _gap,
     InfoCard(
-      title: morning == null ? 'No check-in this morning' : 'This morning',
-      body: morning ?? '',
+      title: morning == null
+          ? "No check-in this morning, and that's fine."
+          : 'This morning',
+      body: morning,
     ),
     _gap,
     CheckInForm(
@@ -126,6 +129,7 @@ List<Widget> goodnightStep(
   _gap,
   const Text('Bookends will stay quiet until morning.'),
   const SizedBox(height: 8),
+  if (viewModel.failed) const SaveFailed(),
   FilledButton(
     onPressed: viewModel.saving ? null : onClose,
     child: const Text('Close the day'),

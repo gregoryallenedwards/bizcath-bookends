@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
 import '../common/character.dart';
+import '../common/messages.dart';
 import 'first_run_view_model.dart';
 
 const _gap = SizedBox(height: 16);
@@ -69,6 +70,8 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
     const Text('When would you like each moment?'),
     _timeRow('Morning', _viewModel.morningMinutes, _viewModel.setMorning),
     _timeRow('Evening', _viewModel.eveningMinutes, _viewModel.setEvening),
+    if (!_viewModel.timesInOrder)
+      Semantics(liveRegion: true, child: const Text(timesOrderMessage)),
     _gap,
     TextFormField(
       initialValue: _viewModel.firstName,
@@ -81,7 +84,10 @@ class _FirstRunScreenState extends State<FirstRunScreen> {
       ),
     ),
     _gap,
-    FilledButton(onPressed: _viewModel.next, child: const Text('Next')),
+    FilledButton(
+      onPressed: _viewModel.timesInOrder ? _viewModel.next : null,
+      child: const Text('Next'),
+    ),
   ];
 
   List<Widget> _notMedical() => [

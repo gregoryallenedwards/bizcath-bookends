@@ -30,8 +30,8 @@ class _MorningScreenState extends State<MorningScreen> {
   }
 
   Future<void> _finish() async {
-    await _viewModel.finish();
-    if (mounted) context.go(Routes.today);
+    final saved = await _viewModel.finish();
+    if (saved && mounted) context.go(Routes.today);
   }
 
   @override

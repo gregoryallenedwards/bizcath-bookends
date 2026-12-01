@@ -4,11 +4,23 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('the main manifest asks for no INTERNET permission', () {
-    final manifest = File('android/app/src/main/AndroidManifest.xml')
-        .readAsStringSync();
-    expect(manifest, isNot(contains('android.permission.INTERNET')));
-  });
+  // What Gradle put together from the app and every package, as it goes into
+  // the APK. Build the release APK first.
+  const merged =
+      'build/app/intermediates/merged_manifests/release/'
+      'processReleaseManifest/AndroidManifest.xml';
+
+  test(
+    'the release build asks for no INTERNET permission',
+    () {
+      final manifest = File(merged).readAsStringSync();
+      expect(manifest, contains('com.bizcath.bookends'));
+      expect(manifest, isNot(contains('android.permission.INTERNET')));
+    },
+    skip: File(merged).existsSync()
+        ? false
+        : 'no release build yet: run flutter build apk --release first',
+  );
 
   test('exact alarms are for the end of a focus session only', () {
     const kotlin = 'android/app/src/main/kotlin/com/bizcath/bookends';

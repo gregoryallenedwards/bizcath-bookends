@@ -65,6 +65,9 @@ class Dependencies {
   late final WidgetRepository widgets;
   late final DataRepository data;
 
+  /// For tests that need to break or inspect the storage.
+  AppDatabase get database => _database;
+
   Future<void> load() => data.loadAll();
 
   Future<void> close() async {

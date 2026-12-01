@@ -83,4 +83,28 @@ void main() {
     viewModel.previous();
     expect(viewModel.title, '16–22 November');
   });
+
+  test('week titles name the month, or both months', () async {
+    final app = await TestApp.loaded(now: DateTime(2027, 1, 2, 12));
+    addTearDown(app.deps.close);
+    final viewModel = LookBackViewModel(
+      clock: app.deps.clock,
+      days: app.deps.days,
+    );
+    addTearDown(viewModel.dispose);
+    final stored = DateTime(2026, 11, 16);
+    await app.deps.days.save(
+      DayRecord(
+        date: stored,
+        evening: Evening(completedAt: stored),
+      ),
+    );
+    viewModel
+      ..setPeriod(LookBackPeriod.week)
+      ..previous();
+    app.time = DateTime(2027, 1, 9, 12);
+    expect(viewModel.title, '28 December – 3 January');
+    app.time = DateTime(2026, 11, 25, 12);
+    expect(viewModel.title, '16–22 November');
+  });
 }

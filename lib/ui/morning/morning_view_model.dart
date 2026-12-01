@@ -17,7 +17,8 @@ import '../../domain/rules/line_choice.dart';
 import '../../domain/rules/note_templates.dart';
 import '../common/check_in_draft.dart';
 
-enum GoalChoice { none, suggestion, own }
+/// The suggestion showing is the goal unless the user chooses otherwise.
+enum GoalChoice { suggestion, own, none }
 
 /// Screens B, C and D. Nothing is stored until [finish].
 class MorningViewModel extends ChangeNotifier {
@@ -43,9 +44,13 @@ class MorningViewModel extends ChangeNotifier {
   final CheckInDraft checkIn = CheckInDraft();
   int _step = 0;
   int _suggestion = 0;
-  GoalChoice _choice = GoalChoice.none;
+  GoalChoice _choice = GoalChoice.suggestion;
   String _ownGoal = '';
   bool _saving = false;
+  bool _failed = false;
+
+  /// The last try at saving did not work.
+  bool get failed => _failed;
 
   int get step => _step;
   GoalChoice get choice => _choice;
@@ -85,11 +90,10 @@ class MorningViewModel extends ChangeNotifier {
     checkIn.feeling = feeling;
     // A different feeling brings different suggestions.
     _suggestion = 0;
-    if (_choice == GoalChoice.suggestion) _choice = GoalChoice.none;
     notifyListeners();
   }
 
-  void setStrength(Strength strength) {
+  void setStrength(Strength? strength) {
     checkIn.strength = strength;
     notifyListeners();
   }
@@ -97,6 +101,11 @@ class MorningViewModel extends ChangeNotifier {
   void setWhy(String why) => checkIn.why = why;
 
   void next() {
+    // "Next" with the suggestion showing takes it, even after "No goal today"
+    // and back again.
+    if (_step == 1 && _choice == GoalChoice.none) {
+      _choice = GoalChoice.suggestion;
+    }
     _step++;
     notifyListeners();
   }
@@ -119,9 +128,10 @@ class MorningViewModel extends ChangeNotifier {
 
   void writeOwn() => _choose(GoalChoice.own);
 
+  /// Replaces the suggestion.
   void another() {
     _suggestion++;
-    _choice = GoalChoice.none;
+    _choice = GoalChoice.suggestion;
     notifyListeners();
   }
 
@@ -129,18 +139,36 @@ class MorningViewModel extends ChangeNotifier {
 
   void noGoal() {
     _choice = GoalChoice.none;
-    next();
+    _step++;
+    notifyListeners();
   }
 
   Future<void> toggleSave() => _lines.toggleFavourite(_lineId);
 
   Future<void> share() => _lines.share(line);
 
-  /// Saves the morning and the note Toast leaves for Cocoa.
-  Future<void> finish() async {
-    if (_saving) return;
+  /// Saves the morning and the note Toast leaves for Cocoa. False means it
+  /// could not be saved and may be tried again.
+  Future<bool> finish() async {
+    if (_saving) return false;
     _saving = true;
+    _failed = false;
     notifyListeners();
+    try {
+      await _save();
+    } on Exception {
+      _saving = false;
+      _failed = true;
+      notifyListeners();
+      return false;
+    }
+    // Only after a morning, never before. Android asks the user just once, so
+    // calling this every time also covers an upgrade from an earlier build.
+    await _reminders.requestPermission();
+    return true;
+  }
+
+  Future<void> _save() async {
     final chosen = goal;
     await _days.save(
       DayRecord(
@@ -168,9 +196,6 @@ class MorningViewModel extends ChangeNotifier {
         ),
       ),
     );
-    // Only after a morning, never before. Android asks the user just once, so
-    // calling this every time also covers an upgrade from an earlier build.
-    await _reminders.requestPermission();
   }
 
   void _choose(GoalChoice choice) {

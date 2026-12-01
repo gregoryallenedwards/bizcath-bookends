@@ -54,7 +54,7 @@ void main() {
             : day(i, evening: Feeling.calm),
     ];
     expect(noticedPatterns(worseOutside), [
-      'Evenings were calmer on days without time outside.',
+      'Evenings were calmer on days you stayed in.',
     ]);
 
     final afterLate = [

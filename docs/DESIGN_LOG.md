@@ -230,6 +230,21 @@ Toast takes the day's one goal in the morning; Cocoa takes it back at night and 
 - A focus session schedules its own "Session done" notification for the end time instead of running a background service.
 - Why: it works even if the system closes the app, with no special permissions.
 
+### D26. Focus sessions end on time
+- Owner's decision: the end of a focus session arrives on time and vibrates, using an exact alarm. Daily reminders stay windowed. To review before any store build: whether the store allows the permission for this app.
+- Replaces the focus-session part of D22 and D25.
+
+### D27. Answers are never lost
+- Unfinished answers are kept as a draft until the moment is done or its time has passed. A running focus session survives the app closing and the phone restarting. Each past day keeps the line exactly as it was shown.
+- Why: a ritual that loses what you wrote breaks the promise that nothing is wasted.
+
+### D28. Deleted means deleted; nothing goes to a cloud
+- Deleting leaves no readable copy on the phone. App data is excluded from cloud backup but can move directly to the user's own new phone.
+- Why: "nothing leaves your phone" stays true, without losing your history when you change phones.
+
+### D29. Every word is in one place
+- All user-facing words live in the localisation files, listed in docs/WORDS.md with their source, ready for the wording pass and later translations.
+
 ## Open questions
 
 1. **Final tools for art and writing,** after the design document (D14).

@@ -1,6 +1,7 @@
 // Copyright the BizCath contributors.
 import 'package:flutter/foundation.dart';
 
+import '../../app/day_clock.dart';
 import '../../data/repositories/clock_repository.dart';
 import '../../data/repositories/data_repository.dart';
 import '../../data/repositories/device_repository.dart';
@@ -34,6 +35,23 @@ class SettingsViewModel extends ChangeNotifier {
   ];
 
   Future<void> change(AppSettings changed) => _settings.save(changed);
+
+  /// Returns false, changing nothing, if the evening would not be later than
+  /// the morning reminder.
+  Future<bool> setTimes({int? morningMinutes, int? eveningMinutes}) async {
+    final changed = settings.copyWith(
+      morningMinutes: morningMinutes,
+      eveningMinutes: eveningMinutes,
+    );
+    if (!eveningIsAfterMorning(
+      changed.morningMinutes,
+      changed.eveningMinutes,
+    )) {
+      return false;
+    }
+    await change(changed);
+    return true;
+  }
 
   Future<void> setFeelingShown(Feeling feeling, bool shown) {
     final hidden = {...settings.hiddenFeelings};

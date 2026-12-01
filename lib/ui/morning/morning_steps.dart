@@ -6,6 +6,7 @@ import '../common/character.dart';
 import '../common/check_in_form.dart';
 import '../common/info_card.dart';
 import '../common/line_card.dart';
+import '../common/save_failed.dart';
 import 'morning_view_model.dart';
 
 const _gap = SizedBox(height: 16);
@@ -54,16 +55,12 @@ List<Widget> smallThingStep(MorningViewModel viewModel) => [
   Wrap(
     spacing: 8,
     children: [
-      ChoiceChip(
-        label: const Text('Use this'),
-        selected: viewModel.choice == GoalChoice.suggestion,
-        onSelected: (_) => viewModel.useSuggestion(),
-      ),
       ActionChip(label: const Text('Another'), onPressed: viewModel.another),
       ChoiceChip(
         label: const Text('Write my own'),
         selected: viewModel.choice == GoalChoice.own,
-        onSelected: (_) => viewModel.writeOwn(),
+        onSelected: (selected) =>
+            selected ? viewModel.writeOwn() : viewModel.useSuggestion(),
       ),
     ],
   ),
@@ -112,6 +109,7 @@ List<Widget> lineStep(
       ].join(' · '),
     ),
     _gap,
+    if (viewModel.failed) const SaveFailed(),
     FilledButton(
       onPressed: viewModel.saving ? null : onDone,
       child: const Text('Have a good day'),

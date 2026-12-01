@@ -55,7 +55,6 @@ void main() {
     expect(find.text('Morning · 1 of 3'), findsOneWidget);
     await tapText(tester, 'tired');
     await tapText(tester, 'Next');
-    await tapText(tester, 'Use this');
     await tapText(tester, 'Next');
     await tapText(tester, 'Save');
     await tapText(tester, 'Share');
@@ -112,6 +111,12 @@ void main() {
     await tester.pumpWidget(BookendsApp(dependencies: app.deps));
     await tester.pumpAndSettle();
 
+    // Evening is not the default time: the jumps follow the settings.
+    await tester.runAsync(
+      () => app.deps.settings.save(
+        const AppSettings(firstRunDone: true, eveningMinutes: 19 * 60),
+      ),
+    );
     const expected = {
       'During the day': 'Toast is carrying',
       'Evening': 'Talk to Cocoa',

@@ -58,7 +58,7 @@ List<String> noticedPatterns(List<DayRecord> days) {
     ],
     start: evenings,
     first: 'you went outside',
-    second: 'without time outside',
+    second: 'you stayed in',
   );
 
   final goal = _compare(

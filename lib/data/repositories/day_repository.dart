@@ -1,4 +1,5 @@
 // Copyright the BizCath contributors.
+import 'package:drift/drift.dart' show BooleanExpressionOperators;
 import 'package:flutter/foundation.dart';
 
 import '../../domain/models/day_record.dart';
@@ -15,9 +16,16 @@ class DayRepository extends ChangeNotifier {
   final Map<DateTime, DayRecord> _days = {};
   final Map<(DateTime, NoteAuthor), Note> _notes = {};
 
+  // A preview is the debug menu's sample data: held in memory only, standing
+  // in front of the stored data for its dates.
+  final Map<DateTime, DayRecord?> _previewDays = {};
+  final Map<(DateTime, NoteAuthor), Note> _previewNotes = {};
+
   Future<void> load() async {
     _days.clear();
     _notes.clear();
+    _previewDays.clear();
+    _previewNotes.clear();
     for (final row in await _db.select(_db.days).get()) {
       final record = dayFromRow(row);
       _days[record.date] = record;
@@ -33,9 +41,28 @@ class DayRepository extends ChangeNotifier {
     notifyListeners();
   }
 
-  DayRecord? dayFor(DateTime date) => _days[date];
+  DayRecord? dayFor(DateTime date) =>
+      _previewDays.containsKey(date) ? _previewDays[date] : _days[date];
 
-  Note? noteFor(DateTime date, NoteAuthor from) => _notes[(date, from)];
+  /// What is really stored, whatever is being previewed.
+  DayRecord? storedDayFor(DateTime date) => _days[date];
+
+  Note? noteFor(DateTime date, NoteAuthor from) =>
+      _previewDays.containsKey(date)
+      ? _previewNotes[(date, from)]
+      : _notes[(date, from)];
+
+  /// Shows [days] in place of what is stored for those dates. Nothing is
+  /// written, and saving to one of them stays in memory too.
+  void preview(Map<DateTime, DayRecord?> days) {
+    _previewDays
+      ..clear()
+      ..addAll(days);
+    _previewNotes.clear();
+    notifyListeners();
+  }
+
+  void endPreview() => preview(const {});
 
   /// Every recorded day, newest first.
   List<DayRecord> get all =>
@@ -58,7 +85,22 @@ class DayRepository extends ChangeNotifier {
   };
 
   /// Saves a day and, with it, any note written at the same moment.
-  Future<void> save(DayRecord record, {Note? note}) async {
+  /// [removeNoteFrom] deletes that day's note from that character.
+  Future<void> save(
+    DayRecord record, {
+    Note? note,
+    NoteAuthor? removeNoteFrom,
+  }) async {
+    final removed = removeNoteFrom == null
+        ? null
+        : (record.date, removeNoteFrom);
+    if (_previewDays.containsKey(record.date)) {
+      _previewDays[record.date] = record;
+      if (removed != null) _previewNotes.remove(removed);
+      if (note != null) _previewNotes[(note.date, note.from)] = note;
+      notifyListeners();
+      return;
+    }
     await _db.transaction(() async {
       await _db.into(_db.days).insertOnConflictUpdate(rowFromDay(record));
       if (note != null) {
@@ -72,8 +114,17 @@ class DayRepository extends ChangeNotifier {
               ),
             );
       }
+      if (removeNoteFrom != null) {
+        await (_db.delete(_db.notes)..where(
+              (t) =>
+                  t.dayDate.equals(dateKey(record.date)) &
+                  t.author.equals(removeNoteFrom.name),
+            ))
+            .go();
+      }
     });
     _days[record.date] = record;
+    if (removed != null) _notes.remove(removed);
     if (note != null) _notes[(note.date, note.from)] = note;
     notifyListeners();
   }

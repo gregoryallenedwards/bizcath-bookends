@@ -30,8 +30,8 @@ class _EveningScreenState extends State<EveningScreen> {
   }
 
   Future<void> _close() async {
-    await _viewModel.closeDay();
-    if (mounted) context.go(Routes.today);
+    final saved = await _viewModel.closeDay();
+    if (saved && mounted) context.go(Routes.today);
   }
 
   @override

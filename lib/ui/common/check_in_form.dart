@@ -21,7 +21,7 @@ class CheckInForm extends StatelessWidget {
   final Strength? strength;
   final String why;
   final ValueChanged<Feeling?> onFeeling;
-  final ValueChanged<Strength> onStrength;
+  final ValueChanged<Strength?> onStrength;
   final ValueChanged<String> onWhy;
 
   @override
@@ -45,7 +45,18 @@ class CheckInForm extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 16),
-        Text('How strongly? ${strength?.label ?? '(optional)'}'),
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text('How strongly? ${strength?.label ?? '(optional)'}'),
+            if (strength != null)
+              TextButton(
+                onPressed: () => onStrength(null),
+                child: const Text('Clear', semanticsLabel: 'Clear strength'),
+              ),
+          ],
+        ),
         Slider(
           value: position,
           max: 2,

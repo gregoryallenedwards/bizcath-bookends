@@ -45,10 +45,7 @@ List<Widget> beforeMorning(BuildContext context, TodayViewModel viewModel) {
     ),
     _gap,
     if (lastNight != null) ...[Text('Last night you said: $lastNight'), _gap],
-    InfoCard(
-      title: 'Days you showed up: ${viewModel.daysShownUp}',
-      body: 'never resets',
-    ),
+    InfoCard(title: 'Days you showed up: ${viewModel.daysShownUp}'),
   ];
 }
 

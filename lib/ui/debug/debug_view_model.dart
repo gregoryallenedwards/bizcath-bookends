@@ -1,4 +1,6 @@
 // Copyright the BizCath contributors.
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 
 import '../../app/day_clock.dart';
@@ -8,7 +10,6 @@ import '../../data/repositories/day_repository.dart';
 import '../../data/repositories/reminder_repository.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../data/repositories/widget_repository.dart';
-import '../../domain/models/app_settings.dart';
 import '../../domain/models/day_record.dart';
 import '../../domain/models/feeling.dart';
 import '../../domain/models/today_state.dart';
@@ -40,12 +41,16 @@ class DebugViewModel extends ChangeNotifier {
 
   void overrideClock(DateTime moment) => _clock.override(moment);
 
-  void useRealClock() => _clock.clearOverride();
+  /// Back to the real clock and the stored data.
+  void useRealClock() {
+    _days.endPreview();
+    _clock.clearOverride();
+  }
 
   /// Moves the clock and leaves the data alone.
-  void moveToThisEvening() => _moveTo(0, 21, 45);
+  void moveToThisEvening() => _moveTo(0, _settings.current.eveningMinutes);
 
-  void moveToNextMorning() => _moveTo(1, 7, 42);
+  void moveToNextMorning() => _moveTo(1, _settings.current.morningMinutes);
 
   Future<void> fireReminder(ReminderKind kind) => _reminders.fireNow(kind);
 
@@ -53,31 +58,35 @@ class DebugViewModel extends ChangeNotifier {
 
   Future<void> clearAll() => _data.deleteEverything();
 
+  /// Fills only days that have nothing stored.
   Future<void> seedThirtyDays() => seedSampleDays(_days, dayDateOf(now));
 
-  Future<void> resetFirstRun() async {
-    // Defaults have first run not done.
-    await _settings.save(const AppSettings());
-  }
+  /// Shows the first run again. The other settings stay as they are.
+  Future<void> resetFirstRun() =>
+      _settings.save(_settings.current.copyWith(firstRunDone: false));
 
-  /// Sets both the clock and today's sample data so Today shows [state].
-  Future<void> jumpTo(TodayState state) async {
+  /// Moves the clock, and puts sample data in front of today's so that Today
+  /// shows [state]. Nothing stored is read over or changed.
+  void jumpTo(TodayState state) {
     final date = dayDateOf(_clock.systemNow());
-    final (hour, minute) = switch (state) {
-      TodayState.beforeMorning => (7, 42),
-      TodayState.duringDay => (13, 10),
-      TodayState.evening => (21, 45),
-      TodayState.night => (22, 30),
+    final settings = _settings.current;
+    final morning = minutesIntoDay(settings.morningMinutes);
+    final evening = minutesIntoDay(settings.eveningMinutes);
+    final into = switch (state) {
+      TodayState.beforeMorning => morning,
+      TodayState.duringDay => (morning + evening) ~/ 2,
+      TodayState.evening => evening,
+      // An hour into the evening, still on the same day.
+      TodayState.night => math.min(evening + 60, 24 * 60 - 1),
     };
-    DateTime at(int hour, int minute) =>
-        DateTime(date.year, date.month, date.day, hour, minute);
-    _clock.override(at(hour, minute));
+    DateTime at(int minutesIn) =>
+        DateTime(date.year, date.month, date.day, dayStartHour, minutesIn);
 
-    // Yesterday evening, so "Last night you said" can be seen.
     final yesterday = DateTime(date.year, date.month, date.day - 1);
-    if (_days.dayFor(yesterday) == null) {
-      await _days.save(
-        DayRecord(
+    _days.preview({
+      // Yesterday evening, so "Last night you said" can be seen.
+      if (_days.storedDayFor(yesterday) == null)
+        yesterday: DayRecord(
           date: yesterday,
           evening: Evening(
             completedAt: yesterday,
@@ -87,37 +96,37 @@ class DebugViewModel extends ChangeNotifier {
             ),
           ),
         ),
-      );
-    }
-
-    await _days.remove(date);
-    if (state == TodayState.beforeMorning) return;
-    await _days.save(
-      DayRecord(
-        date: date,
-        morning: Morning(
-          completedAt: at(7, 45),
-          checkIn: const CheckIn(feeling: Feeling.hopeful),
-          goal: 'a ten-minute walk',
-          goalSource: GoalSource.suggested,
-          lineId: 'toast-1',
-        ),
-        evening: state != TodayState.night
-            ? null
-            : Evening(
-                completedAt: at(22, 15),
-                checkIn: const CheckIn(feeling: Feeling.tired),
-                outcome: GoalOutcome.partly,
-                goodKind: GoodKind.outside,
+      date: state == TodayState.beforeMorning
+          ? null
+          : DayRecord(
+              date: date,
+              morning: Morning(
+                completedAt: at(morning),
+                checkIn: const CheckIn(feeling: Feeling.hopeful),
+                goal: 'a ten-minute walk',
+                goalSource: GoalSource.suggested,
+                lineId: 'toast-1',
               ),
-      ),
-    );
+              evening: state != TodayState.night
+                  ? null
+                  : Evening(
+                      completedAt: at(into),
+                      checkIn: const CheckIn(feeling: Feeling.tired),
+                      outcome: GoalOutcome.partly,
+                      goodKind: GoodKind.outside,
+                    ),
+            ),
+    });
+    _clock.override(at(into));
   }
 
-  void _moveTo(int daysAhead, int hour, int minute) {
+  void _moveTo(int daysAhead, int minutesAfterMidnight) {
     final date = dayDateOf(now);
     _clock.override(
-      DateTime(date.year, date.month, date.day + daysAhead, hour, minute),
+      momentOn(
+        DateTime(date.year, date.month, date.day + daysAhead),
+        minutesAfterMidnight,
+      ),
     );
   }
 

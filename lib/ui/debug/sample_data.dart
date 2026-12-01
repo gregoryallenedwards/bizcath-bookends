@@ -5,11 +5,13 @@ import '../../domain/models/feeling.dart';
 import '../../domain/models/note.dart';
 
 /// Thirty varied days before [today], for the debug menu. Days outside end
-/// lighter, so "What we've noticed" has something to say.
+/// lighter, so "What we've noticed" has something to say. A day that already
+/// has something stored is left alone.
 Future<void> seedSampleDays(DayRepository days, DateTime today) async {
   const mornings = Feeling.values;
   for (var back = 1; back <= 30; back++) {
     final date = DateTime(today.year, today.month, today.day - back);
+    if (days.storedDayFor(date) != null) continue;
     final outside = back.isEven;
     final goal = back % 3 == 0 ? null : 'a ten-minute walk';
     DateTime at(int hour) =>

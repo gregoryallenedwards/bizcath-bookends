@@ -34,7 +34,7 @@ String cocoaNote({
   }
   return [
     _sentence(first),
-    if (goodThing != null) _sentence('They said $goodThing'),
+    if (goodThing != null) _sentence('Something good today: $goodThing'),
     'Be gentle with them in the morning.',
   ].join(' ');
 }

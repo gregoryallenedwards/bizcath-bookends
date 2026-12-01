@@ -383,6 +383,15 @@ on the phone, and a short report with screenshots of this app only.
 6. Follow the spec: feeling plus strength ("Last night you said: calm · a little"). The PDF wording was illustrative.
 7. Keep targetSdk at Flutter's default (36) for the prototype. We'll set it deliberately when preparing a store build.
 
+## 15. Answers from the M2 review (written 29 November, delivered with this message)
+1. CHANGE. The debug menu never changes stored data except through its explicit "Clear all data". Jumping to a state must not delete or alter the real day. Jump times come from the user's morning reminder and evening times, not fixed hours. Tests with a non-default evening time.
+2. CHANGE. The evening time must be later than the morning reminder time, in first run and Settings, with a gentle message if not. Test.
+3. CHANGE. On C, "Next" with a suggestion showing uses it as the goal; "No goal today" means no goal; "Another" replaces the suggestion. Remove the separate "Use this" chip. Test.
+4. CHANGE. If saving fails, re-enable the button and show "Couldn't save. Try again." If the note for Toast is cleared, delete that day's stored note.
+5. CHANGE. The permission test checks the merged release manifest from the build output.
+6. CHANGE. "Days you showed up" shows only the count (remove "never resets"). The empty card says "No check-in this morning, and that's fine." The strength slider can be cleared; a strength chosen without a feeling is not saved.
+7. Generated code (for example *.g.dart) is exempt from the 400-line rule.
+
 ## 16. Answers after M4 (30 November 2026)
 
 Rule: where this spec and the screens PDF differ, this spec wins.
@@ -420,3 +429,51 @@ Recorded as built
 - About and the open-source licences page show the build number.
 - Notification permission is asked after the first completed morning, or after a later morning if it has never been asked, and at the first focus session (16).
 - Reminders and widgets use the app's own Android code, not flutter_local_notifications, timezone or home_widget.
+
+## 17. Focus-session alarm (owner's decision after build 7)
+1. The end of a focus session uses an exact alarm so "Session done" arrives on time and vibrates. Daily reminders stay windowed (up to 15 minutes late).
+2. Keep as built: USE_EXACT_ALARM from Android 13, SCHEDULE_EXACT_ALARM up to 12L, and a silent fall back to a 10-minute window if ever refused.
+3. No buzz if the app is open on screen when the session ends.
+4. Before any store build, review whether the store allows this permission for this app.
+5. CHANGE. Note templates: "They said <good thing>." becomes "Something good today: <good thing>." in every note.
+6. CHANGE. "What we've noticed": "on days you stayed in" replaces "without time outside". "Without a goal" and "earlier evenings" are fine.
+7. Week titles like "16–22 November"; across a year end "29 December – 4 January".
+8. The screens PDF in the repository is current. Where it and this spec differ, the spec wins.
+
+## 18. Answers to the builder's review of the build (sections 6–11)
+Accepted as built: C has no Skip (No goal today is the skip); first-run times screen has no Skip; H's card layout; the Steady section in day detail (kinds only, never counts); long-press to share a line; Lines opens on Saved; the shorter closing breather in a focus session; J's single breath returning by itself; widgets switching state up to 15 minutes late; "Today"/"Morning" labels and "Talk to Cocoa" on widgets when the privacy switch is off; extra stored fields; "checked source" empty until real quotes exist; the 9.5 interpretations; extra debug buttons, and the debug clock not moving reminders or widgets; every choice listed under "Decided without the spec".
+
+Words: every word you wrote is accepted as a placeholder. All words will be replaced in a later wording pass.
+1. CHANGE. Move every user-facing string (app, notifications, widgets, screen-reader labels; not the debug menu) into Flutter's localisation files (English ARB) and Android string resources, so the wording pass can work from one list. Add docs/WORDS.md listing each string's key, where it appears, and its source: spec, PDF, or builder placeholder.
+
+Screens
+2. CHANGE. Ground shows "n of 5" and Refocus "n of 3"; Back steps back within them. In a running focus session Back asks "Stop the session?" (Stop / Keep going).
+3. CHANGE. J: once the user edits the note for Toast, keep their text even if they change an earlier answer.
+4. CHANGE. Look back: the list under the calendar is "Recent days", always the last 14 days whatever period is shown. Days in the year view can be tapped. "What we've noticed" adds the line "Based on all your days."
+
+Answers in progress
+5. CHANGE. Answers in an unfinished morning or evening are kept as a draft until that moment is completed or its time has passed. Leaving the flow, a reminder tap or a widget tap returns to the draft instead of discarding it.
+6. CHANGE. Each day keeps the text of the line as it was shown that day. Editing or deleting an own line changes only future days.
+
+Focus sessions
+7. CHANGE. A running focus session is stored (start, length, what you're working on). If the app is closed or the phone restarts, reopening shows the time left or the finished state, and the end alarm is set again after a restart. A reminder or widget tap never cancels a running session; Today shows it with "Back to your session".
+
+Reminders and widgets
+8. CHANGE. Widget picker names: "BizCath Bookends" and "BizCath Bookends: Steady" (D9).
+9. CHANGE. Widgets never go stale: the daily refresh always extends their content ahead, whether or not the app is opened.
+10. CHANGE. If notifications are off for the app, Settings shows "Notifications are off for Bookends" with a button to the system setting, and the reminder rows say they won't arrive.
+
+Data and privacy
+11. CHANGE. Deleting anything (one line, a note, Delete everything) must leave no readable copy in the database file: turn on SQLite secure delete and run VACUUM after Delete everything.
+12. CHANGE. Delete everything also cancels every alarm (including the widget refresh until first run is done again), clears the "asked for notifications" flag, and removes any Bookends notification showing.
+13. CHANGE. The exported JSON file is deleted from the cache once sharing finishes, or on the next launch.
+14. CHANGE. Backups: exclude all app data from cloud backup; allow device-to-device transfer to the user's own new phone (dataExtractionRules on Android 12+, matching fullBackupContent below).
+15. CHANGE. A link that fails to open shows "Couldn't open the link."
+16. CHANGE. Add a migration test from a real build-5-shape database file with made-up data.
+
+Accessibility and tests
+17. CHANGE. No label may be cut off at 200% text on any screen: let labels wrap. Check contrast on every screen, day and evening themes.
+18. CHANGE. Use TalkBack on the emulator to complete a first run, a morning, an evening and a Breathe session; fix what blocks it and report what you found.
+19. CHANGE. Add tests for reduced motion (both the system and the app setting) and the evening dark theme. Where Kotlin scheduling logic can be separated from Android calls, unit-test it. Add docs/DEVICE_CHECKS.md: a short manual checklist (restart, time zone, notifications refused, widgets with the privacy switch on and off, focus session with the app closed, vibration, TalkBack) to run on a phone before handing over a build.
+20. Dependencies: update the 13 packages within their current major versions in their own pull request.
+21. Release signing stays as it is until a store build.

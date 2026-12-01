@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
 import '../../domain/models/app_settings.dart';
+import '../common/messages.dart';
 import 'delete_dialogs.dart';
 import 'settings_view_model.dart';
 
@@ -52,6 +53,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  Future<void> _setTimes({int? morning, int? evening}) async {
+    final accepted = await _viewModel.setTimes(
+      morningMinutes: morning,
+      eveningMinutes: evening,
+    );
+    if (accepted || !mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text(timesOrderMessage)));
+  }
+
   Future<void> _delete() async {
     if (await confirmDeleteEverything(context)) {
       // The router goes to the first run by itself.
@@ -74,14 +85,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 'Morning reminder',
                 settings.morningMinutes,
                 settings.morningReminderOn,
-                (m) => change(settings.copyWith(morningMinutes: m)),
+                (m) => _setTimes(morning: m),
                 (on) => change(settings.copyWith(morningReminderOn: on)),
               ),
               _time(
                 'Evening time and reminder',
                 settings.eveningMinutes,
                 settings.eveningReminderOn,
-                (m) => change(settings.copyWith(eveningMinutes: m)),
+                (m) => _setTimes(evening: m),
                 (on) => change(settings.copyWith(eveningReminderOn: on)),
               ),
               SwitchListTile(

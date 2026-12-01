@@ -46,13 +46,15 @@ class LookBackViewModel extends ChangeNotifier {
     LookBackPeriod.year => '${first.year}',
   };
 
-  /// Short enough to sit between the two buttons: "16–22 November".
+  /// "16–22 November", or "29 December – 4 January" across a year end.
   String get _weekTitle {
     final last = DateTime(first.year, first.month, first.day + 6);
     final from = first.month == last.month
         ? '${first.day}–'
         : '${first.day} ${monthName(first.month)} – ';
-    final year = last.year == today.year ? '' : ' ${last.year}';
+    final year = last.year == today.year || first.year != last.year
+        ? ''
+        : ' ${last.year}';
     return '$from${last.day} ${monthName(last.month)}$year';
   }
 
