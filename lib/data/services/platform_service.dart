@@ -39,6 +39,14 @@ class PlatformService {
   Future<void> requestNotifications() =>
       _channel.invokeMethod('requestNotifications');
 
+  Future<bool> notificationsOn() async =>
+      await _channel.invokeMethod<bool>('notificationsOn') ?? true;
+
+  Future<void> openNotificationSettings() =>
+      _channel.invokeMethod('openNotificationSettings');
+
+  Future<void> reset() => _channel.invokeMethod('reset');
+
   Future<void> fireReminder(String kind) =>
       _channel.invokeMethod('fireReminder', kind);
 
@@ -52,8 +60,8 @@ class PlatformService {
 
   Future<void> hideFocus() => _channel.invokeMethod('hideFocus');
 
-  Future<void> publishWidgets(String entries) =>
-      _channel.invokeMethod('publishWidgets', entries);
+  Future<void> publishWidgets(String plan) =>
+      _channel.invokeMethod('publishWidgets', plan);
 
   Future<void> refreshWidgets() => _channel.invokeMethod('refreshWidgets');
 }

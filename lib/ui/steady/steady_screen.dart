@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
 import '../../domain/models/steady.dart';
+import '../common/open_link.dart';
 import 'steady_view_model.dart';
 
 class SteadyScreen extends StatefulWidget {
@@ -79,7 +80,7 @@ class _SteadyScreenState extends State<SteadyScreen> {
               Text(_viewModel.suggestionText),
               const SizedBox(height: 24),
               TextButton(
-                onPressed: _viewModel.openHelpline,
+                onPressed: () => reportLink(context, _viewModel.openHelpline()),
                 child: Text(strings.needHelp),
               ),
             ],

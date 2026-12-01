@@ -15,5 +15,12 @@ class DeviceRepository {
 
   Future<void> keepScreenOn(bool on) => _screen.keepOn(on);
 
-  Future<bool> openLink(Uri address) => _links.open(address);
+  /// False if nothing could open it.
+  Future<bool> openLink(Uri address) async {
+    try {
+      return await _links.open(address);
+    } on Exception {
+      return false;
+    }
+  }
 }

@@ -4,10 +4,10 @@
 <resources>
     <!-- spec | Launcher name -->
     <string name="app_name">BizCath Bookends</string>
-    <!-- builder placeholder | Widget picker -->
-    <string name="widget_main_name">Bookends: Toast and Cocoa</string>
-    <!-- builder placeholder | Widget picker -->
-    <string name="widget_steady_name">Bookends: Steady</string>
+    <!-- spec | Widget picker -->
+    <string name="widget_main_name">BizCath Bookends</string>
+    <!-- spec | Widget picker -->
+    <string name="widget_steady_name">BizCath Bookends: Steady</string>
     <!-- spec | Morning notification -->
     <string name="reminder_morning">Toast is up. How are you this morning?</string>
     <!-- spec | Evening notification -->

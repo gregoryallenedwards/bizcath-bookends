@@ -18,10 +18,15 @@ class ExportService {
     return file.path;
   }
 
+  /// Removes the file written here, once it has been shared.
+  Future<void> deleteWritten() => _delete(['export']);
+
   /// Removes exported copies, including the ones the share sheet made.
-  Future<void> clear() async {
+  Future<void> clear() => _delete(['export', 'share_plus']);
+
+  Future<void> _delete(List<String> folders) async {
     final cache = await _cache();
-    for (final name in ['export', 'share_plus']) {
+    for (final name in folders) {
       final folder = Directory('${cache.path}/$name');
       if (await folder.exists()) await folder.delete(recursive: true);
     }

@@ -51,6 +51,42 @@ List<WidgetEntry> widgetTimeline({
   ];
 }
 
+/// The whole plan for the main widget. Before the first run there is nothing
+/// to change to, so nothing is ever woken for.
+WidgetPlan widgetPlan({
+  required DateTime now,
+  required bool firstRunDone,
+  required int eveningMinutes,
+  required DayRecord? Function(DateTime date) dayFor,
+  required Line? Function(Morning? morning) lineFor,
+  bool showFeelingAndGoal = false,
+  int days = 14,
+}) {
+  WidgetEntry nothingDone(DateTime moment) =>
+      _entry(moment, eveningMinutes, null, lineFor, showFeelingAndGoal);
+  final today = dayDateOf(now);
+  if (!firstRunDone) {
+    return WidgetPlan(
+      entries: [nothingDone(momentOn(today, dayStartHour * 60))],
+    );
+  }
+  final after = DateTime(today.year, today.month, today.day + days);
+  return WidgetPlan(
+    entries: widgetTimeline(
+      now: now,
+      eveningMinutes: eveningMinutes,
+      dayFor: dayFor,
+      lineFor: lineFor,
+      showFeelingAndGoal: showFeelingAndGoal,
+      days: days,
+    ),
+    coveredUntil: momentOn(after, dayStartHour * 60),
+    eveningMinutes: eveningMinutes,
+    laterMorning: nothingDone(momentOn(after, dayStartHour * 60)),
+    laterEvening: nothingDone(momentOn(after, eveningMinutes)),
+  );
+}
+
 WidgetEntry _entry(
   DateTime moment,
   int eveningMinutes,

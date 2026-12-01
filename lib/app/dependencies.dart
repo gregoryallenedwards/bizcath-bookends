@@ -64,6 +64,7 @@ class Dependencies {
       focus: focus,
       export: exportService ?? ExportService(),
       share: share,
+      reminders: reminders,
     );
   }
 
@@ -84,7 +85,11 @@ class Dependencies {
   /// For tests that need to break or inspect the storage.
   AppDatabase get database => _database;
 
-  Future<void> load() => data.loadAll();
+  /// At the start of the app.
+  Future<void> load() async {
+    await data.clearExports();
+    await data.loadAll();
+  }
 
   Future<void> close() async {
     focus.dispose();

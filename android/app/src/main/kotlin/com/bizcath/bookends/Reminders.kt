@@ -5,10 +5,6 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
-import java.util.Locale
 
 /** The two daily reminders. There are no others. */
 object Reminders {
@@ -62,36 +58,19 @@ object Reminders {
             return
         }
         val dueAt = prefs.getLong(AT + kind.name, 0)
-        val late = System.currentTimeMillis() - dueAt
+        val now = System.currentTimeMillis()
         if (keepDue &&
             prefs.getInt(MINUTES + kind.name, -1) == minutes &&
-            late >= 0 && late < Alarms.WINDOW
+            Schedule.stillComing(now, dueAt, Alarms.WINDOW)
         ) {
             return
         }
-        val next = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, minutes / 60)
-            set(Calendar.MINUTE, minutes % 60)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-            if (timeInMillis <= System.currentTimeMillis()) {
-                add(Calendar.DAY_OF_MONTH, 1)
-            }
-        }
+        val next = Schedule.nextTime(now, minutes)
         prefs.edit()
-            .putLong(AT + kind.name, next.timeInMillis)
+            .putLong(AT + kind.name, next)
             .putInt(MINUTES + kind.name, minutes)
             .apply()
-        Alarms.set(context, next.timeInMillis, intent)
-    }
-
-    /** The day a moment in time belongs to: days start at 04:00. */
-    private fun dayOf(millis: Long): String {
-        val time = Calendar.getInstance().apply {
-            timeInMillis = millis
-            if (get(Calendar.HOUR_OF_DAY) < 4) add(Calendar.DAY_OF_MONTH, -1)
-        }
-        return SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date(time.timeInMillis))
+        Alarms.set(context, next, intent)
     }
 
     /** True if [action] was a reminder falling due. */
@@ -99,9 +78,16 @@ object Reminders {
         if (!action.startsWith(ACTION)) return false
         val kind = Kind.valueOf(action.removePrefix(ACTION))
         val done = Alarms.prefs(context).getString(DONE + kind.name, null)
-        if (done != dayOf(System.currentTimeMillis())) show(context, kind.name)
+        if (done != Schedule.dayOf(System.currentTimeMillis())) show(context, kind.name)
         schedule(context, kind, keepDue = false)
         return true
+    }
+
+    /** Cancels both reminders. */
+    fun cancel(context: Context) {
+        for (kind in Kind.entries) {
+            Alarms.cancel(context, Alarms.broadcast(context, ACTION + kind.name))
+        }
     }
 
     fun show(context: Context, name: String) {

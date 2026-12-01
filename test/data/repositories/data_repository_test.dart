@@ -47,9 +47,9 @@ void main() {
   test('exports everything as one readable JSON file', () async {
     final (app, _) = await filled();
     await app.deps.data.shareExport(date);
-    final json = jsonDecode(
-      File(app.share.files.single).readAsStringSync(),
-    ) as Map<String, dynamic>;
+    final json = jsonDecode(app.share.contents.single) as Map<String, dynamic>;
+    // Gone from the cache once shared.
+    expect(File(app.share.files.single).existsSync(), isFalse);
     expect(json['days'][0]['date'], '2026-11-26');
     expect(json['days'][0]['evening']['feeling'], 'not sure');
     expect(json['notes'][0]['text'], 'Hello.');
@@ -68,6 +68,14 @@ void main() {
     expect(app.deps.days.notes, isEmpty);
     expect(app.deps.lines.all, hasLength(21));
     expect(app.deps.steady.all, isEmpty);
+    expect(cache.listSync(), isEmpty);
+    expect(app.platform.resets, 1);
+  });
+
+  test('copies the share sheet kept are removed at the next start', () async {
+    final (app, cache) = await filled();
+    File('${cache.path}/share_plus/copy.json').createSync(recursive: true);
+    await app.deps.load();
     expect(cache.listSync(), isEmpty);
   });
 }

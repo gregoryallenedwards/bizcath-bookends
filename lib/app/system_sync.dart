@@ -32,8 +32,9 @@ class SystemSync {
       eveningDoneOn: today?.eveningDone ?? false ? date : null,
     );
     await _deps.widgets.publish(
-      widgetTimeline(
+      widgetPlan(
         now: now,
+        firstRunDone: _deps.settings.current.firstRunDone,
         showFeelingAndGoal: _deps.settings.current.widgetFeelingAndGoal,
         eveningMinutes: _deps.settings.current.eveningMinutes,
         dayFor: _deps.days.storedDayFor,

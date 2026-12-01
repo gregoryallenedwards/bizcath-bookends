@@ -285,6 +285,7 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | `suggestedFirst` | Screen F suggestion | spec | {kind} is suggested first. |
 | `feelingSuggested` | Screen F suggestion with a morning feeling | PDF | Feeling {feeling} this morning? {suggestion} |
 | `needHelp` | Screen F link | spec | Need more help? Talk to someone now |
+| `linkFailed` | A link that could not be opened | spec | Couldn't open the link. |
 | `groundPrompt1` | Ground, 1 | builder placeholder | Notice five things you can see. |
 | `groundPrompt2` | Ground, 2 | builder placeholder | Notice four things you can feel. |
 | `groundPrompt3` | Ground, 3 | builder placeholder | Notice three things you can hear. |
@@ -392,6 +393,9 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 |---|---|---|---|
 | `morningReminder` | Settings row | spec | Morning reminder |
 | `eveningReminder` | Settings row | spec | Evening time and reminder |
+| `notificationsOff` | Settings, when notifications are off for the app | spec | Notifications are off for Bookends |
+| `openNotificationSettings` | Button to the system setting | builder placeholder | Open settings |
+| `reminderWontArrive` | Under each reminder time when notifications are off | builder placeholder | {time} · won't arrive |
 | `switchOn` | Screen reader: a reminder's switch | builder placeholder | {label} on |
 | `widgetPrivacy` | Settings switch | spec | Show feeling and goal on widgets |
 | `haptics` | Settings switch | spec | Haptics |
@@ -445,8 +449,8 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | Key | Where | Source | English |
 |---|---|---|---|
 | `app_name` | Launcher name | spec | BizCath Bookends |
-| `widget_main_name` | Widget picker | builder placeholder | Bookends: Toast and Cocoa |
-| `widget_steady_name` | Widget picker | builder placeholder | Bookends: Steady |
+| `widget_main_name` | Widget picker | spec | BizCath Bookends |
+| `widget_steady_name` | Widget picker | spec | BizCath Bookends: Steady |
 | `reminder_morning` | Morning notification | spec | Toast is up. How are you this morning? |
 | `reminder_evening` | Evening notification | spec | Cocoa's here when you're ready. |
 | `channel_reminders` | Notification channel in system settings | builder placeholder | Morning and evening reminders |

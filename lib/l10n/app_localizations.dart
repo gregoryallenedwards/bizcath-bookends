@@ -1427,6 +1427,12 @@ abstract class AppLocalizations {
   /// **'Need more help? Talk to someone now'**
   String get needHelp;
 
+  /// A link that could not be opened
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link.'**
+  String get linkFailed;
+
   /// Ground, 1
   ///
   /// In en, this message translates to:
@@ -1983,6 +1989,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Evening time and reminder'**
   String get eveningReminder;
+
+  /// Settings, when notifications are off for the app
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Bookends'**
+  String get notificationsOff;
+
+  /// Button to the system setting
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openNotificationSettings;
+
+  /// Under each reminder time when notifications are off
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · won\'t arrive'**
+  String reminderWontArrive(Object time);
 
   /// Screen reader: a reminder's switch
   ///

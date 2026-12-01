@@ -14,6 +14,7 @@ void main() {
       settings: app.deps.settings,
       data: app.deps.data,
       device: app.deps.device,
+      reminders: app.deps.reminders,
     );
     addTearDown(viewModel.dispose);
     expect(viewModel.hideable, isNot(contains(Feeling.notSure)));
@@ -31,6 +32,7 @@ void main() {
       settings: app.deps.settings,
       data: app.deps.data,
       device: app.deps.device,
+      reminders: app.deps.reminders,
     );
     addTearDown(viewModel.dispose);
     expect(await viewModel.setTimes(eveningMinutes: 7 * 60), isFalse);
@@ -39,5 +41,26 @@ void main() {
     expect(viewModel.settings.eveningMinutes, 21 * 60 + 30);
     expect(await viewModel.setTimes(eveningMinutes: 19 * 60), isTrue);
     expect(viewModel.settings.eveningMinutes, 19 * 60);
+  });
+
+  test('knows when the phone has notifications off', () async {
+    final app = await TestApp.loaded();
+    addTearDown(app.deps.close);
+    app.platform.notifications = false;
+    final viewModel = SettingsViewModel(
+      clock: app.deps.clock,
+      settings: app.deps.settings,
+      data: app.deps.data,
+      device: app.deps.device,
+      reminders: app.deps.reminders,
+    );
+    addTearDown(viewModel.dispose);
+    await pumpEventQueue();
+    expect(viewModel.notificationsOff, isTrue);
+    await viewModel.openNotificationSettings();
+    expect(app.platform.settingsOpened, 1);
+    app.platform.notifications = true;
+    await viewModel.checkNotifications();
+    expect(viewModel.notificationsOff, isFalse);
   });
 }

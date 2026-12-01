@@ -36,4 +36,14 @@ class ReminderRepository {
   Future<void> requestPermission() => _platform.requestNotifications();
 
   Future<void> fireNow(ReminderKind kind) => _platform.fireReminder(kind.name);
+
+  /// False if the user has switched the app's notifications off.
+  Future<bool> notificationsOn() => _platform.notificationsOn();
+
+  Future<void> openNotificationSettings() =>
+      _platform.openNotificationSettings();
+
+  /// Cancels every alarm and notification, and forgets that permission was
+  /// ever asked for.
+  Future<void> reset() => _platform.reset();
 }

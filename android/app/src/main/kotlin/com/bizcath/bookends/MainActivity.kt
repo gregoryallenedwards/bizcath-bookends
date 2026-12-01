@@ -2,10 +2,12 @@
 package com.bizcath.bookends
 
 import android.Manifest
+import android.app.NotificationManager
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -99,6 +101,15 @@ class MainActivity : FlutterActivity() {
             )
             "requestNotifications" -> requestNotifications()
             "fireReminder" -> Reminders.show(this, call.arguments as String)
+            "notificationsOn" -> {
+                result.success(notifications().areNotificationsEnabled())
+                return
+            }
+            "openNotificationSettings" -> startActivity(
+                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE, packageName),
+            )
+            "reset" -> reset()
             "showFocus" -> showFocus(
                 call.argument<Number>("millisLeft")!!.toLong(),
                 call.argument<Boolean>("paused") == true,
@@ -130,6 +141,23 @@ class MainActivity : FlutterActivity() {
     private fun forgetFocus() {
         focusHeld = null
         focusEndsAt = null
+    }
+
+    private fun notifications() =
+        getSystemService(NotificationManager::class.java)
+
+    /**
+     * Leaves nothing set or showing, and forgets what was kept here: for
+     * "Delete everything".
+     */
+    private fun reset() {
+        Reminders.cancel(this)
+        forgetFocus()
+        FocusNotification.hide(this)
+        Widgets.cancel(this)
+        notifications().cancelAll()
+        Alarms.prefs(this).edit().clear().apply()
+        Widgets.refresh(this)
     }
 
     private fun requestNotifications() {

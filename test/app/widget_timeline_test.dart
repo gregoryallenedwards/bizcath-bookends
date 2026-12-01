@@ -26,7 +26,7 @@ void main() {
     showFeelingAndGoal: showFeelingAndGoal,
     eveningMinutes: 21 * 60 + 30,
     dayFor: (d) => d == date ? today : null,
-    lineFor: (id) => id == null ? null : placeholderLines.first,
+    lineFor: (m) => m?.lineId == null ? null : placeholderLines.first,
   );
 
   test('changes at the evening time and each new day', () {
@@ -97,5 +97,27 @@ void main() {
       '/steady/ground?minutes=3',
     );
     expect(route('/debug', TodayState.duringDay), '/today');
+  });
+
+  test('says what later days say, and nothing before the first run', () {
+    WidgetPlan plan({required bool done}) => widgetPlan(
+      now: DateTime(2026, 11, 26, 8),
+      firstRunDone: done,
+      eveningMinutes: 21 * 60 + 30,
+      dayFor: (_) => null,
+      lineFor: (_) => null,
+    );
+    final ready = plan(done: true);
+    expect(ready.coveredUntil, DateTime(2026, 12, 10, 4));
+    expect(ready.laterMorning!.route, '/morning');
+    expect(ready.laterEvening!.route, '/evening');
+    expect(ready.entries.last.from.isBefore(ready.coveredUntil!), isTrue);
+    final before = plan(done: false);
+    expect(before.entries.single.title, 'Tap to start');
+    expect(
+      before.entries.single.from.isBefore(DateTime(2026, 11, 26, 8)),
+      true,
+    );
+    expect(before.coveredUntil, isNull);
   });
 }

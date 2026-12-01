@@ -5,6 +5,7 @@ import '../../app/day_clock.dart';
 import '../../data/repositories/clock_repository.dart';
 import '../../data/repositories/data_repository.dart';
 import '../../data/repositories/device_repository.dart';
+import '../../data/repositories/reminder_repository.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../domain/models/app_settings.dart';
 import '../../domain/models/feeling.dart';
@@ -17,9 +18,29 @@ class SettingsViewModel extends ChangeNotifier {
     required this._settings,
     required this._data,
     required this._device,
+    required this._reminders,
   }) {
     _settings.addListener(notifyListeners);
+    checkNotifications();
   }
+
+  final ReminderRepository _reminders;
+  bool _notificationsOff = false;
+  bool _disposed = false;
+
+  /// The reminders cannot arrive.
+  bool get notificationsOff => _notificationsOff;
+
+  /// Also called when the app returns, as from the system's settings.
+  Future<void> checkNotifications() async {
+    final off = !await _reminders.notificationsOn();
+    if (_disposed || off == _notificationsOff) return;
+    _notificationsOff = off;
+    notifyListeners();
+  }
+
+  Future<void> openNotificationSettings() =>
+      _reminders.openNotificationSettings();
 
   final ClockRepository _clock;
   final SettingsRepository _settings;
@@ -67,6 +88,7 @@ class SettingsViewModel extends ChangeNotifier {
 
   @override
   void dispose() {
+    _disposed = true;
     _settings.removeListener(notifyListeners);
     super.dispose();
   }

@@ -9,6 +9,7 @@ import 'export_json.dart';
 import 'focus_repository.dart';
 import 'line_repository.dart';
 import 'progress_repository.dart';
+import 'reminder_repository.dart';
 import 'settings_repository.dart';
 import 'steady_repository.dart';
 
@@ -23,6 +24,7 @@ class DataRepository {
     required this._progress,
     required this._focus,
     required this._export,
+    required this._reminders,
     required this._share,
   });
 
@@ -34,6 +36,7 @@ class DataRepository {
   final ProgressRepository _progress;
   final FocusRepository _focus;
   final ExportService _export;
+  final ReminderRepository _reminders;
   final ShareService _share;
 
   Future<void> loadAll() async {
@@ -57,14 +60,26 @@ class DataRepository {
     ),
   );
 
-  /// Hands one JSON file to the system share sheet.
+  /// Hands one JSON file to the system share sheet, and removes it when the
+  /// sharing is over.
   Future<void> shareExport(DateTime at) async {
     final path = await _export.write('bookends-export.json', exportJson(at));
-    await _share.shareFile(path, 'application/json');
+    try {
+      await _share.shareFile(path, 'application/json');
+    } finally {
+      await _export.deleteWritten();
+    }
   }
 
+  /// Copies the share sheet kept, or left when the app was closed mid-share.
+  Future<void> clearExports() => _export.clear();
+
+  /// Leaves no data, no alarms, no notifications and nothing readable in the
+  /// database file.
   Future<void> deleteEverything() async {
+    await _reminders.reset();
     await _db.wipe();
+    await _db.compact();
     await _export.clear();
     await loadAll();
   }

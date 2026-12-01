@@ -748,6 +748,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get needHelp => 'Need more help? Talk to someone now';
 
   @override
+  String get linkFailed => 'Couldn\'t open the link.';
+
+  @override
   String get groundPrompt1 => 'Notice five things you can see.';
 
   @override
@@ -1053,6 +1056,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eveningReminder => 'Evening time and reminder';
+
+  @override
+  String get notificationsOff => 'Notifications are off for Bookends';
+
+  @override
+  String get openNotificationSettings => 'Open settings';
+
+  @override
+  String reminderWontArrive(Object time) {
+    return '$time · won\'t arrive';
+  }
 
   @override
   String switchOn(Object label) {

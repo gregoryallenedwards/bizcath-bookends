@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
+import '../common/open_link.dart';
 import 'about_view_model.dart';
 
 class AboutScreen extends StatefulWidget {
@@ -29,7 +30,7 @@ class _AboutScreenState extends State<AboutScreen> {
     title: Text(title),
     subtitle: Text('${address.host}${address.path}'),
     trailing: const Icon(Icons.open_in_new),
-    onTap: () => _viewModel.open(address),
+    onTap: () => reportLink(context, _viewModel.open(address)),
   );
 
   @override

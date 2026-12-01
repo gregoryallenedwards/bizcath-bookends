@@ -111,6 +111,12 @@ class AppDatabase extends _$AppDatabase {
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
+    beforeOpen: (details) async {
+      // Whatever is deleted is overwritten, not just marked as free.
+      await customStatement('PRAGMA secure_delete = ON');
+      // Clears out what earlier builds deleted and left in the file.
+      if (details.hadUpgrade) await compact();
+    },
     onUpgrade: (migrator, from, to) async {
       if (from < 2) {
         await migrator.addColumn(settingsRows, settingsRows.backgroundSound);
@@ -132,6 +138,13 @@ class AppDatabase extends _$AppDatabase {
       }
     },
   );
+
+  /// Rewrites the file so that nothing deleted remains in it. Must not run
+  /// inside a transaction.
+  Future<void> compact() async {
+    await customStatement('VACUUM');
+    await customStatement('PRAGMA wal_checkpoint(TRUNCATE)');
+  }
 
   Future<void> wipe() => transaction(() async {
     for (final table in allTables) {

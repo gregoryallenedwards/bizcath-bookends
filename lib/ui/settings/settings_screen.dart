@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/routes.dart';
 import '../../domain/models/app_settings.dart';
 import '../common/date_labels.dart';
+import '../common/open_link.dart';
 import 'delete_dialogs.dart';
 import 'settings_view_model.dart';
 
@@ -23,8 +24,17 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen> {
   late final SettingsViewModel _viewModel = widget.createViewModel();
 
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _viewModel.checkNotifications);
+  }
+
   @override
   void dispose() {
+    _lifecycle.dispose();
     _viewModel.dispose();
     super.dispose();
   }
@@ -39,7 +49,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final text = minutesLabel(minutes);
     return ListTile(
       title: Text(label),
-      subtitle: Text(text),
+      subtitle: Text(
+        _viewModel.notificationsOff ? strings.reminderWontArrive(text) : text,
+      ),
       onTap: () async {
         final picked = await showTimePicker(
           context: context,
@@ -82,6 +94,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
           void change(AppSettings changed) => _viewModel.change(changed);
           return ListView(
             children: [
+              if (_viewModel.notificationsOff)
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(strings.notificationsOff),
+                      const SizedBox(height: 8),
+                      OutlinedButton(
+                        onPressed: _viewModel.openNotificationSettings,
+                        child: Text(strings.openNotificationSettings),
+                      ),
+                    ],
+                  ),
+                ),
               _time(
                 strings.morningReminder,
                 settings.morningMinutes,
@@ -154,7 +181,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ListTile(
                 title: Text(strings.helpNow),
                 subtitle: Text(strings.helpNowHint),
-                onTap: _viewModel.openHelpline,
+                onTap: () => reportLink(context, _viewModel.openHelpline()),
               ),
               ListTile(
                 title: Text(strings.aboutAppRow),

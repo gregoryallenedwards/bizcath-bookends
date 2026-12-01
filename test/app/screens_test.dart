@@ -158,6 +158,25 @@ void main() {
     await tap(tester, 'Saved');
 
     await tap(tester, 'Settings');
+    // With notifications off, Settings says so; a failed link says so.
+    app.platform.notifications = false;
+    tester.binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('Notifications are off for Bookends'), findsOneWidget);
+    expect(find.textContaining("won't arrive"), findsWidgets);
+    await tap(tester, 'Open settings');
+    expect(app.platform.settingsOpened, 1);
+    app.links.works = false;
+    await tap(tester, 'Help now');
+    expect(find.text("Couldn't open the link."), findsOneWidget);
+    app.links
+      ..works = true
+      ..opened.clear();
+    // Let the message go.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pump(const Duration(seconds: 1));
     await tap(tester, 'Show feeling and goal on widgets');
     expect(app.deps.settings.current.widgetFeelingAndGoal, isTrue);
     await tap(tester, 'Feelings');

@@ -22,8 +22,14 @@ class FakeShareService implements ShareService {
   @override
   Future<void> shareText(String text) async => shared.add(text);
 
+  /// What each shared file held while it was being shared.
+  final List<String> contents = [];
+
   @override
-  Future<void> shareFile(String path, String mimeType) async => files.add(path);
+  Future<void> shareFile(String path, String mimeType) async {
+    files.add(path);
+    contents.add(File(path).readAsStringSync());
+  }
 }
 
 class FakeHapticService implements HapticService {
@@ -42,11 +48,12 @@ class FakeScreenService implements ScreenService {
 
 class FakeLinkService implements LinkService {
   final List<Uri> opened = [];
+  bool works = true;
 
   @override
   Future<bool> open(Uri address) async {
     opened.add(address);
-    return true;
+    return works;
   }
 }
 
@@ -64,6 +71,10 @@ class FakePlatformService implements PlatformService {
   /// Null when no focus notification is showing.
   (Duration, bool)? focus;
   List<Map<String, dynamic>> widgets = [];
+  Map<String, dynamic> widgetPlan = {};
+  bool notifications = true;
+  int resets = 0;
+  int settingsOpened = 0;
   int refreshes = 0;
 
   @override
@@ -107,8 +118,22 @@ class FakePlatformService implements PlatformService {
   Future<void> hideFocus() async => focus = null;
 
   @override
-  Future<void> publishWidgets(String entries) async =>
-      widgets = (jsonDecode(entries) as List).cast<Map<String, dynamic>>();
+  Future<bool> notificationsOn() async => notifications;
+
+  @override
+  Future<void> openNotificationSettings() async => settingsOpened++;
+
+  @override
+  Future<void> reset() async {
+    resets++;
+    focus = null;
+  }
+
+  @override
+  Future<void> publishWidgets(String plan) async {
+    widgetPlan = jsonDecode(plan) as Map<String, dynamic>;
+    widgets = (widgetPlan['entries'] as List).cast<Map<String, dynamic>>();
+  }
 
   @override
   Future<void> refreshWidgets() async => refreshes++;

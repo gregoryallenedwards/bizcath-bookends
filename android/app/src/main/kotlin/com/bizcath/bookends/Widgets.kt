@@ -7,11 +7,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.view.View
 import android.widget.RemoteViews
-import org.json.JSONArray
 import org.json.JSONObject
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 /**
  * The widgets only display. Dart works out what the main widget says and from
@@ -21,10 +17,8 @@ object Widgets {
     const val ACTION_REFRESH = "com.bizcath.bookends.WIDGETS"
     private const val KEY = "widgets"
 
-    private fun clock() = SimpleDateFormat("yyyy-MM-dd'T'HH:mm", Locale.US)
-
-    fun publish(context: Context, entries: String) {
-        Alarms.prefs(context).edit().putString(KEY, entries).apply()
+    fun publish(context: Context, plan: String) {
+        Alarms.prefs(context).edit().putString(KEY, plan).apply()
         refresh(context)
     }
 
@@ -43,24 +37,74 @@ object Widgets {
         scheduleNext(context)
     }
 
-    private fun entries(context: Context): List<JSONObject> {
-        val text = Alarms.prefs(context).getString(KEY, null) ?: return emptyList()
-        val array = JSONArray(text)
+    /** Cancels the wake for the next change. */
+    fun cancel(context: Context) {
+        Alarms.cancel(context, Alarms.broadcast(context, ACTION_REFRESH))
+    }
+
+    /** What the app last sent, or null: none yet, or an older build's list. */
+    private fun plan(context: Context): JSONObject? {
+        val text = Alarms.prefs(context).getString(KEY, null) ?: return null
+        return runCatching { JSONObject(text) }.getOrNull()
+    }
+
+    private fun entries(plan: JSONObject?): List<JSONObject> {
+        val array = plan?.optJSONArray("entries") ?: return emptyList()
         return List(array.length()) { array.getJSONObject(it) }
     }
 
-    /** Wakes when the next entry starts, such as at the evening time. */
+    private fun text(plan: JSONObject?, key: String): String? =
+        if (plan == null || plan.isNull(key)) null else plan.getString(key)
+
+    private fun evening(plan: JSONObject?): Int? =
+        if (plan == null || plan.isNull("eveningMinutes")) {
+            null
+        } else {
+            plan.getInt("eveningMinutes")
+        }
+
+    /**
+     * Wakes when the widget next changes, such as at the evening time. Each wake
+     * sets the next, so the widget keeps turning over whether or not the app is
+     * opened.
+     */
     private fun scheduleNext(context: Context) {
-        val now = clock().format(Date())
-        val next = entries(context).firstOrNull { it.getString("from") > now }
-            ?: return
-        val at = clock().parse(next.getString("from")) ?: return
-        Alarms.set(context, at.time, Alarms.broadcast(context, ACTION_REFRESH))
+        val plan = plan(context)
+        val next = Schedule.nextChange(
+            System.currentTimeMillis(),
+            entries(plan).map { it.getString("from") },
+            text(plan, "coveredUntil"),
+            evening(plan),
+        )
+        if (next == null) {
+            cancel(context)
+        } else {
+            Alarms.set(context, next, Alarms.broadcast(context, ACTION_REFRESH))
+        }
+    }
+
+    /** The entry for this moment: a dated one, or past those, the usual one. */
+    private fun entryNow(context: Context): JSONObject? {
+        val plan = plan(context) ?: return null
+        val now = Schedule.stamp(System.currentTimeMillis())
+        val until = text(plan, "coveredUntil")
+        val evening = evening(plan)
+        if (until != null && evening != null && now >= until) {
+            val kind = if (Schedule.isEvening(now, evening)) {
+                "laterEvening"
+            } else {
+                "laterMorning"
+            }
+            return plan.optJSONObject(kind)
+        }
+        val dated = entries(plan)
+        return dated.getOrNull(
+            Schedule.current(dated.map { it.getString("from") }, now),
+        )
     }
 
     fun mainViews(context: Context): RemoteViews {
-        val now = clock().format(Date())
-        val entry = entries(context).lastOrNull { it.getString("from") <= now }
+        val entry = entryNow(context)
         fun text(key: String, fallback: String = "") =
             entry?.optString(key, fallback) ?: fallback
 

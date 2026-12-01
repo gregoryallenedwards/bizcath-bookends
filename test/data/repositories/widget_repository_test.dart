@@ -8,14 +8,18 @@ void main() {
   test('publishes entries with local times and passes on routes', () async {
     final app = await TestApp.loaded();
     addTearDown(app.deps.close);
-    await app.deps.widgets.publish([
-      WidgetEntry(
-        from: DateTime(2026, 11, 26, 21, 30),
-        cocoa: true,
-        title: 'How are you now?',
-        route: '/evening',
+    await app.deps.widgets.publish(
+      WidgetPlan(
+        entries: [
+          WidgetEntry(
+            from: DateTime(2026, 11, 26, 21, 30),
+            cocoa: true,
+            title: 'How are you now?',
+            route: '/evening',
+          ),
+        ],
       ),
-    ]);
+    );
     expect(app.platform.widgets.single['from'], '2026-11-26T21:30');
     expect(app.platform.widgets.single['who'], 'cocoa');
 
