@@ -54,21 +54,22 @@ void main() {
   ) async {
     final handle = tester.ensureSemantics();
     final app = await start(tester);
-    expect(
-      find.bySemanticsLabel(RegExp('Toast, the morning character')),
-      findsWidgets,
-    );
-    await check(tester, 'A');
-    await activate(tester, 'Start the day with Toast');
-    await check(tester, 'B');
+    expect(find.bySemanticsLabel('Make Toast'), findsWidgets);
+    await check(tester, 'Kitchen');
+    await activate(tester, 'Make Toast');
+    await check(tester, 'bread');
+    await activate(tester, 'Toast the bread');
+    await check(tester, 'how are you');
     await activate(tester, 'calm');
+    await activate(tester, 'Add butter');
+    await check(tester, 'butter');
+    await activate(tester, 'Add jam');
+    await check(tester, 'jam');
     await activate(tester, 'Next');
-    await check(tester, 'C');
-    await activate(tester, 'Next');
-    await check(tester, 'D');
+    await check(tester, 'what happened');
     await activate(tester, 'Have a good day');
-    await check(tester, 'E');
-    expect(app.deps.days.daysShownUp, 1);
+    await check(tester, 'Kitchen');
+    expect(app.deps.visits.progress.morningsCounted, 1);
     handle.dispose();
     await quit(tester, app);
   });
@@ -79,6 +80,7 @@ void main() {
     final debug = DebugViewModel(
       clock: app.deps.clock,
       days: app.deps.days,
+      visits: app.deps.visits,
       settings: app.deps.settings,
       data: app.deps.data,
       reminders: app.deps.reminders,
@@ -94,9 +96,9 @@ void main() {
       await tester.pumpAndSettle();
       await check(tester, tab);
     }
-    await tester.tap(find.text('Today').last);
+    await tester.tap(find.text('Kitchen').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Steady'));
+    await tester.tap(find.text('Breathe & focus'));
     await tester.pumpAndSettle();
     await check(tester, 'Steady');
     debug.dispose();

@@ -62,7 +62,7 @@ void main() {
 
   testWidgets('a start from a reminder opens the morning', (tester) async {
     final app = await start(tester, launchRoute: '/morning');
-    expect(find.text('Morning · 1 of 3'), findsOneWidget);
+    expect(find.text('Morning · 1 of 5'), findsOneWidget);
     await quit(tester, app);
   });
 
@@ -73,7 +73,7 @@ void main() {
     expect(find.text('Notice five things you can see.'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.text('Start the day with Toast'), findsOneWidget);
+    expect(find.text('Make Toast'), findsOneWidget);
     await quit(tester, app);
   });
 
@@ -84,7 +84,7 @@ void main() {
     expect(find.text('Notice five things you can see.'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.text('Start the day with Toast'), findsOneWidget);
+    expect(find.text('Make Toast'), findsOneWidget);
     await quit(tester, app);
   });
 }

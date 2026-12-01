@@ -19,10 +19,7 @@ void main() {
       await app.deps.days.save(
         DayRecord(
           date: DateTime(2026, 11, 26),
-          morning: Morning(
-            completedAt: DateTime(2026, 11, 26, 8),
-            goal: 'a short walk',
-          ),
+          morning: Morning(completedAt: DateTime(2026, 11, 26, 8)),
         ),
       );
     });
@@ -44,23 +41,23 @@ void main() {
       await tester.pump(const Duration(milliseconds: 600));
     }
 
-    await check('Today, evening');
-    await tap('Talk to Cocoa');
-    await check('H');
+    await check('Kitchen, evening');
+    await tap('Make Cocoa');
+    await check('warming the milk');
+    await tap('Warm the milk');
+    await check('how are you now');
     await tap('calm');
-    await check('H with a feeling');
+    await check('with a feeling');
+    await tap('Stir it in');
+    await tap('outside');
+    await check('one good thing');
+    await tap('Add cream and a marshmallow');
+    await check('cream and a marshmallow');
     await tap('Next');
-    await tap('Partly');
-    await check('I');
-    await tap('Next');
-    await check('J');
-    await tap('One slow breath');
-    await check('the single breath');
-    await tap('Stop');
+    await check('what happened');
+    await tap('Goodnight');
     await tester.pumpAndSettle();
-    await tap('Close the day');
-    await tester.pumpAndSettle();
-    await check('Today, night');
+    await check('Kitchen, night');
 
     handle.dispose();
     await tester.pumpWidget(const SizedBox());

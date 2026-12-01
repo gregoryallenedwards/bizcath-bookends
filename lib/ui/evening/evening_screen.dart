@@ -31,9 +31,8 @@ class _EveningScreenState extends State<EveningScreen> {
     if (!_viewModel.back()) context.go(Routes.today);
   }
 
-  Future<void> _close() async {
-    final saved = await _viewModel.closeDay();
-    if (saved && mounted) context.go(Routes.today);
+  Future<void> _finish() async {
+    await _viewModel.finish();
   }
 
   @override
@@ -44,12 +43,17 @@ class _EveningScreenState extends State<EveningScreen> {
         stepLabel: strings.eveningStep(_viewModel.step + 1),
         onBack: _back,
         children: switch (_viewModel.step) {
-          0 => howNowStep(_viewModel),
-          1 => theDayStep(_viewModel),
-          _ => goodnightStep(
+          EveningViewModel.milkStep => milkStep(_viewModel),
+          EveningViewModel.howNowStep => howNowStep(_viewModel),
+          EveningViewModel.goodThingStep => goodThingStep(_viewModel),
+          EveningViewModel.goodnightStep => goodnightStep(
             _viewModel,
-            onBreath: () => context.push(Routes.breath),
-            onClose: _close,
+            onDone: _finish,
+          ),
+          _ => eveningRewardsStep(
+            context,
+            _viewModel,
+            onDone: () => context.go(Routes.today),
           ),
         },
       ),

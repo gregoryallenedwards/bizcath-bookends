@@ -66,7 +66,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get steady => 'Steady';
 
   @override
-  String get backToToday => 'Back to Today';
+  String get backToToday => 'Back to the kitchen';
 
   @override
   String get backToSession => 'Back to your session';
@@ -112,7 +112,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notMedical => 'Bookends is not a medical or crisis service.';
 
   @override
-  String get goToToday => 'Go to Today';
+  String get goToToday => 'Go to the kitchen';
 
   @override
   String get timesOrder =>
@@ -219,7 +219,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String morningStep(Object step) {
-    return 'Morning · $step of 3';
+    return 'Morning · $step of 5';
   }
 
   @override
@@ -285,7 +285,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String eveningStep(Object step) {
-    return 'Evening · $step of 3';
+    return 'Evening · $step of 5';
   }
 
   @override
@@ -1188,4 +1188,543 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetNoCheckIn => 'No check-in this morning';
+
+  @override
+  String get tabKitchen => 'Kitchen';
+
+  @override
+  String get makeToast => 'Make Toast';
+
+  @override
+  String get makeCocoa => 'Make Cocoa';
+
+  @override
+  String characterLine(Object name, Object expression) {
+    return '$name · $expression';
+  }
+
+  @override
+  String get toastDoneToday => 'Toast\'s done for today.';
+
+  @override
+  String get cocoaDoneToday => 'Cocoa\'s done for today. Sleep well.';
+
+  @override
+  String get sectionKitchen => 'YOUR KITCHEN';
+
+  @override
+  String get sectionWindowsill => 'TOAST\'S WINDOWSILL';
+
+  @override
+  String get sectionSky => 'COCOA\'S NIGHT SKY';
+
+  @override
+  String get sectionWeek => 'THIS WEEK';
+
+  @override
+  String kitchenOf(Object name, Object n, Object total) {
+    return '$name (kitchen $n of $total)';
+  }
+
+  @override
+  String onTheShelves(Object items) {
+    return 'On the shelves: $items';
+  }
+
+  @override
+  String broughtWithYou(Object items) {
+    return 'Brought with you: $items';
+  }
+
+  @override
+  String get noneYet => '(none yet)';
+
+  @override
+  String growingNow(Object plant, Object stage, Object n, Object total) {
+    return 'Growing now: $plant, $stage (stage $n of $total)';
+  }
+
+  @override
+  String onTheWindowsill(Object plants) {
+    return 'On the windowsill: $plants';
+  }
+
+  @override
+  String constellationStars(Object name, Object n, Object total) {
+    return '$name: $n of $total stars';
+  }
+
+  @override
+  String constellationsFinished(Object names) {
+    return 'Constellations finished: $names';
+  }
+
+  @override
+  String daysThisWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days with Toast and Cocoa',
+      one: '1 day with Toast and Cocoa',
+      zero: 'A fresh week with Toast and Cocoa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nextItemDay2 =>
+      'Next: something new on day 2 · a special week at day 5';
+
+  @override
+  String get nextItemDay4 =>
+      'Next: something new on day 4 · a special week at day 5';
+
+  @override
+  String get nextSpecial => 'Next: a special week at day 5';
+
+  @override
+  String get weekSpecial => 'A special week. Anything more is a bonus.';
+
+  @override
+  String get breatheAndFocus => 'Breathe & focus';
+
+  @override
+  String get expSleepy => 'sleepy';
+
+  @override
+  String get expWarm => 'warm';
+
+  @override
+  String get expHappy => 'happy';
+
+  @override
+  String get expBeaming => 'beaming';
+
+  @override
+  String get expCool => 'cool';
+
+  @override
+  String get expWarming => 'warming';
+
+  @override
+  String get expCosy => 'cosy';
+
+  @override
+  String get toastTheBread => 'Toast the bread';
+
+  @override
+  String get addButter => 'Add butter';
+
+  @override
+  String get addJam => 'Add jam';
+
+  @override
+  String get toastWakes => 'Good morning. Shall we get toasting?';
+
+  @override
+  String get warmTheMilk => 'Warm the milk';
+
+  @override
+  String get stirItIn => 'Stir it in';
+
+  @override
+  String get addCreamAndMarshmallow => 'Add cream and a marshmallow';
+
+  @override
+  String get cocoaStarts => 'Good evening. Shall we warm the milk?';
+
+  @override
+  String get goodnightButton => 'Goodnight';
+
+  @override
+  String get whatHappened => 'What happened';
+
+  @override
+  String plantGrew(Object plant, Object stage, Object n, Object total) {
+    return 'Your $plant grew: now $stage (stage $n of $total).';
+  }
+
+  @override
+  String plantDone(Object plant, Object next) {
+    return 'Your $plant is fully grown and joins the windowsill. A new $next seed is planted.';
+  }
+
+  @override
+  String newItem(Object item) {
+    return 'Something new in the kitchen: $item.';
+  }
+
+  @override
+  String newStar(Object constellation, Object n, Object total) {
+    return 'A new star in $constellation ($n of $total).';
+  }
+
+  @override
+  String thisStar(Object good) {
+    return 'This star: $good.';
+  }
+
+  @override
+  String constellationComplete(Object name, Object next) {
+    return '$name is complete. A new constellation begins: $next.';
+  }
+
+  @override
+  String get celebrationToast => 'Five days! Look at us.';
+
+  @override
+  String get celebrationCocoa => 'What a lovely week. Thank you for coming.';
+
+  @override
+  String newKitchen(Object name) {
+    return 'Time for a new kitchen: $name. Everything comes with you.';
+  }
+
+  @override
+  String plantRepeat(Object name, Object numeral) {
+    return '$name $numeral';
+  }
+
+  @override
+  String constellationRepeat(Object name, Object numeral) {
+    return '$name $numeral';
+  }
+
+  @override
+  String get stageSeed => 'seed';
+
+  @override
+  String get stageSprout => 'sprout';
+
+  @override
+  String get stageLeafy => 'leafy';
+
+  @override
+  String get stageBudding => 'budding';
+
+  @override
+  String get stageInFlower => 'in flower';
+
+  @override
+  String get kitchen1Name => 'The small kitchenette';
+
+  @override
+  String get kitchen1Desc => 'a two-ring hob, one window, one chair';
+
+  @override
+  String get kitchen2Name => 'The bright kitchen';
+
+  @override
+  String get kitchen2Desc => 'a bigger window and a table for two';
+
+  @override
+  String get kitchen3Name => 'The cottage kitchen';
+
+  @override
+  String get kitchen3Desc => 'a deep sink and a painted dresser';
+
+  @override
+  String get kitchen4Name => 'The garden kitchen';
+
+  @override
+  String get kitchen4Desc => 'a door that opens onto a little garden';
+
+  @override
+  String get kitchen5Name => 'The big warm kitchen';
+
+  @override
+  String get kitchen5Desc => 'a range cooker and a long table';
+
+  @override
+  String get kitchen1Small1 => 'kettle';
+
+  @override
+  String get kitchen1Small2 => 'tea towel';
+
+  @override
+  String get kitchen1Small3 => 'egg cup';
+
+  @override
+  String get kitchen1Small4 => 'jam jar';
+
+  @override
+  String get kitchen1Small5 => 'wooden spoon';
+
+  @override
+  String get kitchen1Small6 => 'sugar bowl';
+
+  @override
+  String get kitchen1Small7 => 'toast rack';
+
+  @override
+  String get kitchen1Small8 => 'salt and pepper';
+
+  @override
+  String get kitchen2Small1 => 'fruit bowl';
+
+  @override
+  String get kitchen2Small2 => 'honey pot';
+
+  @override
+  String get kitchen2Small3 => 'bread bin';
+
+  @override
+  String get kitchen2Small4 => 'measuring jug';
+
+  @override
+  String get kitchen2Small5 => 'oven gloves';
+
+  @override
+  String get kitchen2Small6 => 'a second mug';
+
+  @override
+  String get kitchen2Small7 => 'a spice rack';
+
+  @override
+  String get kitchen2Small8 => 'a biscuit tin';
+
+  @override
+  String get kitchen3Small1 => 'butter dish';
+
+  @override
+  String get kitchen3Small2 => 'cake stand';
+
+  @override
+  String get kitchen3Small3 => 'cheese board';
+
+  @override
+  String get kitchen3Small4 => 'a jug of flowers';
+
+  @override
+  String get kitchen3Small5 => 'a recipe card box';
+
+  @override
+  String get kitchen3Small6 => 'a tea caddy';
+
+  @override
+  String get kitchen3Small7 => 'a hook for aprons';
+
+  @override
+  String get kitchen3Small8 => 'a striped apron';
+
+  @override
+  String get kitchen4Small1 => 'watering can';
+
+  @override
+  String get kitchen4Small2 => 'flower pot';
+
+  @override
+  String get kitchen4Small3 => 'garden gloves';
+
+  @override
+  String get kitchen4Small4 => 'a basket';
+
+  @override
+  String get kitchen4Small5 => 'a bird feeder';
+
+  @override
+  String get kitchen4Small6 => 'a string of bunting';
+
+  @override
+  String get kitchen4Small7 => 'a pinboard';
+
+  @override
+  String get kitchen4Small8 => 'a doormat';
+
+  @override
+  String get kitchen5Small1 => 'candlesticks';
+
+  @override
+  String get kitchen5Small2 => 'a fruit press';
+
+  @override
+  String get kitchen5Small3 => 'a bread board';
+
+  @override
+  String get kitchen5Small4 => 'a pie dish';
+
+  @override
+  String get kitchen5Small5 => 'a gravy boat';
+
+  @override
+  String get kitchen5Small6 => 'a soup tureen';
+
+  @override
+  String get kitchen5Small7 => 'a big jug';
+
+  @override
+  String get kitchen5Small8 => 'a cake tin';
+
+  @override
+  String get kitchen1Important1 => 'a proper toaster';
+
+  @override
+  String get kitchen1Important2 => 'a milk pan';
+
+  @override
+  String get kitchen1Important3 => 'a cushion for the chair';
+
+  @override
+  String get kitchen1Important4 => 'a little radio';
+
+  @override
+  String get kitchen2Important1 => 'a teapot';
+
+  @override
+  String get kitchen2Important2 => 'a rug';
+
+  @override
+  String get kitchen2Important3 => 'a wall clock';
+
+  @override
+  String get kitchen2Important4 => 'a bookshelf of cookbooks';
+
+  @override
+  String get kitchen3Important1 => 'a painted dresser';
+
+  @override
+  String get kitchen3Important2 => 'a rocking chair';
+
+  @override
+  String get kitchen3Important3 => 'a pantry door';
+
+  @override
+  String get kitchen3Important4 => 'a window seat';
+
+  @override
+  String get kitchen4Important1 => 'a bench by the door';
+
+  @override
+  String get kitchen4Important2 => 'a herb planter';
+
+  @override
+  String get kitchen4Important3 => 'an outdoor lamp';
+
+  @override
+  String get kitchen4Important4 => 'a little greenhouse';
+
+  @override
+  String get kitchen5Important1 => 'a long table';
+
+  @override
+  String get kitchen5Important2 => 'a range cooker';
+
+  @override
+  String get kitchen5Important3 => 'an armchair by the fire';
+
+  @override
+  String get kitchen5Important4 => 'a grandfather clock';
+
+  @override
+  String get littleExtra1 => 'another jam jar';
+
+  @override
+  String get littleExtra2 => 'a new tea towel';
+
+  @override
+  String get littleExtra3 => 'a fresh loaf';
+
+  @override
+  String get littleExtra4 => 'a pot of honey';
+
+  @override
+  String get littleExtra5 => 'a bag of marshmallows';
+
+  @override
+  String get littleExtra6 => 'a new candle';
+
+  @override
+  String get littleExtra7 => 'a postcard for the pinboard';
+
+  @override
+  String get littleExtra8 => 'a pair of slippers by the door';
+
+  @override
+  String get keepsake1 => 'a photo frame';
+
+  @override
+  String get keepsake2 => 'a patchwork quilt';
+
+  @override
+  String get keepsake3 => 'a music box';
+
+  @override
+  String get keepsake4 => 'a snow globe';
+
+  @override
+  String get keepsake5 => 'a hand-written recipe';
+
+  @override
+  String get keepsake6 => 'a vase of sunflowers';
+
+  @override
+  String get plant1 => 'Basil';
+
+  @override
+  String get plant2 => 'Mint';
+
+  @override
+  String get plant3 => 'Chives';
+
+  @override
+  String get plant4 => 'Parsley';
+
+  @override
+  String get plant5 => 'Thyme';
+
+  @override
+  String get plant6 => 'Rosemary';
+
+  @override
+  String get plant7 => 'Lavender';
+
+  @override
+  String get plant8 => 'Chamomile';
+
+  @override
+  String get plant9 => 'Geranium';
+
+  @override
+  String get plant10 => 'Sunflower';
+
+  @override
+  String get constellation1 => 'The Teaspoon';
+
+  @override
+  String get constellation2 => 'The Kettle';
+
+  @override
+  String get constellation3 => 'The Slipper';
+
+  @override
+  String get constellation4 => 'The Open Door';
+
+  @override
+  String get constellation5 => 'The Jam Jar';
+
+  @override
+  String get constellation6 => 'The Warm Hands';
+
+  @override
+  String get constellation7 => 'The Long Table';
+
+  @override
+  String get constellation8 => 'The Window Seat';
+
+  @override
+  String get constellation9 => 'The Lantern';
+
+  @override
+  String get constellation10 => 'The Bread Loaf';
+
+  @override
+  String get constellation11 => 'The Armchair';
+
+  @override
+  String get constellation12 => 'The Little Boat';
+
+  @override
+  String announceWithExpression(Object announcement, Object expression) {
+    return '$announcement, $expression';
+  }
 }

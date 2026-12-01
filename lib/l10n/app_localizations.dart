@@ -206,7 +206,7 @@ abstract class AppLocalizations {
   /// End of Refocus and Focus session
   ///
   /// In en, this message translates to:
-  /// **'Back to Today'**
+  /// **'Back to the kitchen'**
   String get backToToday;
 
   /// Today, while a focus session is under way
@@ -290,7 +290,7 @@ abstract class AppLocalizations {
   /// First run 3 button
   ///
   /// In en, this message translates to:
-  /// **'Go to Today'**
+  /// **'Go to the kitchen'**
   String get goToToday;
 
   /// First run and Settings: evening not later than morning
@@ -464,7 +464,7 @@ abstract class AppLocalizations {
   /// Screens B to D title
   ///
   /// In en, this message translates to:
-  /// **'Morning · {step} of 3'**
+  /// **'Morning · {step} of 5'**
   String morningStep(Object step);
 
   /// Screen B, rotating
@@ -584,7 +584,7 @@ abstract class AppLocalizations {
   /// Screens H to J title
   ///
   /// In en, this message translates to:
-  /// **'Evening · {step} of 3'**
+  /// **'Evening · {step} of 5'**
   String eveningStep(Object step);
 
   /// Screen H, rotating
@@ -2229,6 +2229,990 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No check-in this morning'**
   String get widgetNoCheckIn;
+
+  /// Bottom navigation
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen'**
+  String get tabKitchen;
+
+  /// Kitchen button, mornings
+  ///
+  /// In en, this message translates to:
+  /// **'Make Toast'**
+  String get makeToast;
+
+  /// Kitchen button, evenings
+  ///
+  /// In en, this message translates to:
+  /// **'Make Cocoa'**
+  String get makeCocoa;
+
+  /// Kitchen: character and expression
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {expression}'**
+  String characterLine(Object name, Object expression);
+
+  /// Kitchen, morning window, visit done
+  ///
+  /// In en, this message translates to:
+  /// **'Toast\'s done for today.'**
+  String get toastDoneToday;
+
+  /// Kitchen, evening window, visit done
+  ///
+  /// In en, this message translates to:
+  /// **'Cocoa\'s done for today. Sleep well.'**
+  String get cocoaDoneToday;
+
+  /// Kitchen heading
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR KITCHEN'**
+  String get sectionKitchen;
+
+  /// Kitchen heading
+  ///
+  /// In en, this message translates to:
+  /// **'TOAST\'S WINDOWSILL'**
+  String get sectionWindowsill;
+
+  /// Kitchen heading
+  ///
+  /// In en, this message translates to:
+  /// **'COCOA\'S NIGHT SKY'**
+  String get sectionSky;
+
+  /// Kitchen heading
+  ///
+  /// In en, this message translates to:
+  /// **'THIS WEEK'**
+  String get sectionWeek;
+
+  /// Kitchen: which kitchen
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (kitchen {n} of {total})'**
+  String kitchenOf(Object name, Object n, Object total);
+
+  /// Kitchen: items in this kitchen
+  ///
+  /// In en, this message translates to:
+  /// **'On the shelves: {items}'**
+  String onTheShelves(Object items);
+
+  /// Kitchen: items from earlier kitchens
+  ///
+  /// In en, this message translates to:
+  /// **'Brought with you: {items}'**
+  String broughtWithYou(Object items);
+
+  /// Kitchen: an empty list
+  ///
+  /// In en, this message translates to:
+  /// **'(none yet)'**
+  String get noneYet;
+
+  /// Kitchen: the plant growing
+  ///
+  /// In en, this message translates to:
+  /// **'Growing now: {plant}, {stage} (stage {n} of {total})'**
+  String growingNow(Object plant, Object stage, Object n, Object total);
+
+  /// Kitchen: plants fully grown
+  ///
+  /// In en, this message translates to:
+  /// **'On the windowsill: {plants}'**
+  String onTheWindowsill(Object plants);
+
+  /// Kitchen: the constellation being made
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {n} of {total} stars'**
+  String constellationStars(Object name, Object n, Object total);
+
+  /// Kitchen: finished constellations
+  ///
+  /// In en, this message translates to:
+  /// **'Constellations finished: {names}'**
+  String constellationsFinished(Object names);
+
+  /// Kitchen: days counted this week
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{A fresh week with Toast and Cocoa} =1{1 day with Toast and Cocoa} other{{count} days with Toast and Cocoa}}'**
+  String daysThisWeek(int count);
+
+  /// Kitchen: this week, fewer than 2 days
+  ///
+  /// In en, this message translates to:
+  /// **'Next: something new on day 2 · a special week at day 5'**
+  String get nextItemDay2;
+
+  /// Kitchen: this week, 2 or 3 days
+  ///
+  /// In en, this message translates to:
+  /// **'Next: something new on day 4 · a special week at day 5'**
+  String get nextItemDay4;
+
+  /// Kitchen: this week, 4 days
+  ///
+  /// In en, this message translates to:
+  /// **'Next: a special week at day 5'**
+  String get nextSpecial;
+
+  /// Kitchen: this week, 5 days or more
+  ///
+  /// In en, this message translates to:
+  /// **'A special week. Anything more is a bonus.'**
+  String get weekSpecial;
+
+  /// Kitchen button to the daytime moment
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe & focus'**
+  String get breatheAndFocus;
+
+  /// Expression of Toast or Cocoa, in words
+  ///
+  /// In en, this message translates to:
+  /// **'sleepy'**
+  String get expSleepy;
+
+  /// Expression of Toast or Cocoa, in words
+  ///
+  /// In en, this message translates to:
+  /// **'warm'**
+  String get expWarm;
+
+  /// Expression of Toast or Cocoa, in words
+  ///
+  /// In en, this message translates to:
+  /// **'happy'**
+  String get expHappy;
+
+  /// Expression of Toast or Cocoa, in words
+  ///
+  /// In en, this message translates to:
+  /// **'beaming'**
+  String get expBeaming;
+
+  /// Expression of Toast or Cocoa, in words
+  ///
+  /// In en, this message translates to:
+  /// **'cool'**
+  String get expCool;
+
+  /// Expression of Toast or Cocoa, in words
+  ///
+  /// In en, this message translates to:
+  /// **'warming'**
+  String get expWarming;
+
+  /// Expression of Toast or Cocoa, in words
+  ///
+  /// In en, this message translates to:
+  /// **'cosy'**
+  String get expCosy;
+
+  /// Morning visit, first step button
+  ///
+  /// In en, this message translates to:
+  /// **'Toast the bread'**
+  String get toastTheBread;
+
+  /// Morning visit, button
+  ///
+  /// In en, this message translates to:
+  /// **'Add butter'**
+  String get addButter;
+
+  /// Morning visit, button
+  ///
+  /// In en, this message translates to:
+  /// **'Add jam'**
+  String get addJam;
+
+  /// Morning visit, first step, Toast says
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning. Shall we get toasting?'**
+  String get toastWakes;
+
+  /// Evening visit, first step button
+  ///
+  /// In en, this message translates to:
+  /// **'Warm the milk'**
+  String get warmTheMilk;
+
+  /// Evening visit, button
+  ///
+  /// In en, this message translates to:
+  /// **'Stir it in'**
+  String get stirItIn;
+
+  /// Evening visit, button
+  ///
+  /// In en, this message translates to:
+  /// **'Add cream and a marshmallow'**
+  String get addCreamAndMarshmallow;
+
+  /// Evening visit, first step, Cocoa says
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening. Shall we warm the milk?'**
+  String get cocoaStarts;
+
+  /// Evening rewards, button
+  ///
+  /// In en, this message translates to:
+  /// **'Goodnight'**
+  String get goodnightButton;
+
+  /// Rewards screen title
+  ///
+  /// In en, this message translates to:
+  /// **'What happened'**
+  String get whatHappened;
+
+  /// Rewards after a morning
+  ///
+  /// In en, this message translates to:
+  /// **'Your {plant} grew: now {stage} (stage {n} of {total}).'**
+  String plantGrew(Object plant, Object stage, Object n, Object total);
+
+  /// Rewards after a morning
+  ///
+  /// In en, this message translates to:
+  /// **'Your {plant} is fully grown and joins the windowsill. A new {next} seed is planted.'**
+  String plantDone(Object plant, Object next);
+
+  /// Rewards: an item arrived
+  ///
+  /// In en, this message translates to:
+  /// **'Something new in the kitchen: {item}.'**
+  String newItem(Object item);
+
+  /// Rewards after an evening
+  ///
+  /// In en, this message translates to:
+  /// **'A new star in {constellation} ({n} of {total}).'**
+  String newStar(Object constellation, Object n, Object total);
+
+  /// Rewards after an evening, with a good thing
+  ///
+  /// In en, this message translates to:
+  /// **'This star: {good}.'**
+  String thisStar(Object good);
+
+  /// Rewards after an evening
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is complete. A new constellation begins: {next}.'**
+  String constellationComplete(Object name, Object next);
+
+  /// Weekly celebration, Toast
+  ///
+  /// In en, this message translates to:
+  /// **'Five days! Look at us.'**
+  String get celebrationToast;
+
+  /// Weekly celebration, Cocoa
+  ///
+  /// In en, this message translates to:
+  /// **'What a lovely week. Thank you for coming.'**
+  String get celebrationCocoa;
+
+  /// Rewards: a move to the next kitchen
+  ///
+  /// In en, this message translates to:
+  /// **'Time for a new kitchen: {name}. Everything comes with you.'**
+  String newKitchen(Object name);
+
+  /// A plant name used again
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {numeral}'**
+  String plantRepeat(Object name, Object numeral);
+
+  /// A constellation name used again
+  ///
+  /// In en, this message translates to:
+  /// **'{name} {numeral}'**
+  String constellationRepeat(Object name, Object numeral);
+
+  /// Stage of a plant
+  ///
+  /// In en, this message translates to:
+  /// **'seed'**
+  String get stageSeed;
+
+  /// Stage of a plant
+  ///
+  /// In en, this message translates to:
+  /// **'sprout'**
+  String get stageSprout;
+
+  /// Stage of a plant
+  ///
+  /// In en, this message translates to:
+  /// **'leafy'**
+  String get stageLeafy;
+
+  /// Stage of a plant
+  ///
+  /// In en, this message translates to:
+  /// **'budding'**
+  String get stageBudding;
+
+  /// Stage of a plant
+  ///
+  /// In en, this message translates to:
+  /// **'in flower'**
+  String get stageInFlower;
+
+  /// Name of kitchen 1
+  ///
+  /// In en, this message translates to:
+  /// **'The small kitchenette'**
+  String get kitchen1Name;
+
+  /// What kitchen 1 has
+  ///
+  /// In en, this message translates to:
+  /// **'a two-ring hob, one window, one chair'**
+  String get kitchen1Desc;
+
+  /// Name of kitchen 2
+  ///
+  /// In en, this message translates to:
+  /// **'The bright kitchen'**
+  String get kitchen2Name;
+
+  /// What kitchen 2 has
+  ///
+  /// In en, this message translates to:
+  /// **'a bigger window and a table for two'**
+  String get kitchen2Desc;
+
+  /// Name of kitchen 3
+  ///
+  /// In en, this message translates to:
+  /// **'The cottage kitchen'**
+  String get kitchen3Name;
+
+  /// What kitchen 3 has
+  ///
+  /// In en, this message translates to:
+  /// **'a deep sink and a painted dresser'**
+  String get kitchen3Desc;
+
+  /// Name of kitchen 4
+  ///
+  /// In en, this message translates to:
+  /// **'The garden kitchen'**
+  String get kitchen4Name;
+
+  /// What kitchen 4 has
+  ///
+  /// In en, this message translates to:
+  /// **'a door that opens onto a little garden'**
+  String get kitchen4Desc;
+
+  /// Name of kitchen 5
+  ///
+  /// In en, this message translates to:
+  /// **'The big warm kitchen'**
+  String get kitchen5Name;
+
+  /// What kitchen 5 has
+  ///
+  /// In en, this message translates to:
+  /// **'a range cooker and a long table'**
+  String get kitchen5Desc;
+
+  /// Small item 1 of kitchen 1
+  ///
+  /// In en, this message translates to:
+  /// **'kettle'**
+  String get kitchen1Small1;
+
+  /// Small item 2 of kitchen 1
+  ///
+  /// In en, this message translates to:
+  /// **'tea towel'**
+  String get kitchen1Small2;
+
+  /// Small item 3 of kitchen 1
+  ///
+  /// In en, this message translates to:
+  /// **'egg cup'**
+  String get kitchen1Small3;
+
+  /// Small item 4 of kitchen 1
+  ///
+  /// In en, this message translates to:
+  /// **'jam jar'**
+  String get kitchen1Small4;
+
+  /// Small item 5 of kitchen 1
+  ///
+  /// In en, this message translates to:
+  /// **'wooden spoon'**
+  String get kitchen1Small5;
+
+  /// Small item 6 of kitchen 1
+  ///
+  /// In en, this message translates to:
+  /// **'sugar bowl'**
+  String get kitchen1Small6;
+
+  /// Small item 7 of kitchen 1
+  ///
+  /// In en, this message translates to:
+  /// **'toast rack'**
+  String get kitchen1Small7;
+
+  /// Small item 8 of kitchen 1
+  ///
+  /// In en, this message translates to:
+  /// **'salt and pepper'**
+  String get kitchen1Small8;
+
+  /// Small item 1 of kitchen 2
+  ///
+  /// In en, this message translates to:
+  /// **'fruit bowl'**
+  String get kitchen2Small1;
+
+  /// Small item 2 of kitchen 2
+  ///
+  /// In en, this message translates to:
+  /// **'honey pot'**
+  String get kitchen2Small2;
+
+  /// Small item 3 of kitchen 2
+  ///
+  /// In en, this message translates to:
+  /// **'bread bin'**
+  String get kitchen2Small3;
+
+  /// Small item 4 of kitchen 2
+  ///
+  /// In en, this message translates to:
+  /// **'measuring jug'**
+  String get kitchen2Small4;
+
+  /// Small item 5 of kitchen 2
+  ///
+  /// In en, this message translates to:
+  /// **'oven gloves'**
+  String get kitchen2Small5;
+
+  /// Small item 6 of kitchen 2
+  ///
+  /// In en, this message translates to:
+  /// **'a second mug'**
+  String get kitchen2Small6;
+
+  /// Small item 7 of kitchen 2
+  ///
+  /// In en, this message translates to:
+  /// **'a spice rack'**
+  String get kitchen2Small7;
+
+  /// Small item 8 of kitchen 2
+  ///
+  /// In en, this message translates to:
+  /// **'a biscuit tin'**
+  String get kitchen2Small8;
+
+  /// Small item 1 of kitchen 3
+  ///
+  /// In en, this message translates to:
+  /// **'butter dish'**
+  String get kitchen3Small1;
+
+  /// Small item 2 of kitchen 3
+  ///
+  /// In en, this message translates to:
+  /// **'cake stand'**
+  String get kitchen3Small2;
+
+  /// Small item 3 of kitchen 3
+  ///
+  /// In en, this message translates to:
+  /// **'cheese board'**
+  String get kitchen3Small3;
+
+  /// Small item 4 of kitchen 3
+  ///
+  /// In en, this message translates to:
+  /// **'a jug of flowers'**
+  String get kitchen3Small4;
+
+  /// Small item 5 of kitchen 3
+  ///
+  /// In en, this message translates to:
+  /// **'a recipe card box'**
+  String get kitchen3Small5;
+
+  /// Small item 6 of kitchen 3
+  ///
+  /// In en, this message translates to:
+  /// **'a tea caddy'**
+  String get kitchen3Small6;
+
+  /// Small item 7 of kitchen 3
+  ///
+  /// In en, this message translates to:
+  /// **'a hook for aprons'**
+  String get kitchen3Small7;
+
+  /// Small item 8 of kitchen 3
+  ///
+  /// In en, this message translates to:
+  /// **'a striped apron'**
+  String get kitchen3Small8;
+
+  /// Small item 1 of kitchen 4
+  ///
+  /// In en, this message translates to:
+  /// **'watering can'**
+  String get kitchen4Small1;
+
+  /// Small item 2 of kitchen 4
+  ///
+  /// In en, this message translates to:
+  /// **'flower pot'**
+  String get kitchen4Small2;
+
+  /// Small item 3 of kitchen 4
+  ///
+  /// In en, this message translates to:
+  /// **'garden gloves'**
+  String get kitchen4Small3;
+
+  /// Small item 4 of kitchen 4
+  ///
+  /// In en, this message translates to:
+  /// **'a basket'**
+  String get kitchen4Small4;
+
+  /// Small item 5 of kitchen 4
+  ///
+  /// In en, this message translates to:
+  /// **'a bird feeder'**
+  String get kitchen4Small5;
+
+  /// Small item 6 of kitchen 4
+  ///
+  /// In en, this message translates to:
+  /// **'a string of bunting'**
+  String get kitchen4Small6;
+
+  /// Small item 7 of kitchen 4
+  ///
+  /// In en, this message translates to:
+  /// **'a pinboard'**
+  String get kitchen4Small7;
+
+  /// Small item 8 of kitchen 4
+  ///
+  /// In en, this message translates to:
+  /// **'a doormat'**
+  String get kitchen4Small8;
+
+  /// Small item 1 of kitchen 5
+  ///
+  /// In en, this message translates to:
+  /// **'candlesticks'**
+  String get kitchen5Small1;
+
+  /// Small item 2 of kitchen 5
+  ///
+  /// In en, this message translates to:
+  /// **'a fruit press'**
+  String get kitchen5Small2;
+
+  /// Small item 3 of kitchen 5
+  ///
+  /// In en, this message translates to:
+  /// **'a bread board'**
+  String get kitchen5Small3;
+
+  /// Small item 4 of kitchen 5
+  ///
+  /// In en, this message translates to:
+  /// **'a pie dish'**
+  String get kitchen5Small4;
+
+  /// Small item 5 of kitchen 5
+  ///
+  /// In en, this message translates to:
+  /// **'a gravy boat'**
+  String get kitchen5Small5;
+
+  /// Small item 6 of kitchen 5
+  ///
+  /// In en, this message translates to:
+  /// **'a soup tureen'**
+  String get kitchen5Small6;
+
+  /// Small item 7 of kitchen 5
+  ///
+  /// In en, this message translates to:
+  /// **'a big jug'**
+  String get kitchen5Small7;
+
+  /// Small item 8 of kitchen 5
+  ///
+  /// In en, this message translates to:
+  /// **'a cake tin'**
+  String get kitchen5Small8;
+
+  /// Important item 1 of kitchen 1
+  ///
+  /// In en, this message translates to:
+  /// **'a proper toaster'**
+  String get kitchen1Important1;
+
+  /// Important item 2 of kitchen 1
+  ///
+  /// In en, this message translates to:
+  /// **'a milk pan'**
+  String get kitchen1Important2;
+
+  /// Important item 3 of kitchen 1
+  ///
+  /// In en, this message translates to:
+  /// **'a cushion for the chair'**
+  String get kitchen1Important3;
+
+  /// Important item 4 of kitchen 1
+  ///
+  /// In en, this message translates to:
+  /// **'a little radio'**
+  String get kitchen1Important4;
+
+  /// Important item 1 of kitchen 2
+  ///
+  /// In en, this message translates to:
+  /// **'a teapot'**
+  String get kitchen2Important1;
+
+  /// Important item 2 of kitchen 2
+  ///
+  /// In en, this message translates to:
+  /// **'a rug'**
+  String get kitchen2Important2;
+
+  /// Important item 3 of kitchen 2
+  ///
+  /// In en, this message translates to:
+  /// **'a wall clock'**
+  String get kitchen2Important3;
+
+  /// Important item 4 of kitchen 2
+  ///
+  /// In en, this message translates to:
+  /// **'a bookshelf of cookbooks'**
+  String get kitchen2Important4;
+
+  /// Important item 1 of kitchen 3
+  ///
+  /// In en, this message translates to:
+  /// **'a painted dresser'**
+  String get kitchen3Important1;
+
+  /// Important item 2 of kitchen 3
+  ///
+  /// In en, this message translates to:
+  /// **'a rocking chair'**
+  String get kitchen3Important2;
+
+  /// Important item 3 of kitchen 3
+  ///
+  /// In en, this message translates to:
+  /// **'a pantry door'**
+  String get kitchen3Important3;
+
+  /// Important item 4 of kitchen 3
+  ///
+  /// In en, this message translates to:
+  /// **'a window seat'**
+  String get kitchen3Important4;
+
+  /// Important item 1 of kitchen 4
+  ///
+  /// In en, this message translates to:
+  /// **'a bench by the door'**
+  String get kitchen4Important1;
+
+  /// Important item 2 of kitchen 4
+  ///
+  /// In en, this message translates to:
+  /// **'a herb planter'**
+  String get kitchen4Important2;
+
+  /// Important item 3 of kitchen 4
+  ///
+  /// In en, this message translates to:
+  /// **'an outdoor lamp'**
+  String get kitchen4Important3;
+
+  /// Important item 4 of kitchen 4
+  ///
+  /// In en, this message translates to:
+  /// **'a little greenhouse'**
+  String get kitchen4Important4;
+
+  /// Important item 1 of kitchen 5
+  ///
+  /// In en, this message translates to:
+  /// **'a long table'**
+  String get kitchen5Important1;
+
+  /// Important item 2 of kitchen 5
+  ///
+  /// In en, this message translates to:
+  /// **'a range cooker'**
+  String get kitchen5Important2;
+
+  /// Important item 3 of kitchen 5
+  ///
+  /// In en, this message translates to:
+  /// **'an armchair by the fire'**
+  String get kitchen5Important3;
+
+  /// Important item 4 of kitchen 5
+  ///
+  /// In en, this message translates to:
+  /// **'a grandfather clock'**
+  String get kitchen5Important4;
+
+  /// Little extra 1
+  ///
+  /// In en, this message translates to:
+  /// **'another jam jar'**
+  String get littleExtra1;
+
+  /// Little extra 2
+  ///
+  /// In en, this message translates to:
+  /// **'a new tea towel'**
+  String get littleExtra2;
+
+  /// Little extra 3
+  ///
+  /// In en, this message translates to:
+  /// **'a fresh loaf'**
+  String get littleExtra3;
+
+  /// Little extra 4
+  ///
+  /// In en, this message translates to:
+  /// **'a pot of honey'**
+  String get littleExtra4;
+
+  /// Little extra 5
+  ///
+  /// In en, this message translates to:
+  /// **'a bag of marshmallows'**
+  String get littleExtra5;
+
+  /// Little extra 6
+  ///
+  /// In en, this message translates to:
+  /// **'a new candle'**
+  String get littleExtra6;
+
+  /// Little extra 7
+  ///
+  /// In en, this message translates to:
+  /// **'a postcard for the pinboard'**
+  String get littleExtra7;
+
+  /// Little extra 8
+  ///
+  /// In en, this message translates to:
+  /// **'a pair of slippers by the door'**
+  String get littleExtra8;
+
+  /// Keepsake 1
+  ///
+  /// In en, this message translates to:
+  /// **'a photo frame'**
+  String get keepsake1;
+
+  /// Keepsake 2
+  ///
+  /// In en, this message translates to:
+  /// **'a patchwork quilt'**
+  String get keepsake2;
+
+  /// Keepsake 3
+  ///
+  /// In en, this message translates to:
+  /// **'a music box'**
+  String get keepsake3;
+
+  /// Keepsake 4
+  ///
+  /// In en, this message translates to:
+  /// **'a snow globe'**
+  String get keepsake4;
+
+  /// Keepsake 5
+  ///
+  /// In en, this message translates to:
+  /// **'a hand-written recipe'**
+  String get keepsake5;
+
+  /// Keepsake 6
+  ///
+  /// In en, this message translates to:
+  /// **'a vase of sunflowers'**
+  String get keepsake6;
+
+  /// Plant 1
+  ///
+  /// In en, this message translates to:
+  /// **'Basil'**
+  String get plant1;
+
+  /// Plant 2
+  ///
+  /// In en, this message translates to:
+  /// **'Mint'**
+  String get plant2;
+
+  /// Plant 3
+  ///
+  /// In en, this message translates to:
+  /// **'Chives'**
+  String get plant3;
+
+  /// Plant 4
+  ///
+  /// In en, this message translates to:
+  /// **'Parsley'**
+  String get plant4;
+
+  /// Plant 5
+  ///
+  /// In en, this message translates to:
+  /// **'Thyme'**
+  String get plant5;
+
+  /// Plant 6
+  ///
+  /// In en, this message translates to:
+  /// **'Rosemary'**
+  String get plant6;
+
+  /// Plant 7
+  ///
+  /// In en, this message translates to:
+  /// **'Lavender'**
+  String get plant7;
+
+  /// Plant 8
+  ///
+  /// In en, this message translates to:
+  /// **'Chamomile'**
+  String get plant8;
+
+  /// Plant 9
+  ///
+  /// In en, this message translates to:
+  /// **'Geranium'**
+  String get plant9;
+
+  /// Plant 10
+  ///
+  /// In en, this message translates to:
+  /// **'Sunflower'**
+  String get plant10;
+
+  /// Constellation 1
+  ///
+  /// In en, this message translates to:
+  /// **'The Teaspoon'**
+  String get constellation1;
+
+  /// Constellation 2
+  ///
+  /// In en, this message translates to:
+  /// **'The Kettle'**
+  String get constellation2;
+
+  /// Constellation 3
+  ///
+  /// In en, this message translates to:
+  /// **'The Slipper'**
+  String get constellation3;
+
+  /// Constellation 4
+  ///
+  /// In en, this message translates to:
+  /// **'The Open Door'**
+  String get constellation4;
+
+  /// Constellation 5
+  ///
+  /// In en, this message translates to:
+  /// **'The Jam Jar'**
+  String get constellation5;
+
+  /// Constellation 6
+  ///
+  /// In en, this message translates to:
+  /// **'The Warm Hands'**
+  String get constellation6;
+
+  /// Constellation 7
+  ///
+  /// In en, this message translates to:
+  /// **'The Long Table'**
+  String get constellation7;
+
+  /// Constellation 8
+  ///
+  /// In en, this message translates to:
+  /// **'The Window Seat'**
+  String get constellation8;
+
+  /// Constellation 9
+  ///
+  /// In en, this message translates to:
+  /// **'The Lantern'**
+  String get constellation9;
+
+  /// Constellation 10
+  ///
+  /// In en, this message translates to:
+  /// **'The Bread Loaf'**
+  String get constellation10;
+
+  /// Constellation 11
+  ///
+  /// In en, this message translates to:
+  /// **'The Armchair'**
+  String get constellation11;
+
+  /// Constellation 12
+  ///
+  /// In en, this message translates to:
+  /// **'The Little Boat'**
+  String get constellation12;
+
+  /// Screen reader: a character and how they look
+  ///
+  /// In en, this message translates to:
+  /// **'{announcement}, {expression}'**
+  String announceWithExpression(Object announcement, Object expression);
 }
 
 class _AppLocalizationsDelegate

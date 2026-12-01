@@ -9,10 +9,12 @@ import '../../data/repositories/data_repository.dart';
 import '../../data/repositories/day_repository.dart';
 import '../../data/repositories/reminder_repository.dart';
 import '../../data/repositories/settings_repository.dart';
+import '../../data/repositories/visit_repository.dart';
 import '../../data/repositories/widget_repository.dart';
 import '../../domain/models/day_record.dart';
 import '../../domain/models/feeling.dart';
 import '../../domain/models/today_state.dart';
+import '../../domain/models/visit.dart';
 import 'sample_data.dart';
 
 /// Debug builds only.
@@ -20,6 +22,7 @@ class DebugViewModel extends ChangeNotifier {
   DebugViewModel({
     required this._clock,
     required this._days,
+    required this._visits,
     required this._settings,
     required this._data,
     required this._reminders,
@@ -30,6 +33,7 @@ class DebugViewModel extends ChangeNotifier {
 
   final ClockRepository _clock;
   final DayRepository _days;
+  final VisitRepository _visits;
   final SettingsRepository _settings;
   final DataRepository _data;
   final ReminderRepository _reminders;
@@ -44,6 +48,7 @@ class DebugViewModel extends ChangeNotifier {
   /// Back to the real clock and the stored data.
   void useRealClock() {
     _days.endPreview();
+    _visits.endPreview();
     _clock.clearOverride();
   }
 
@@ -59,7 +64,8 @@ class DebugViewModel extends ChangeNotifier {
   Future<void> clearAll() => _data.deleteEverything();
 
   /// Fills only days that have nothing stored.
-  Future<void> seedThirtyDays() => seedSampleDays(_days, dayDateOf(now));
+  Future<void> seedThirtyDays() =>
+      seedSampleDays(_days, _visits, dayDateOf(now));
 
   /// Shows the first run again. The other settings stay as they are.
   Future<void> resetFirstRun() =>
@@ -117,6 +123,12 @@ class DebugViewModel extends ChangeNotifier {
                     ),
             ),
     });
+    _visits.preview([
+      if (state != TodayState.beforeMorning)
+        Visit(day: date, kind: VisitKind.morning, completedAt: at(morning)),
+      if (state == TodayState.night)
+        Visit(day: date, kind: VisitKind.evening, completedAt: at(into)),
+    ]);
     _clock.override(at(into));
   }
 

@@ -11,8 +11,8 @@ import '../ui/first_run/first_run_view_model.dart';
 import '../ui/morning/morning_screen.dart';
 import '../ui/morning/morning_view_model.dart';
 import '../ui/shell/shell_screen.dart';
-import '../ui/today/today_screen.dart';
-import '../ui/today/today_view_model.dart';
+import '../ui/kitchen/kitchen_screen.dart';
+import '../ui/kitchen/kitchen_view_model.dart';
 import 'dependencies.dart';
 import 'routes.dart';
 import 'steady_routes.dart';
@@ -21,7 +21,7 @@ import 'theme.dart';
 
 GoRouter buildRouter({
   required Dependencies dependencies,
-  required TodayViewModel todayViewModel,
+  required KitchenViewModel todayViewModel,
   required DebugViewModel debugViewModel,
   required bool debugMenuEnabled,
 }) {
@@ -54,7 +54,7 @@ GoRouter buildRouter({
                   listenable: todayViewModel,
                   builder: (context, _) => Theme(
                     data: todayViewModel.isDark ? eveningTheme : dayTheme,
-                    child: TodayScreen(viewModel: todayViewModel),
+                    child: KitchenScreen(viewModel: todayViewModel),
                   ),
                 ),
               ),
@@ -88,6 +88,7 @@ GoRouter buildRouter({
           createViewModel: () => MorningViewModel(
             clock: dependencies.clock,
             days: dependencies.days,
+            visits: dependencies.visits,
             lines: dependencies.lines,
             settings: dependencies.settings,
             reminders: dependencies.reminders,
@@ -103,6 +104,7 @@ GoRouter buildRouter({
             createViewModel: () => EveningViewModel(
               clock: dependencies.clock,
               days: dependencies.days,
+              visits: dependencies.visits,
               settings: dependencies.settings,
               drafts: dependencies.drafts,
             ),

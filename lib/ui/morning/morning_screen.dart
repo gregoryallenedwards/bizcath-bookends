@@ -32,8 +32,7 @@ class _MorningScreenState extends State<MorningScreen> {
   }
 
   Future<void> _finish() async {
-    final saved = await _viewModel.finish();
-    if (saved && mounted) context.go(Routes.today);
+    await _viewModel.finish();
   }
 
   @override
@@ -44,9 +43,15 @@ class _MorningScreenState extends State<MorningScreen> {
         stepLabel: strings.morningStep(_viewModel.step + 1),
         onBack: _back,
         children: switch (_viewModel.step) {
-          0 => howAreYouStep(_viewModel),
-          1 => smallThingStep(_viewModel),
-          _ => lineStep(_viewModel, onDone: _finish),
+          MorningViewModel.breadStep => breadStep(_viewModel),
+          MorningViewModel.howAreYouStep => howAreYouStep(_viewModel),
+          MorningViewModel.butterStep => butterStep(_viewModel),
+          MorningViewModel.jamStep => jamStep(_viewModel, onDone: _finish),
+          _ => morningRewardsStep(
+            context,
+            _viewModel,
+            onDone: () => context.go(Routes.today),
+          ),
         },
       ),
     );
