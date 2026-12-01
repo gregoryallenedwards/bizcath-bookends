@@ -1,6 +1,7 @@
 // Copyright the BizCath contributors.
 import 'package:bookends/app/app.dart';
 import 'package:bookends/domain/models/app_settings.dart';
+import 'package:bookends/domain/models/day_record.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -37,6 +38,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(app.platform.reminders, (450, 1200));
     expect(app.platform.widgets[1]['from'], '2026-11-26T20:00');
+    await quit(tester, app);
+  });
+
+  testWidgets('reminders are told which moments are done today', (
+    tester,
+  ) async {
+    final app = await start(tester);
+    expect(app.platform.remindersDone, (null, null));
+    final date = DateTime(2026, 11, 26);
+    await tester.runAsync(
+      () => app.deps.days.save(
+        DayRecord(
+          date: date,
+          morning: Morning(completedAt: date),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(app.platform.remindersDone, ('2026-11-26', null));
     await quit(tester, app);
   });
 

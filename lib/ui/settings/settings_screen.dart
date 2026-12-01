@@ -85,6 +85,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 (on) => change(settings.copyWith(eveningReminderOn: on)),
               ),
               SwitchListTile(
+                title: const Text('Show feeling and goal on widgets'),
+                value: settings.widgetFeelingAndGoal,
+                onChanged: (on) =>
+                    change(settings.copyWith(widgetFeelingAndGoal: on)),
+              ),
+              SwitchListTile(
                 title: const Text('Haptics'),
                 value: settings.haptics,
                 onChanged: (on) => change(settings.copyWith(haptics: on)),

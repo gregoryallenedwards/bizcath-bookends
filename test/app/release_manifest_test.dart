@@ -9,4 +9,10 @@ void main() {
         .readAsStringSync();
     expect(manifest, isNot(contains('android.permission.INTERNET')));
   });
+
+  test('exact alarms are for the end of a focus session only', () {
+    const kotlin = 'android/app/src/main/kotlin/com/bizcath/bookends';
+    final reminders = File('$kotlin/Reminders.kt').readAsStringSync();
+    expect(reminders, isNot(contains('setExact')));
+  });
 }

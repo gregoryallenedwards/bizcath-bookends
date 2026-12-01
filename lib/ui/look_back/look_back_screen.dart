@@ -35,18 +35,18 @@ class _LookBackScreenState extends State<LookBackScreen> {
   ];
 
   Widget _calendar() {
-    final today = _viewModel.today;
+    final first = _viewModel.first;
     return switch (_viewModel.period) {
       LookBackPeriod.week => DayGrid(
         dates: [
-          for (var i = 1; i <= 7; i++)
-            DateTime(today.year, today.month, today.day - today.weekday + i),
+          for (var i = 0; i < 7; i++)
+            DateTime(first.year, first.month, first.day + i),
         ],
         lookUp: _viewModel.dayFor,
         onOpen: _open,
       ),
       LookBackPeriod.month => DayGrid(
-        dates: _month(today.year, today.month),
+        dates: _month(first.year, first.month),
         lookUp: _viewModel.dayFor,
         onOpen: _open,
       ),
@@ -56,7 +56,7 @@ class _LookBackScreenState extends State<LookBackScreen> {
           for (var month = 1; month <= 12; month++) ...[
             Text(monthName(month)),
             DayGrid(
-              dates: _month(today.year, month),
+              dates: _month(first.year, month),
               lookUp: _viewModel.dayFor,
               compact: true,
             ),
@@ -87,9 +87,28 @@ class _LookBackScreenState extends State<LookBackScreen> {
           return ListView(
             padding: const EdgeInsets.all(12),
             children: [
-              Text(
-                _viewModel.title,
-                style: Theme.of(context).textTheme.headlineSmall,
+              Row(
+                children: [
+                  IconButton(
+                    tooltip: 'Previous ${_viewModel.period.name}',
+                    icon: const Icon(Icons.chevron_left),
+                    onPressed: _viewModel.canGoBack
+                        ? _viewModel.previous
+                        : null,
+                  ),
+                  Expanded(
+                    child: Text(
+                      _viewModel.title,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: 'Next ${_viewModel.period.name}',
+                    icon: const Icon(Icons.chevron_right),
+                    onPressed: _viewModel.canGoForward ? _viewModel.next : null,
+                  ),
+                ],
               ),
               Wrap(
                 spacing: 8,

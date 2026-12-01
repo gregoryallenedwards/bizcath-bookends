@@ -65,6 +65,23 @@ class LineRepository extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Only the user's own lines can be changed or removed.
+  Future<void> editOwn(String id, String text) async {
+    final line = _lines[id];
+    if (line == null || line.source != model.LineSource.own) return;
+    final changed = line.withText(text);
+    await _db.into(_db.lines).insertOnConflictUpdate(_row(changed));
+    _lines[id] = changed;
+    notifyListeners();
+  }
+
+  Future<void> deleteOwn(String id) async {
+    if (_lines[id]?.source != model.LineSource.own) return;
+    await (_db.delete(_db.lines)..where((row) => row.id.equals(id))).go();
+    _lines.remove(id);
+    notifyListeners();
+  }
+
   Future<void> share(model.Line line) => _share.shareText(line.shareText);
 
   LinesCompanion _row(model.Line line) => LinesCompanion.insert(

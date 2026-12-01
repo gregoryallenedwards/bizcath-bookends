@@ -21,9 +21,8 @@ String cocoaNote({
 }) {
   final name = _name(firstName);
   final was = name == 'They' ? 'were' : 'was';
-  // With no feeling the template has nothing to say after "was".
   var first = feeling == null
-      ? '$name checked in tonight'
+      ? '$name stopped by tonight'
       : '$name $was ${feeling.label} tonight';
   if (goal != null && outcome != null) {
     final verb = switch (outcome) {
@@ -49,7 +48,3 @@ String toastNote({required String? firstName, Feeling? feeling, String? goal}) {
   ].join(' ');
   return '${_sentence(started)} Look after them tonight.';
 }
-
-/// "a ten-minute walk" → "ten-minute walk", to follow the word "your".
-String goalAfterYour(String goal) =>
-    goal.replaceFirst(RegExp(r'^(a|an) ', caseSensitive: false), '');

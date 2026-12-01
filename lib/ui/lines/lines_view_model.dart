@@ -73,6 +73,15 @@ class LinesViewModel extends ChangeNotifier {
     await _lines.addOwn(trimmed, _clock.now());
   }
 
+  /// An empty text changes nothing; deleting is its own action.
+  Future<void> editOwn(Line line, String text) async {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) return;
+    await _lines.editOwn(line.id, trimmed);
+  }
+
+  Future<void> deleteOwn(Line line) => _lines.deleteOwn(line.id);
+
   Future<void> toggleSave(Line line) => _lines.toggleFavourite(line.id);
 
   Future<void> share(Line line) => _lines.share(line);

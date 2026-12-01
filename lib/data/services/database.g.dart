@@ -2261,6 +2261,20 @@ class $SettingsRowsTable extends SettingsRows
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _widgetFeelingAndGoalMeta =
+      const VerificationMeta('widgetFeelingAndGoal');
+  @override
+  late final GeneratedColumn<bool> widgetFeelingAndGoal = GeneratedColumn<bool>(
+    'widget_feeling_and_goal',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("widget_feeling_and_goal" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -2275,6 +2289,7 @@ class $SettingsRowsTable extends SettingsRows
     firstRunDone,
     firstName,
     backgroundSound,
+    widgetFeelingAndGoal,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2402,6 +2417,15 @@ class $SettingsRowsTable extends SettingsRows
         ),
       );
     }
+    if (data.containsKey('widget_feeling_and_goal')) {
+      context.handle(
+        _widgetFeelingAndGoalMeta,
+        widgetFeelingAndGoal.isAcceptableOrUnknown(
+          data['widget_feeling_and_goal']!,
+          _widgetFeelingAndGoalMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -2459,6 +2483,10 @@ class $SettingsRowsTable extends SettingsRows
         DriftSqlType.bool,
         data['${effectivePrefix}background_sound'],
       )!,
+      widgetFeelingAndGoal: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}widget_feeling_and_goal'],
+      )!,
     );
   }
 
@@ -2483,6 +2511,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
   final bool firstRunDone;
   final String? firstName;
   final bool backgroundSound;
+  final bool widgetFeelingAndGoal;
   const SettingsRow({
     required this.id,
     required this.morningMinutes,
@@ -2496,6 +2525,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     required this.firstRunDone,
     this.firstName,
     required this.backgroundSound,
+    required this.widgetFeelingAndGoal,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -2514,6 +2544,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       map['first_name'] = Variable<String>(firstName);
     }
     map['background_sound'] = Variable<bool>(backgroundSound);
+    map['widget_feeling_and_goal'] = Variable<bool>(widgetFeelingAndGoal);
     return map;
   }
 
@@ -2533,6 +2564,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           ? const Value.absent()
           : Value(firstName),
       backgroundSound: Value(backgroundSound),
+      widgetFeelingAndGoal: Value(widgetFeelingAndGoal),
     );
   }
 
@@ -2554,6 +2586,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       firstRunDone: serializer.fromJson<bool>(json['firstRunDone']),
       firstName: serializer.fromJson<String?>(json['firstName']),
       backgroundSound: serializer.fromJson<bool>(json['backgroundSound']),
+      widgetFeelingAndGoal: serializer.fromJson<bool>(
+        json['widgetFeelingAndGoal'],
+      ),
     );
   }
   @override
@@ -2572,6 +2607,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       'firstRunDone': serializer.toJson<bool>(firstRunDone),
       'firstName': serializer.toJson<String?>(firstName),
       'backgroundSound': serializer.toJson<bool>(backgroundSound),
+      'widgetFeelingAndGoal': serializer.toJson<bool>(widgetFeelingAndGoal),
     };
   }
 
@@ -2588,6 +2624,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     bool? firstRunDone,
     Value<String?> firstName = const Value.absent(),
     bool? backgroundSound,
+    bool? widgetFeelingAndGoal,
   }) => SettingsRow(
     id: id ?? this.id,
     morningMinutes: morningMinutes ?? this.morningMinutes,
@@ -2601,6 +2638,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     firstRunDone: firstRunDone ?? this.firstRunDone,
     firstName: firstName.present ? firstName.value : this.firstName,
     backgroundSound: backgroundSound ?? this.backgroundSound,
+    widgetFeelingAndGoal: widgetFeelingAndGoal ?? this.widgetFeelingAndGoal,
   );
   SettingsRow copyWithCompanion(SettingsRowsCompanion data) {
     return SettingsRow(
@@ -2634,6 +2672,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       backgroundSound: data.backgroundSound.present
           ? data.backgroundSound.value
           : this.backgroundSound,
+      widgetFeelingAndGoal: data.widgetFeelingAndGoal.present
+          ? data.widgetFeelingAndGoal.value
+          : this.widgetFeelingAndGoal,
     );
   }
 
@@ -2651,7 +2692,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           ..write('useMyLines: $useMyLines, ')
           ..write('firstRunDone: $firstRunDone, ')
           ..write('firstName: $firstName, ')
-          ..write('backgroundSound: $backgroundSound')
+          ..write('backgroundSound: $backgroundSound, ')
+          ..write('widgetFeelingAndGoal: $widgetFeelingAndGoal')
           ..write(')'))
         .toString();
   }
@@ -2670,6 +2712,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     firstRunDone,
     firstName,
     backgroundSound,
+    widgetFeelingAndGoal,
   );
   @override
   bool operator ==(Object other) =>
@@ -2686,7 +2729,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           other.useMyLines == this.useMyLines &&
           other.firstRunDone == this.firstRunDone &&
           other.firstName == this.firstName &&
-          other.backgroundSound == this.backgroundSound);
+          other.backgroundSound == this.backgroundSound &&
+          other.widgetFeelingAndGoal == this.widgetFeelingAndGoal);
 }
 
 class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
@@ -2702,6 +2746,7 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
   final Value<bool> firstRunDone;
   final Value<String?> firstName;
   final Value<bool> backgroundSound;
+  final Value<bool> widgetFeelingAndGoal;
   const SettingsRowsCompanion({
     this.id = const Value.absent(),
     this.morningMinutes = const Value.absent(),
@@ -2715,6 +2760,7 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
     this.firstRunDone = const Value.absent(),
     this.firstName = const Value.absent(),
     this.backgroundSound = const Value.absent(),
+    this.widgetFeelingAndGoal = const Value.absent(),
   });
   SettingsRowsCompanion.insert({
     this.id = const Value.absent(),
@@ -2729,6 +2775,7 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
     required bool firstRunDone,
     this.firstName = const Value.absent(),
     this.backgroundSound = const Value.absent(),
+    this.widgetFeelingAndGoal = const Value.absent(),
   }) : morningMinutes = Value(morningMinutes),
        eveningMinutes = Value(eveningMinutes),
        morningReminderOn = Value(morningReminderOn),
@@ -2751,6 +2798,7 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
     Expression<bool>? firstRunDone,
     Expression<String>? firstName,
     Expression<bool>? backgroundSound,
+    Expression<bool>? widgetFeelingAndGoal,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -2765,6 +2813,8 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
       if (firstRunDone != null) 'first_run_done': firstRunDone,
       if (firstName != null) 'first_name': firstName,
       if (backgroundSound != null) 'background_sound': backgroundSound,
+      if (widgetFeelingAndGoal != null)
+        'widget_feeling_and_goal': widgetFeelingAndGoal,
     });
   }
 
@@ -2781,6 +2831,7 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
     Value<bool>? firstRunDone,
     Value<String?>? firstName,
     Value<bool>? backgroundSound,
+    Value<bool>? widgetFeelingAndGoal,
   }) {
     return SettingsRowsCompanion(
       id: id ?? this.id,
@@ -2795,6 +2846,7 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
       firstRunDone: firstRunDone ?? this.firstRunDone,
       firstName: firstName ?? this.firstName,
       backgroundSound: backgroundSound ?? this.backgroundSound,
+      widgetFeelingAndGoal: widgetFeelingAndGoal ?? this.widgetFeelingAndGoal,
     );
   }
 
@@ -2837,6 +2889,11 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
     if (backgroundSound.present) {
       map['background_sound'] = Variable<bool>(backgroundSound.value);
     }
+    if (widgetFeelingAndGoal.present) {
+      map['widget_feeling_and_goal'] = Variable<bool>(
+        widgetFeelingAndGoal.value,
+      );
+    }
     return map;
   }
 
@@ -2854,7 +2911,8 @@ class SettingsRowsCompanion extends UpdateCompanion<SettingsRow> {
           ..write('useMyLines: $useMyLines, ')
           ..write('firstRunDone: $firstRunDone, ')
           ..write('firstName: $firstName, ')
-          ..write('backgroundSound: $backgroundSound')
+          ..write('backgroundSound: $backgroundSound, ')
+          ..write('widgetFeelingAndGoal: $widgetFeelingAndGoal')
           ..write(')'))
         .toString();
   }
@@ -3947,6 +4005,7 @@ typedef $$SettingsRowsTableCreateCompanionBuilder =
       required bool firstRunDone,
       Value<String?> firstName,
       Value<bool> backgroundSound,
+      Value<bool> widgetFeelingAndGoal,
     });
 typedef $$SettingsRowsTableUpdateCompanionBuilder =
     SettingsRowsCompanion Function({
@@ -3962,6 +4021,7 @@ typedef $$SettingsRowsTableUpdateCompanionBuilder =
       Value<bool> firstRunDone,
       Value<String?> firstName,
       Value<bool> backgroundSound,
+      Value<bool> widgetFeelingAndGoal,
     });
 
 class $$SettingsRowsTableFilterComposer
@@ -4030,6 +4090,11 @@ class $$SettingsRowsTableFilterComposer
 
   ColumnFilters<bool> get backgroundSound => $composableBuilder(
     column: $table.backgroundSound,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get widgetFeelingAndGoal => $composableBuilder(
+    column: $table.widgetFeelingAndGoal,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -4102,6 +4167,11 @@ class $$SettingsRowsTableOrderingComposer
     column: $table.backgroundSound,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get widgetFeelingAndGoal => $composableBuilder(
+    column: $table.widgetFeelingAndGoal,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SettingsRowsTableAnnotationComposer
@@ -4166,6 +4236,11 @@ class $$SettingsRowsTableAnnotationComposer
     column: $table.backgroundSound,
     builder: (column) => column,
   );
+
+  GeneratedColumn<bool> get widgetFeelingAndGoal => $composableBuilder(
+    column: $table.widgetFeelingAndGoal,
+    builder: (column) => column,
+  );
 }
 
 class $$SettingsRowsTableTableManager
@@ -4211,6 +4286,7 @@ class $$SettingsRowsTableTableManager
                 Value<bool> firstRunDone = const Value.absent(),
                 Value<String?> firstName = const Value.absent(),
                 Value<bool> backgroundSound = const Value.absent(),
+                Value<bool> widgetFeelingAndGoal = const Value.absent(),
               }) => SettingsRowsCompanion(
                 id: id,
                 morningMinutes: morningMinutes,
@@ -4224,6 +4300,7 @@ class $$SettingsRowsTableTableManager
                 firstRunDone: firstRunDone,
                 firstName: firstName,
                 backgroundSound: backgroundSound,
+                widgetFeelingAndGoal: widgetFeelingAndGoal,
               ),
           createCompanionCallback:
               ({
@@ -4239,6 +4316,7 @@ class $$SettingsRowsTableTableManager
                 required bool firstRunDone,
                 Value<String?> firstName = const Value.absent(),
                 Value<bool> backgroundSound = const Value.absent(),
+                Value<bool> widgetFeelingAndGoal = const Value.absent(),
               }) => SettingsRowsCompanion.insert(
                 id: id,
                 morningMinutes: morningMinutes,
@@ -4252,6 +4330,7 @@ class $$SettingsRowsTableTableManager
                 firstRunDone: firstRunDone,
                 firstName: firstName,
                 backgroundSound: backgroundSound,
+                widgetFeelingAndGoal: widgetFeelingAndGoal,
               ),
           withReferenceMapper: (p0) => p0
               .map(

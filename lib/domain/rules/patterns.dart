@@ -16,22 +16,26 @@ int? _clearDifference(List<int> first, List<int> second) {
   return difference.abs() >= 1 ? difference.sign.toInt() : null;
 }
 
-String _word(int direction) => direction > 0 ? 'calmer' : 'heavier';
-
+/// Only ever names what went with the better days: [first] describes the
+/// samples marked true, [second] the others.
 String? _compare(
-  Iterable<(bool, int)> samples,
-  String Function(String word) sentence,
-) {
-  final first = [
-    for (final s in samples)
-      if (s.$1) s.$2,
-  ];
-  final second = [
-    for (final s in samples)
-      if (!s.$1) s.$2,
-  ];
-  final direction = _clearDifference(first, second);
-  return direction == null ? null : sentence(_word(direction));
+  Iterable<(bool, int)> samples, {
+  required String start,
+  required String first,
+  required String second,
+}) {
+  final direction = _clearDifference(
+    [
+      for (final s in samples)
+        if (s.$1) s.$2,
+    ],
+    [
+      for (final s in samples)
+        if (!s.$1) s.$2,
+    ],
+  );
+  if (direction == null) return null;
+  return '$start ${direction > 0 ? first : second}.';
 }
 
 /// At most two sentences.
@@ -43,11 +47,19 @@ List<String> noticedPatterns(List<DayRecord> days) {
   if (both.length < _daysNeeded) return const [];
   final byDate = {for (final day in days) day.date: day};
 
-  final outside = _compare([
-    for (final day in days)
-      if (toneOf(day.evening?.checkIn.feeling) case final tone?)
-        (day.evening!.goodKind == GoodKind.outside, tone),
-  ], (word) => 'Evenings were $word on days you went outside.');
+  const evenings = 'Evenings were calmer on days';
+  const mornings = 'Mornings started brighter after';
+
+  final outside = _compare(
+    [
+      for (final day in days)
+        if (toneOf(day.evening?.checkIn.feeling) case final tone?)
+          (day.evening!.goodKind == GoodKind.outside, tone),
+    ],
+    start: evenings,
+    first: 'you went outside',
+    second: 'without time outside',
+  );
 
   final goal = _compare(
     [
@@ -59,20 +71,25 @@ List<String> noticedPatterns(List<DayRecord> days) {
           else if (day.morning != null && day.morning!.goal == null)
             (false, tone),
     ],
-    (word) =>
-        'Evenings were $word on days you got to your goal than on '
-        'days without one.',
+    start: evenings,
+    first: 'you got to your goal',
+    second: 'without a goal',
   );
 
   bool late(DateTime at) => at.hour >= 23 || at.hour < 4;
-  final lateNights = _compare([
-    for (final day in days)
-      if (byDate[DateTime(day.date.year, day.date.month, day.date.day - 1)]
-              ?.evening
-          case final evening?)
-        if (toneOf(day.morning?.checkIn.feeling) case final tone?)
-          (late(evening.completedAt), tone),
-  ], (word) => 'Mornings were $word after later evenings.');
+  final lateNights = _compare(
+    [
+      for (final day in days)
+        if (byDate[DateTime(day.date.year, day.date.month, day.date.day - 1)]
+                ?.evening
+            case final evening?)
+          if (toneOf(day.morning?.checkIn.feeling) case final tone?)
+            (late(evening.completedAt), tone),
+    ],
+    start: mornings,
+    first: 'later evenings',
+    second: 'earlier evenings',
+  );
 
   return [?outside, ?goal, ?lateNights].take(2).toList();
 }

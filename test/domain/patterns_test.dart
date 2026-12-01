@@ -46,6 +46,38 @@ void main() {
     ]);
   });
 
+  test('names the better side, never the worse one', () {
+    final worseOutside = [
+      for (var i = 0; i < 14; i++)
+        i.isEven
+            ? day(i, evening: Feeling.anxious, good: GoodKind.outside)
+            : day(i, evening: Feeling.calm),
+    ];
+    expect(noticedPatterns(worseOutside), [
+      'Evenings were calmer on days without time outside.',
+    ]);
+
+    final afterLate = [
+      for (var i = 0; i < 28; i++)
+        DayRecord(
+          date: DateTime(2026, 1, 1 + i),
+          morning: Morning(
+            completedAt: DateTime(2026, 1, 1 + i, 8),
+            checkIn: CheckIn(
+              feeling: i.isEven ? Feeling.calm : Feeling.anxious,
+            ),
+            goal: 'x',
+          ),
+          evening: Evening(
+            completedAt: DateTime(2026, 1, 1 + i, i.isOdd ? 23 : 21),
+          ),
+        ),
+    ];
+    expect(noticedPatterns(afterLate), [
+      'Mornings started brighter after later evenings.',
+    ]);
+  });
+
   test('says nothing when the difference is not clear', () {
     expect(noticedPatterns(days(20, other: Feeling.content)), isEmpty);
   });

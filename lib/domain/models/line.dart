@@ -36,15 +36,19 @@ class Line {
 
   String get shareText => '$text\n— $attribution';
 
-  Line withFavourite(bool value) => Line(
+  Line withFavourite(bool value) => _copy(favourite: value);
+
+  Line withText(String value) => _copy(text: value);
+
+  Line _copy({String? text, bool? favourite}) => Line(
     id: id,
-    text: text,
+    text: text ?? this.text,
     source: source,
     author: author,
     work: work,
     year: year,
     checkedSource: checkedSource,
-    favourite: value,
+    favourite: favourite ?? this.favourite,
     createdAt: createdAt,
   );
 }

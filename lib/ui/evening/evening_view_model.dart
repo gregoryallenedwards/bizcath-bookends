@@ -49,12 +49,6 @@ class EveningViewModel extends ChangeNotifier {
 
   String? get goal => _days.dayFor(date)?.morning?.goal;
 
-  /// The goal without an article, to follow "your".
-  String? get goalInQuestion {
-    final value = goal;
-    return value == null ? null : goalAfterYour(value);
-  }
-
   /// "hopeful · a little", or null with no morning check-in.
   String? get thisMorning {
     final checkIn = _days.dayFor(date)?.morning?.checkIn;

@@ -35,7 +35,7 @@ void main() {
   test('shows the morning and saves the evening and note', () async {
     final (app, viewModel) = await start(goal: 'a short walk');
     expect(viewModel.thisMorning, 'hopeful');
-    expect(viewModel.goalInQuestion, 'short walk');
+    expect(viewModel.goal, 'a short walk');
     viewModel
       ..setFeeling(Feeling.tired)
       ..setOutcome(GoalOutcome.did)

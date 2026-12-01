@@ -54,6 +54,10 @@ class FakePlatformService implements PlatformService {
   final requested = StreamController<String>.broadcast();
   String? launchRoute;
   (int?, int?) reminders = (null, null);
+
+  /// The days already done, as told to the reminders: morning, evening.
+  (String?, String?) remindersDone = (null, null);
+  int focusFinishes = 0;
   int permissionAsks = 0;
   final List<String> fired = [];
 
@@ -76,7 +80,12 @@ class FakePlatformService implements PlatformService {
   Future<void> scheduleReminders({
     int? morningMinutes,
     int? eveningMinutes,
-  }) async => reminders = (morningMinutes, eveningMinutes);
+    String? morningDoneOn,
+    String? eveningDoneOn,
+  }) async {
+    reminders = (morningMinutes, eveningMinutes);
+    remindersDone = (morningDoneOn, eveningDoneOn);
+  }
 
   @override
   Future<void> requestNotifications() async => permissionAsks++;
@@ -87,6 +96,12 @@ class FakePlatformService implements PlatformService {
   @override
   Future<void> showFocus(Duration left, {required bool paused}) async =>
       focus = (left, paused);
+
+  @override
+  Future<void> finishFocus() async {
+    focus = null;
+    focusFinishes++;
+  }
 
   @override
   Future<void> hideFocus() async => focus = null;

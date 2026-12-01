@@ -17,6 +17,7 @@ class AppSettings {
     this.firstRunDone = false,
     this.firstName,
     this.backgroundSound = false,
+    this.widgetFeelingAndGoal = false,
   });
 
   final int morningMinutes;
@@ -32,6 +33,9 @@ class AppSettings {
 
   /// Focus session sound; the prototype plays nothing.
   final bool backgroundSound;
+
+  /// Off, so that a home screen others can see shows nothing private.
+  final bool widgetFeelingAndGoal;
 
   List<Feeling> get visibleFeelings => [
     for (final feeling in Feeling.values)
@@ -51,6 +55,7 @@ class AppSettings {
     bool? firstRunDone,
     String? firstName,
     bool? backgroundSound,
+    bool? widgetFeelingAndGoal,
   }) => AppSettings(
     morningMinutes: morningMinutes ?? this.morningMinutes,
     eveningMinutes: eveningMinutes ?? this.eveningMinutes,
@@ -63,5 +68,6 @@ class AppSettings {
     firstRunDone: firstRunDone ?? this.firstRunDone,
     firstName: firstName ?? this.firstName,
     backgroundSound: backgroundSound ?? this.backgroundSound,
+    widgetFeelingAndGoal: widgetFeelingAndGoal ?? this.widgetFeelingAndGoal,
   );
 }

@@ -1,4 +1,5 @@
 // Copyright the BizCath contributors.
+import 'day_clock.dart';
 import 'dependencies.dart';
 import 'widget_timeline.dart';
 
@@ -17,11 +18,19 @@ class SystemSync {
 
   /// Also run when the app comes to the front, to extend the timeline.
   Future<void> sync() async {
-    await _deps.reminders.apply(_deps.settings.current);
+    // The real time: the debug clock does not move reminders or widgets.
+    final now = _deps.clock.systemNow();
+    final date = dayDateOf(now);
+    final today = _deps.days.dayFor(date);
+    await _deps.reminders.apply(
+      _deps.settings.current,
+      morningDoneOn: today?.morningDone ?? false ? date : null,
+      eveningDoneOn: today?.eveningDone ?? false ? date : null,
+    );
     await _deps.widgets.publish(
       widgetTimeline(
-        // The real time: the debug clock does not move the home screen.
-        now: _deps.clock.systemNow(),
+        now: now,
+        showFeelingAndGoal: _deps.settings.current.widgetFeelingAndGoal,
         eveningMinutes: _deps.settings.current.eveningMinutes,
         dayFor: _deps.days.dayFor,
         lineFor: _deps.lines.byId,

@@ -40,4 +40,47 @@ void main() {
     expect(viewModel.noticed, isNotEmpty);
     expect(viewModel.noticed.length, lessThanOrEqualTo(2));
   });
+
+  test('steps back to the first stored day and no further', () async {
+    final app = await TestApp.loaded();
+    addTearDown(app.deps.close);
+    final viewModel = LookBackViewModel(
+      clock: app.deps.clock,
+      days: app.deps.days,
+    );
+    addTearDown(viewModel.dispose);
+    expect(viewModel.canGoBack, isFalse);
+    expect(viewModel.canGoForward, isFalse);
+
+    final old = DateTime(2025, 12, 30);
+    await app.deps.days.save(
+      DayRecord(
+        date: old,
+        evening: Evening(completedAt: old),
+      ),
+    );
+    var steps = 0;
+    while (viewModel.canGoBack) {
+      viewModel.previous();
+      steps++;
+    }
+    expect(steps, 11);
+    expect(viewModel.title, 'December 2025');
+    expect(viewModel.listed.single.date, old);
+    viewModel.next();
+    expect(viewModel.title, 'January');
+
+    viewModel.setPeriod(LookBackPeriod.year);
+    expect(viewModel.title, '2026');
+    viewModel.previous();
+    expect(viewModel.title, '2025');
+    expect(viewModel.canGoBack, isFalse);
+    viewModel.next();
+    viewModel.next();
+    expect(viewModel.title, '2026');
+
+    viewModel.setPeriod(LookBackPeriod.week);
+    viewModel.previous();
+    expect(viewModel.title, '16–22 November');
+  });
 }

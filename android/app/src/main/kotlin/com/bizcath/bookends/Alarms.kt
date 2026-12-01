@@ -8,17 +8,25 @@ import android.content.Intent
 import android.os.Build
 
 object Alarms {
-    /**
-     * Wakes at [atMillis]. If exact alarms are not allowed it falls back to an
-     * inexact one, which can be late.
-     */
+    /** How late a reminder may arrive. Reminders are not exact. */
+    const val WINDOW = 15 * 60_000L
+
+    /** Wakes at [atMillis] or within [WINDOW] after it. */
     fun set(context: Context, atMillis: Long, intent: PendingIntent) {
+        context.getSystemService(AlarmManager::class.java)
+            .setWindow(AlarmManager.RTC_WAKEUP, atMillis, WINDOW, intent)
+    }
+
+    /**
+     * For the end of a focus session: at [atMillis], even while the phone
+     * sleeps. Falls back to a late window if Android refuses exact alarms.
+     */
+    fun setExact(context: Context, atMillis: Long, intent: PendingIntent) {
         val alarms = context.getSystemService(AlarmManager::class.java)
-        val exact = Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()
-        if (exact) {
+        if (Build.VERSION.SDK_INT < 31 || alarms.canScheduleExactAlarms()) {
             alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atMillis, intent)
         } else {
-            alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atMillis, intent)
+            alarms.setWindow(AlarmManager.RTC_WAKEUP, atMillis, 10 * 60_000L, intent)
         }
     }
 

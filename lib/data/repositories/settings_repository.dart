@@ -33,6 +33,7 @@ class SettingsRepository extends ChangeNotifier {
             firstRunDone: row.firstRunDone,
             firstName: row.firstName,
             backgroundSound: row.backgroundSound,
+            widgetFeelingAndGoal: row.widgetFeelingAndGoal,
           );
     notifyListeners();
   }
@@ -56,6 +57,7 @@ class SettingsRepository extends ChangeNotifier {
             firstRunDone: settings.firstRunDone,
             firstName: Value(settings.firstName),
             backgroundSound: Value(settings.backgroundSound),
+            widgetFeelingAndGoal: Value(settings.widgetFeelingAndGoal),
           ),
         );
     _current = settings;

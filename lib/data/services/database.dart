@@ -78,6 +78,8 @@ class SettingsRows extends Table {
   TextColumn get firstName => text().nullable()();
   BoolColumn get backgroundSound =>
       boolean().withDefault(const Constant(false))();
+  BoolColumn get widgetFeelingAndGoal =>
+      boolean().withDefault(const Constant(false))();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -89,13 +91,19 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'bookends'));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onUpgrade: (migrator, from, to) async {
       if (from < 2) {
         await migrator.addColumn(settingsRows, settingsRows.backgroundSound);
+      }
+      if (from < 3) {
+        await migrator.addColumn(
+          settingsRows,
+          settingsRows.widgetFeelingAndGoal,
+        );
       }
     },
   );
