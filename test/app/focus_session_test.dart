@@ -23,7 +23,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await tap('Steady');
+    await tap('Breathe & focus');
     await tap('Focus session');
     await tap('Start');
 

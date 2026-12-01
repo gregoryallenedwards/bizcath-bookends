@@ -36,7 +36,11 @@ void main() {
     }
     expect(viewModel.noticed, isEmpty);
 
-    await seedSampleDays(app.deps.days, DateTime(2026, 11, 26));
+    await seedSampleDays(
+      app.deps.days,
+      app.deps.visits,
+      DateTime(2026, 11, 26),
+    );
     expect(viewModel.noticed, isNotEmpty);
     expect(viewModel.noticed.length, lessThanOrEqualTo(2));
   });

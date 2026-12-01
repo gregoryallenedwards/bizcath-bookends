@@ -19,10 +19,14 @@ class CharacterSays extends StatelessWidget {
     super.key,
     required this.character,
     required this.words,
+    this.expression,
   });
 
   final Character character;
   final String words;
+
+  /// How the character looks, in words (there is no art).
+  final String? expression;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +34,7 @@ class CharacterSays extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CharacterFigure(character: character),
+        CharacterFigure(character: character, expression: expression),
         const SizedBox(width: 12),
         Expanded(
           child: Container(
@@ -49,15 +53,18 @@ class CharacterSays extends StatelessWidget {
 
 /// Toast is an outlined circle; Cocoa an outlined crescent. No faces.
 class CharacterFigure extends StatelessWidget {
-  const CharacterFigure({super.key, required this.character});
+  const CharacterFigure({super.key, required this.character, this.expression});
 
   final Character character;
+  final String? expression;
 
   @override
   Widget build(BuildContext context) {
     final colour = Theme.of(context).colorScheme.onSurface;
-    return Semantics(
-      label: character.announcement,
+    final figure = Semantics(
+      label: expression == null
+          ? character.announcement
+          : strings.announceWithExpression(character.announcement, expression!),
       image: true,
       excludeSemantics: true,
       child: SizedBox(
@@ -75,6 +82,26 @@ class CharacterFigure extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [_shape(colour, null), _name()],
               ),
+      ),
+    );
+    if (expression == null) return figure;
+    // The words under the figure are in its announcement already.
+    return SizedBox(
+      width: 64,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          figure,
+          ExcludeSemantics(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                expression!,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

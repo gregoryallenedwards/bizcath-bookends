@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../ui/debug/debug_view_model.dart';
-import '../ui/today/today_view_model.dart';
+import '../ui/kitchen/kitchen_view_model.dart';
 import 'dependencies.dart';
 import 'launch_route.dart';
 import 'router.dart';
@@ -29,16 +29,17 @@ class BookendsApp extends StatefulWidget {
 
 class _BookendsAppState extends State<BookendsApp> {
   late final Dependencies _deps = widget.dependencies;
-  late final TodayViewModel _today = TodayViewModel(
+  late final KitchenViewModel _today = KitchenViewModel(
     clock: _deps.clock,
     days: _deps.days,
-    lines: _deps.lines,
+    visits: _deps.visits,
     settings: _deps.settings,
     focus: _deps.focus,
   );
   late final DebugViewModel _debug = DebugViewModel(
     clock: _deps.clock,
     days: _deps.days,
+    visits: _deps.visits,
     settings: _deps.settings,
     data: _deps.data,
     reminders: _deps.reminders,

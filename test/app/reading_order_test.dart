@@ -39,7 +39,9 @@ void main() {
   ) async {
     final handle = tester.ensureSemantics();
     final app = await start(tester);
-    await tester.tap(find.text('Start the day with Toast'));
+    await tester.tap(find.text('Make Toast'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Toast the bread'));
     await tester.pumpAndSettle();
     const expected = [
       'calm',
@@ -62,7 +64,7 @@ void main() {
   ) async {
     final handle = tester.ensureSemantics();
     final app = await start(tester);
-    await tester.tap(find.text('Steady'));
+    await tester.tap(find.text('Breathe & focus'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Breathe'));
     await tester.pump();

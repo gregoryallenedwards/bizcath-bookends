@@ -37,7 +37,7 @@ void main() {
     });
     await tester.pumpWidget(BookendsApp(dependencies: app.deps));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Steady'));
+    await tester.tap(find.text('Breathe & focus'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Breathe'));
     await tester.pump();

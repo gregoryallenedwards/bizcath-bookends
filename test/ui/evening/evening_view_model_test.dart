@@ -2,7 +2,7 @@
 import 'package:bookends/l10n/labels.dart';
 import 'package:bookends/domain/models/day_record.dart';
 import 'package:bookends/domain/models/feeling.dart';
-import 'package:bookends/domain/models/note.dart';
+import 'package:bookends/domain/models/visit.dart';
 import 'package:bookends/ui/evening/evening_view_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -11,7 +11,7 @@ import '../../support.dart';
 void main() {
   final date = DateTime(2026, 11, 26);
 
-  Future<(TestApp, EveningViewModel)> start({String? goal}) async {
+  Future<(TestApp, EveningViewModel)> start() async {
     final app = await TestApp.loaded(now: DateTime(2026, 11, 26, 22));
     addTearDown(app.deps.close);
     await app.deps.days.save(
@@ -20,130 +20,141 @@ void main() {
         morning: Morning(
           completedAt: date,
           checkIn: const CheckIn(feeling: Feeling.hopeful),
-          goal: goal,
         ),
       ),
     );
-    final viewModel = EveningViewModel(
-      clock: app.deps.clock,
-      days: app.deps.days,
-      settings: app.deps.settings,
-      drafts: app.deps.drafts,
-    );
-    addTearDown(viewModel.dispose);
-    return (app, viewModel);
+    return (app, open(app));
   }
 
-  test('shows the morning and saves the evening and note', () async {
-    final (app, viewModel) = await start(goal: 'a short walk');
-    expect(viewModel.thisMorning, 'hopeful');
-    expect(viewModel.goal, 'a short walk');
-    viewModel
-      ..setFeeling(Feeling.tired)
-      ..setOutcome(GoalOutcome.did)
-      ..setGoodKind(GoodKind.rest);
-    expect(viewModel.note, startsWith('They were tired tonight and did a'));
-    viewModel.editNote('My words.');
-
-    await viewModel.closeDay();
-    final day = app.deps.days.dayFor(date)!;
-    expect(day.morning!.goal, 'a short walk');
-    expect(day.evening!.outcome, GoalOutcome.did);
-    expect(day.evening!.goodThing, 'rest');
-    expect(app.deps.days.noteFor(date, NoteAuthor.cocoa)!.text, 'My words.');
+  test('Cocoa looks cool, warming, warm, then cosy', () async {
+    final (_, viewModel) = await start();
+    final looks = <String>[viewModel.expression];
+    for (var i = 0; i < 3; i++) {
+      viewModel.next();
+      looks.add(viewModel.expression);
+    }
+    expect(looks, ['cool', 'warming', 'warm', 'cosy']);
   });
 
-  test('with no goal and everything skipped, the day still closes', () async {
+  test('shows this morning, and the visit counts at the rewards', () async {
     final (app, viewModel) = await start();
-    expect(viewModel.goal, isNull);
+    expect(viewModel.thisMorning, 'hopeful');
     viewModel
+      ..next()
+      ..setFeeling(Feeling.tired)
+      ..next()
+      ..setGoodKind(GoodKind.rest)
+      ..next();
+    expect(app.deps.visits.progress.eveningsCounted, 0);
+    expect(app.deps.days.dayFor(date)!.evening, isNull);
+
+    expect(await viewModel.finish(), isTrue);
+    expect(viewModel.step, EveningViewModel.rewardsStep);
+    final day = app.deps.days.dayFor(date)!;
+    expect(day.morning!.checkIn.feeling, Feeling.hopeful);
+    expect(day.evening!.checkIn.feeling, Feeling.tired);
+    expect(day.evening!.goodThing, 'rest');
+    expect(day.evening!.outcome, isNull);
+    final progress = app.deps.visits.progress;
+    expect(progress.eveningsCounted, 1);
+    expect(viewModel.result!.star!.star, 1);
+    expect(viewModel.result!.star!.goodThing, 'rest');
+  });
+
+  test('a good thing in the user\'s own words goes under the star', () async {
+    final (app, viewModel) = await start();
+    viewModel
+      ..setGoodKind(GoodKind.own)
+      ..setGoodText('  soup  ');
+    await viewModel.finish();
+    expect(viewModel.result!.star!.goodThing, 'soup');
+    expect(app.deps.days.dayFor(date)!.evening!.goodText, 'soup');
+  });
+
+  test('with everything skipped, the evening still counts', () async {
+    final (app, viewModel) = await start();
+    viewModel
+      ..next()
+      ..setFeeling(Feeling.calm)
       ..skipFeeling()
-      ..skipDay();
-    await viewModel.closeDay();
+      ..setGoodKind(GoodKind.own)
+      ..skipGoodThing();
+    expect(viewModel.step, EveningViewModel.goodnightStep);
+    await viewModel.finish();
     final evening = app.deps.days.dayFor(date)!.evening!;
     expect(evening.checkIn.feeling, isNull);
-    expect(evening.outcome, isNull);
-    expect(evening.goodThing, isNull);
+    expect(evening.goodKind, isNull);
+    expect(viewModel.result!.star!.goodThing, isNull);
+    expect(app.deps.visits.progress.eveningsCounted, 1);
   });
 
-  test('a day closed after 04:00 stays with the day it started', () async {
+  test('the 7th star completes a constellation', () async {
     final (app, viewModel) = await start();
-    app.time = DateTime(2026, 11, 27, 4, 5);
-    await viewModel.closeDay();
-    expect(app.deps.days.dayFor(date)!.eveningDone, isTrue);
+    for (var d = 1; d <= 6; d++) {
+      await app.deps.visits.record(
+        Visit(
+          day: DateTime(2026, 11, 26 - d),
+          kind: VisitKind.evening,
+          completedAt: DateTime(2026, 11, 26 - d, 21),
+        ),
+      );
+    }
+    await viewModel.finish();
+    expect(viewModel.result!.star!.completesConstellation, isTrue);
   });
 
-  test('clearing the note removes the one stored for that day', () async {
+  test(
+    'back steps back, and leaves from the first step and the rewards',
+    () async {
+      final (_, viewModel) = await start();
+      viewModel.next();
+      expect(viewModel.back(), isTrue);
+      expect(viewModel.back(), isFalse);
+      await viewModel.finish();
+      expect(viewModel.back(), isFalse);
+    },
+  );
+
+  test('an unfinished evening comes back until it is over', () async {
     final (app, viewModel) = await start();
-    await app.deps.days.save(
-      app.deps.days.dayFor(date)!,
-      note: Note(date: date, from: NoteAuthor.cocoa, text: 'An older note.'),
-    );
-    viewModel.editNote('  ');
-    expect(await viewModel.closeDay(), isTrue);
-    expect(app.deps.days.noteFor(date, NoteAuthor.cocoa), isNull);
-    await app.deps.days.load();
-    expect(app.deps.days.noteFor(date, NoteAuthor.cocoa), isNull);
-  });
-
-  test('a failed save can be tried again', () async {
-    final (app, viewModel) = await start();
-    await app.deps.database.customStatement(
-      'ALTER TABLE days RENAME TO days_away',
-    );
-    expect(await viewModel.closeDay(), isFalse);
-    expect(viewModel.failed, isTrue);
-    expect(viewModel.saving, isFalse);
-  });
-
-  test('once edited, the note keeps the user\'s words', () async {
-    final (_, viewModel) = await start(goal: 'a short walk');
     viewModel
-      ..setFeeling(Feeling.tired)
-      ..editNote('My words.')
-      ..setFeeling(Feeling.calm)
-      ..setOutcome(GoalOutcome.did)
-      ..setGoodKind(GoodKind.rest)
-      ..skipDay();
-    expect(viewModel.note, 'My words.');
-  });
-
-  test('an unfinished evening comes back until the day ends', () async {
-    final (app, first) = await start();
-    first
-      ..setFeeling(Feeling.tired)
-      ..setWhy('long day')
+      ..next()
+      ..setFeeling(Feeling.low)
       ..next()
       ..setGoodKind(GoodKind.own)
-      ..setGoodText('Soup')
-      ..next()
-      ..editNote('Mine.');
+      ..setGoodText('a kind word');
     await pumpEventQueue();
     await app.deps.data.loadAll();
-
-    EveningViewModel open() {
-      final viewModel = EveningViewModel(
-        clock: app.deps.clock,
-        days: app.deps.days,
-        settings: app.deps.settings,
-        drafts: app.deps.drafts,
-      );
-      addTearDown(viewModel.dispose);
-      return viewModel;
-    }
-
-    final again = open();
-    expect(again.step, 2);
-    expect(again.checkIn.why, 'long day');
-    expect(again.goodText, 'Soup');
-    expect(again.note, 'Mine.');
-    await again.closeDay();
-    expect(app.deps.progress.all, isEmpty);
-
-    await app.deps.days.remove(date);
-    open().setFeeling(Feeling.low);
-    app.pass(const Duration(days: 1));
-    await app.deps.drafts.purge(now: app.time, eveningMinutes: 21 * 60);
-    expect(app.deps.progress.all, isEmpty);
+    final again = open(app);
+    expect(again.step, EveningViewModel.goodThingStep);
+    expect(again.checkIn.feeling, Feeling.low);
+    expect(again.goodText, 'a kind word');
   });
+
+  test('a failed save can be tried again, and counts nothing', () async {
+    final (app, viewModel) = await start();
+    await app.deps.database.customStatement(
+      'ALTER TABLE visits RENAME TO visits_away',
+    );
+    expect(await viewModel.finish(), isFalse);
+    expect(viewModel.failed, isTrue);
+    expect(app.deps.visits.progress.eveningsCounted, 0);
+    await app.deps.database.customStatement(
+      'ALTER TABLE visits_away RENAME TO visits',
+    );
+    expect(await viewModel.finish(), isTrue);
+    expect(app.deps.visits.progress.eveningsCounted, 1);
+  });
+}
+
+EveningViewModel open(TestApp app) {
+  final viewModel = EveningViewModel(
+    clock: app.deps.clock,
+    days: app.deps.days,
+    visits: app.deps.visits,
+    settings: app.deps.settings,
+    drafts: app.deps.drafts,
+  );
+  addTearDown(viewModel.dispose);
+  return viewModel;
 }

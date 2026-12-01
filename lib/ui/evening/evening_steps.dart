@@ -7,19 +7,33 @@ import 'package:flutter/material.dart';
 import '../../domain/models/day_record.dart';
 import '../common/character.dart';
 import '../common/check_in_form.dart';
+import '../common/chip_group.dart';
 import '../common/info_card.dart';
+import '../common/labelled_field.dart';
+import '../common/rewards_view.dart';
 import '../common/save_failed.dart';
 import 'evening_view_model.dart';
-import '../common/labelled_field.dart';
-import '../common/chip_group.dart';
 
 const _gap = SizedBox(height: 16);
 
-/// Screen H.
+CharacterSays _cocoa(EveningViewModel viewModel, String words) => CharacterSays(
+  character: Character.cocoa,
+  words: words,
+  expression: viewModel.expression,
+);
+
+/// Warm the milk.
+List<Widget> milkStep(EveningViewModel viewModel) => [
+  _cocoa(viewModel, strings.cocoaStarts),
+  _gap,
+  FilledButton(onPressed: viewModel.next, child: Text(strings.warmTheMilk)),
+];
+
+/// How are you now?
 List<Widget> howNowStep(EveningViewModel viewModel) {
   final morning = viewModel.thisMorning;
   return [
-    CharacterSays(character: Character.cocoa, words: viewModel.question),
+    _cocoa(viewModel, viewModel.question),
     _gap,
     InfoCard(
       title: morning == null
@@ -38,7 +52,7 @@ List<Widget> howNowStep(EveningViewModel viewModel) {
       onWhy: viewModel.setWhy,
     ),
     _gap,
-    FilledButton(onPressed: viewModel.next, child: Text(strings.next)),
+    FilledButton(onPressed: viewModel.next, child: Text(strings.stirItIn)),
     TextButton(
       onPressed: viewModel.skipFeeling,
       child: Text(strings.skipForTonight),
@@ -46,92 +60,63 @@ List<Widget> howNowStep(EveningViewModel viewModel) {
   ];
 }
 
-/// Screen I.
-List<Widget> theDayStep(EveningViewModel viewModel) {
-  final goal = viewModel.goal;
-  return [
-    CharacterSays(
-      character: Character.cocoa,
-      words: goal == null ? strings.oneGoodThing : strings.toastPassedOn,
-    ),
-    _gap,
-    if (goal != null) ...[
-      Card(
-        child: Padding(padding: const EdgeInsets.all(16), child: Text(goal)),
-      ),
-      Text(strings.howDidItGo),
-      const SizedBox(height: 8),
-      ChipGroup(
-        children: [
-          for (final outcome in GoalOutcome.values)
-            ChoiceChip(
-              label: Text(outcome.label, softWrap: true, maxLines: 3),
-              selected: viewModel.outcome == outcome,
-              onSelected: (selected) =>
-                  viewModel.setOutcome(selected ? outcome : null),
-            ),
-        ],
-      ),
-      if (viewModel.outcome != null) Text(strings.dayIsDone),
-      _gap,
-      Text(strings.oneGoodThing),
-    ],
-    ChipGroup(
-      children: [
-        for (final kind in GoodKind.values)
-          ChoiceChip(
-            label: Text(kind.label, softWrap: true, maxLines: 3),
-            selected: viewModel.goodKind == kind,
-            onSelected: (selected) =>
-                viewModel.setGoodKind(selected ? kind : null),
-          ),
-      ],
-    ),
-    if (viewModel.goodKind == GoodKind.own) ...[
-      const SizedBox(height: 8),
-      LabelledField(
-        label: strings.goodField,
-        child: TextFormField(
-          initialValue: viewModel.goodText,
-          maxLength: 120,
-          autofocus: true,
-          onChanged: viewModel.setGoodText,
-          decoration: const InputDecoration(border: OutlineInputBorder()),
+/// Stirred in: one good thing.
+List<Widget> goodThingStep(EveningViewModel viewModel) => [
+  _cocoa(viewModel, strings.oneGoodThing),
+  _gap,
+  ChipGroup(
+    children: [
+      for (final kind in GoodKind.values)
+        ChoiceChip(
+          label: Text(kind.label, softWrap: true, maxLines: 3),
+          selected: viewModel.goodKind == kind,
+          onSelected: (selected) =>
+              viewModel.setGoodKind(selected ? kind : null),
         ),
-      ),
     ],
-    _gap,
-    FilledButton(onPressed: viewModel.next, child: Text(strings.next)),
-    TextButton(onPressed: viewModel.skipDay, child: Text(strings.skip)),
-  ];
-}
+  ),
+  if (viewModel.goodKind == GoodKind.own) ...[
+    const SizedBox(height: 8),
+    LabelledField(
+      label: strings.goodField,
+      child: TextFormField(
+        initialValue: viewModel.goodText,
+        maxLength: 120,
+        autofocus: true,
+        onChanged: viewModel.setGoodText,
+        decoration: const InputDecoration(border: OutlineInputBorder()),
+      ),
+    ),
+  ],
+  _gap,
+  FilledButton(
+    onPressed: viewModel.next,
+    child: Text(strings.addCreamAndMarshmallow),
+  ),
+  TextButton(onPressed: viewModel.skipGoodThing, child: Text(strings.skip)),
+];
 
-/// Screen J.
+/// Cream and a marshmallow: the closing words.
 List<Widget> goodnightStep(
   EveningViewModel viewModel, {
-  required VoidCallback onBreath,
-  required VoidCallback onClose,
+  required VoidCallback onDone,
 }) => [
-  CharacterSays(character: Character.cocoa, words: viewModel.goodnight),
+  _cocoa(viewModel, viewModel.goodnight),
   _gap,
-  LabelledField(
-    label: strings.noteForToastField,
-    child: TextFormField(
-      initialValue: viewModel.note,
-      minLines: 2,
-      maxLines: null,
-      onChanged: viewModel.editNote,
-      decoration: const InputDecoration(border: OutlineInputBorder()),
-    ),
-  ),
-  _gap,
-  OutlinedButton(onPressed: onBreath, child: Text(strings.oneSlowBreath)),
-  _gap,
-  Text(strings.staysQuiet),
-  const SizedBox(height: 8),
   if (viewModel.failed) const SaveFailed(),
   FilledButton(
-    onPressed: viewModel.saving ? null : onClose,
-    child: Text(strings.closeTheDay),
+    onPressed: viewModel.saving ? null : onDone,
+    child: Text(strings.next),
   ),
+];
+
+/// What happened.
+List<Widget> eveningRewardsStep(
+  BuildContext context,
+  EveningViewModel viewModel, {
+  required VoidCallback onDone,
+}) => [
+  if (viewModel.result != null) ...rewardsView(context, viewModel.result!),
+  _gap,
+  FilledButton(onPressed: onDone, child: Text(strings.goodnightButton)),
 ];

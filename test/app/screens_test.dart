@@ -56,7 +56,11 @@ void main() {
     await tester.runAsync(() async {
       await app.deps.load();
       await app.deps.settings.save(const AppSettings(firstRunDone: true));
-      await seedSampleDays(app.deps.days, DateTime(2026, 11, 26));
+      await seedSampleDays(
+        app.deps.days,
+        app.deps.visits,
+        DateTime(2026, 11, 26),
+      );
     });
     await tester.pumpWidget(BookendsApp(dependencies: app.deps));
     await tester.pumpAndSettle();
@@ -69,7 +73,7 @@ void main() {
   }
 
   Future<void> visitEverything(WidgetTester tester, TestApp app) async {
-    await tap(tester, 'Steady');
+    await tap(tester, 'Breathe & focus');
     await tap(tester, 'Breathe');
     expect(find.text('breathe in'), findsOneWidget);
     await tap(tester, 'Box');
@@ -96,7 +100,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tap(tester, 'Skip');
     expect(find.text("Nice work. That's done."), findsOneWidget);
-    await tap(tester, 'Back to Today');
+    await tap(tester, 'Back to the kitchen');
     await tester.pumpAndSettle();
 
     await tap(tester, 'Look back');

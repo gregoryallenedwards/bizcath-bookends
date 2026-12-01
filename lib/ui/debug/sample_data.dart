@@ -1,13 +1,19 @@
 // Copyright the BizCath contributors.
 import '../../data/repositories/day_repository.dart';
+import '../../data/repositories/visit_repository.dart';
 import '../../domain/models/day_record.dart';
 import '../../domain/models/feeling.dart';
 import '../../domain/models/note.dart';
+import '../../domain/models/visit.dart';
 
 /// Thirty varied days before [today], for the debug menu. Days outside end
 /// lighter, so "What we've noticed" has something to say. A day that already
 /// has something stored is left alone.
-Future<void> seedSampleDays(DayRepository days, DateTime today) async {
+Future<void> seedSampleDays(
+  DayRepository days,
+  VisitRepository visits,
+  DateTime today,
+) async {
   const mornings = Feeling.values;
   for (var back = 1; back <= 30; back++) {
     final date = DateTime(today.year, today.month, today.day - back);
@@ -50,5 +56,20 @@ Future<void> seedSampleDays(DayRepository days, DateTime today) async {
         text: 'A sample note. Be gentle with them in the morning.',
       ),
     );
+    // What the sample days finished counts as visits.
+    if (back % 9 != 0) {
+      await visits.record(
+        Visit(day: date, kind: VisitKind.morning, completedAt: at(7)),
+      );
+    }
+    if (back % 11 != 0) {
+      await visits.record(
+        Visit(
+          day: date,
+          kind: VisitKind.evening,
+          completedAt: at(back % 5 == 0 ? 23 : 21),
+        ),
+      );
+    }
   }
 }

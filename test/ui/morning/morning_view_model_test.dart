@@ -2,7 +2,7 @@
 import 'package:bookends/domain/models/day_record.dart';
 import 'package:bookends/domain/models/feeling.dart';
 import 'package:bookends/domain/models/line.dart';
-import 'package:bookends/domain/models/note.dart';
+import 'package:bookends/domain/models/visit.dart';
 import 'package:bookends/ui/morning/morning_view_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -13,115 +13,95 @@ void main() {
   late MorningViewModel viewModel;
   final date = DateTime(2026, 11, 26);
 
-  setUp(() async {
-    app = await TestApp.loaded();
-    viewModel = MorningViewModel(
+  MorningViewModel open() {
+    final next = MorningViewModel(
       clock: app.deps.clock,
       days: app.deps.days,
+      visits: app.deps.visits,
       lines: app.deps.lines,
       settings: app.deps.settings,
       reminders: app.deps.reminders,
       drafts: app.deps.drafts,
     );
+    addTearDown(next.dispose);
+    return next;
+  }
+
+  setUp(() async {
+    app = await TestApp.loaded();
+    viewModel = open();
   });
   tearDown(() async {
-    viewModel.dispose();
     await app.deps.close();
   });
 
-  test('suggestions follow the feeling, one at a time', () {
-    viewModel.setFeeling(Feeling.low);
-    expect(viewModel.suggestion, 'open a window');
-    expect(viewModel.goal, 'open a window');
-    viewModel.another();
-    expect(viewModel.suggestion, 'one shower');
-    expect(viewModel.goal, 'one shower');
-    viewModel.setFeeling(Feeling.tired);
-    expect(viewModel.goal, 'one early night');
+  test('Toast looks sleepy, warm, happy, then beaming', () {
+    final looks = <String>[viewModel.expression];
+    for (var i = 0; i < 3; i++) {
+      viewModel.next();
+      looks.add(viewModel.expression);
+    }
+    expect(looks, ['sleepy', 'warm', 'happy', 'beaming']);
   });
 
-  test('"Next" takes the suggestion, "No goal today" takes none', () async {
+  test('Toast says one encouraging sentence for the feeling', () {
+    viewModel.setFeeling(Feeling.tired);
+    expect(viewModel.encouragement, 'Tired is allowed.');
+    viewModel.setFeeling(null);
+    expect(viewModel.encouragement, isNotEmpty);
+    expect(viewModel.encouragement.contains('\n'), isFalse);
+  });
+
+  test('the visit counts only when the rewards are reached', () async {
     viewModel
       ..next()
-      ..next();
-    expect(viewModel.goal, viewModel.suggestion);
-    viewModel
-      ..back()
-      ..noGoal();
-    expect(viewModel.goal, isNull);
-    // Back again, and "Next" takes the suggestion that is showing.
-    viewModel
-      ..back()
-      ..next();
-    expect(viewModel.goal, viewModel.suggestion);
-    await viewModel.finish();
-    expect(
-      app.deps.days.dayFor(date)!.morning!.goalSource,
-      GoalSource.suggested,
-    );
-  });
-
-  test('a strength can be cleared and is not kept without a feeling', () async {
-    viewModel
-      ..setFeeling(Feeling.calm)
-      ..setStrength(Strength.aLot)
-      ..setStrength(null);
-    expect(viewModel.checkIn.strength, isNull);
-    viewModel
-      ..setStrength(Strength.aLot)
-      ..setFeeling(null);
-    await viewModel.finish();
-    expect(app.deps.days.dayFor(date)!.morning!.checkIn.strength, isNull);
-  });
-
-  test('a failed save can be tried again', () async {
-    await app.deps.database.customStatement(
-      'ALTER TABLE days RENAME TO days_away',
-    );
-    expect(await viewModel.finish(), isFalse);
-    expect(viewModel.failed, isTrue);
-    expect(viewModel.saving, isFalse);
-    expect(app.platform.permissionAsks, 0);
-    await app.deps.database.customStatement(
-      'ALTER TABLE days_away RENAME TO days',
-    );
-    expect(await viewModel.finish(), isTrue);
-    expect(viewModel.failed, isFalse);
-  });
-
-  test('saves the morning, the line and the note for Cocoa', () async {
-    viewModel
       ..setFeeling(Feeling.hopeful)
       ..setStrength(Strength.aLot)
       ..next()
-      ..writeOwn()
-      ..setOwnGoal(' ring the plumber ')
       ..next();
     final line = viewModel.line.id;
+    expect(viewModel.step, MorningViewModel.jamStep);
+    expect(app.deps.visits.progress.morningsCounted, 0);
     expect(app.deps.days.dayFor(date), isNull);
 
-    await viewModel.finish();
+    expect(await viewModel.finish(), isTrue);
+    expect(viewModel.step, MorningViewModel.rewardsStep);
+    expect(app.deps.visits.progress.morningsCounted, 1);
     final morning = app.deps.days.dayFor(date)!.morning!;
+    expect(morning.checkIn.feeling, Feeling.hopeful);
     expect(morning.checkIn.strength, Strength.aLot);
-    expect(morning.goal, 'ring the plumber');
-    expect(morning.goalSource, GoalSource.own);
     expect(morning.lineId, line);
-    expect(
-      app.deps.days.noteFor(date, NoteAuthor.toast)!.text,
-      contains('carrying ring the plumber'),
-    );
+    expect(morning.lineText, viewModel.line.text);
+    // There is no goal.
+    expect(morning.goal, isNull);
+    expect(morning.goalSource, GoalSource.none);
   });
 
-  test('skipping stores no feeling and no goal', () async {
-    viewModel
-      ..setFeeling(Feeling.calm)
-      ..skipFeeling()
-      ..noGoal();
-    expect(viewModel.step, 2);
+  test('the rewards are the plant growing, on a first morning', () async {
     await viewModel.finish();
-    final morning = app.deps.days.dayFor(date)!.morning!;
-    expect(morning.checkIn.feeling, isNull);
-    expect(morning.goalSource, GoalSource.none);
+    final result = viewModel.result!;
+    expect(result.plant!.stage, 2);
+    expect(result.plant!.plant, 0);
+    expect(result.item, isNull);
+    expect(result.daysThisWeek, 1);
+  });
+
+  test('skipping stores no feeling', () async {
+    viewModel
+      ..next()
+      ..setFeeling(Feeling.calm)
+      ..skipFeeling();
+    expect(viewModel.step, MorningViewModel.butterStep);
+    await viewModel.finish();
+    expect(app.deps.days.dayFor(date)!.morning!.checkIn.feeling, isNull);
+  });
+
+  test('the evening already done is kept', () async {
+    final evening = Evening(completedAt: DateTime(2026, 11, 26, 21));
+    await app.deps.days.save(DayRecord(date: date, evening: evening));
+    await viewModel.finish();
+    expect(app.deps.days.dayFor(date)!.evening, isNotNull);
+    expect(app.deps.days.dayFor(date)!.morning, isNotNull);
   });
 
   // Android itself makes sure the user is only asked once.
@@ -130,57 +110,68 @@ void main() {
     await viewModel.finish();
     expect(app.platform.permissionAsks, 1);
     app.pass(const Duration(days: 1));
-    final next = MorningViewModel(
-      clock: app.deps.clock,
-      days: app.deps.days,
-      lines: app.deps.lines,
-      settings: app.deps.settings,
-      reminders: app.deps.reminders,
-      drafts: app.deps.drafts,
-    );
-    addTearDown(next.dispose);
-    await next.finish();
+    await open().finish();
     expect(app.platform.permissionAsks, 2);
   });
 
-  test('back steps back and then leaves', () {
-    viewModel.next();
-    expect(viewModel.back(), isTrue);
-    expect(viewModel.back(), isFalse);
-  });
+  test(
+    'back steps back, and leaves from the first step and the rewards',
+    () async {
+      viewModel.next();
+      expect(viewModel.back(), isTrue);
+      expect(viewModel.back(), isFalse);
+      await viewModel.finish();
+      expect(viewModel.back(), isFalse);
+      expect(viewModel.step, MorningViewModel.rewardsStep);
+    },
+  );
 
   test('an unfinished morning comes back until the evening time', () async {
     viewModel
-      ..setFeeling(Feeling.hopeful)
       ..next()
-      ..writeOwn()
-      ..setOwnGoal('ring the plumber');
+      ..setFeeling(Feeling.hopeful)
+      ..next();
     final line = viewModel.line.id;
     await pumpEventQueue();
     await app.deps.data.loadAll();
 
-    MorningViewModel open() {
-      final next = MorningViewModel(
-        clock: app.deps.clock,
-        days: app.deps.days,
-        lines: app.deps.lines,
-        settings: app.deps.settings,
-        reminders: app.deps.reminders,
-        drafts: app.deps.drafts,
-      );
-      addTearDown(next.dispose);
-      return next;
-    }
-
     final again = open();
-    expect(again.step, 1);
+    expect(again.step, MorningViewModel.butterStep);
     expect(again.checkIn.feeling, Feeling.hopeful);
-    expect(again.goal, 'ring the plumber');
     expect(again.line.id, line);
 
     app.time = DateTime(2026, 11, 26, 21, 30);
     await app.deps.drafts.purge(now: app.time, eveningMinutes: 21 * 60 + 30);
-    expect(open().step, 0);
+    expect(open().step, MorningViewModel.breadStep);
+  });
+
+  test('a counted morning leaves no draft to come back to', () async {
+    viewModel
+      ..next()
+      ..next()
+      ..next();
+    await viewModel.finish();
+    await pumpEventQueue();
+    await app.deps.data.loadAll();
+    expect(open().step, MorningViewModel.breadStep);
+  });
+
+  test('a failed save can be tried again, and counts nothing', () async {
+    await app.deps.database.customStatement(
+      'ALTER TABLE visits RENAME TO visits_away',
+    );
+    expect(await viewModel.finish(), isFalse);
+    expect(viewModel.failed, isTrue);
+    expect(viewModel.saving, isFalse);
+    expect(viewModel.step, isNot(MorningViewModel.rewardsStep));
+    expect(app.platform.permissionAsks, 0);
+    expect(app.deps.visits.progress.morningsCounted, 0);
+    await app.deps.database.customStatement(
+      'ALTER TABLE visits_away RENAME TO visits',
+    );
+    expect(await viewModel.finish(), isTrue);
+    expect(viewModel.failed, isFalse);
+    expect(app.deps.visits.progress.morningsCounted, 1);
   });
 
   test('each day keeps the line as it was shown', () async {
@@ -202,9 +193,13 @@ void main() {
     await app.deps.lines.deleteOwn(own.id);
     expect(app.deps.lines.shownOn(stored())!.text, 'My line.');
     expect(app.deps.lines.shownOn(stored())!.source, LineSource.own);
+  });
 
-    // A morning stores the words it showed.
+  test('a second morning on a day does not count again', () async {
     await viewModel.finish();
-    expect(stored()!.lineText, viewModel.line.text);
+    await app.deps.visits.record(
+      Visit(day: date, kind: VisitKind.morning, completedAt: app.time),
+    );
+    expect(app.deps.visits.progress.morningsCounted, 1);
   });
 }

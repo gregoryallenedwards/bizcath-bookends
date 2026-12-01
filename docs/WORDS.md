@@ -31,7 +31,7 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | `share` | Share a line | spec | Share |
 | `later` | Items not built yet | spec | later |
 | `steady` | Floating button and screen title | spec | Steady |
-| `backToToday` | End of Refocus and Focus session | builder placeholder | Back to Today |
+| `backToToday` | End of Refocus and Focus session | builder placeholder | Back to the kitchen |
 | `backToSession` | Today, while a focus session is under way | spec | Back to your session |
 
 ### Tabs
@@ -55,7 +55,7 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | `evening` | First run time row; day detail heading | spec | Evening |
 | `firstName` | First run 2 field | builder placeholder | Your first name (optional) |
 | `notMedical` | First run 3 and About | spec | Bookends is not a medical or crisis service. |
-| `goToToday` | First run 3 button | builder placeholder | Go to Today |
+| `goToToday` | First run 3 button | builder placeholder | Go to the kitchen |
 | `timesOrder` | First run and Settings: evening not later than morning | builder placeholder | Pick an evening time later than the morning reminder. |
 | `saveFailed` | A morning or evening that could not be saved | spec | Couldn't save. Try again. |
 
@@ -94,7 +94,7 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 
 | Key | Where | Source | English |
 |---|---|---|---|
-| `morningStep` | Screens B to D title | spec | Morning · {step} of 3 |
+| `morningStep` | Screens B to D title | spec | Morning · {step} of 5 |
 | `toastQuestion1` | Screen B, rotating | spec | Morning! How are you feeling? |
 | `toastQuestion2` | Screen B, rotating | spec | How are you, this morning? |
 | `toastQuestion3` | Screen B, rotating | spec | Before we start: how are you? |
@@ -119,7 +119,7 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 
 | Key | Where | Source | English |
 |---|---|---|---|
-| `eveningStep` | Screens H to J title | spec | Evening · {step} of 3 |
+| `eveningStep` | Screens H to J title | spec | Evening · {step} of 5 |
 | `cocoaQuestion1` | Screen H, rotating | spec | Evening. How are you feeling now? |
 | `cocoaQuestion2` | Screen H, rotating | spec | There you are. How are you now? |
 | `cocoaQuestion3` | Screen H, rotating | spec | The day's nearly done. How are you? |
@@ -443,6 +443,185 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | `widgetHowNow` | Widget in the evening | spec | How are you now? |
 | `widgetThisMorning` | Widget footer in the evening | spec | This morning: {feeling} |
 | `widgetNoCheckIn` | Widget footer in the evening | spec | No check-in this morning |
+
+### Kitchen and visits
+
+| Key | Where | Source | English |
+|---|---|---|---|
+| `tabKitchen` | Bottom navigation | spec | Kitchen |
+| `makeToast` | Kitchen button, mornings | spec | Make Toast |
+| `makeCocoa` | Kitchen button, evenings | spec | Make Cocoa |
+| `characterLine` | Kitchen: character and expression | spec | {name} · {expression} |
+| `toastDoneToday` | Kitchen, morning window, visit done | spec | Toast's done for today. |
+| `cocoaDoneToday` | Kitchen, evening window, visit done | spec | Cocoa's done for today. Sleep well. |
+| `sectionKitchen` | Kitchen heading | spec | YOUR KITCHEN |
+| `sectionWindowsill` | Kitchen heading | spec | TOAST'S WINDOWSILL |
+| `sectionSky` | Kitchen heading | spec | COCOA'S NIGHT SKY |
+| `sectionWeek` | Kitchen heading | spec | THIS WEEK |
+| `kitchenOf` | Kitchen: which kitchen | spec | {name} (kitchen {n} of {total}) |
+| `onTheShelves` | Kitchen: items in this kitchen | spec | On the shelves: {items} |
+| `broughtWithYou` | Kitchen: items from earlier kitchens | spec | Brought with you: {items} |
+| `noneYet` | Kitchen: an empty list | spec | (none yet) |
+| `growingNow` | Kitchen: the plant growing | spec | Growing now: {plant}, {stage} (stage {n} of {total}) |
+| `onTheWindowsill` | Kitchen: plants fully grown | spec | On the windowsill: {plants} |
+| `constellationStars` | Kitchen: the constellation being made | spec | {name}: {n} of {total} stars |
+| `constellationsFinished` | Kitchen: finished constellations | spec | Constellations finished: {names} |
+| `daysThisWeek` | Kitchen: days counted this week | spec | {count, plural, =0{A fresh week with Toast and Cocoa} =1{1 day with Toast and Cocoa} other{{count} days with Toast and Cocoa}} |
+| `nextItemDay2` | Kitchen: this week, fewer than 2 days | spec | Next: something new on day 2 · a special week at day 5 |
+| `nextItemDay4` | Kitchen: this week, 2 or 3 days | spec | Next: something new on day 4 · a special week at day 5 |
+| `nextSpecial` | Kitchen: this week, 4 days | spec | Next: a special week at day 5 |
+| `weekSpecial` | Kitchen: this week, 5 days or more | spec | A special week. Anything more is a bonus. |
+| `breatheAndFocus` | Kitchen button to the daytime moment | spec | Breathe & focus |
+| `expSleepy` | Expression of Toast or Cocoa, in words | spec | sleepy |
+| `expWarm` | Expression of Toast or Cocoa, in words | spec | warm |
+| `expHappy` | Expression of Toast or Cocoa, in words | spec | happy |
+| `expBeaming` | Expression of Toast or Cocoa, in words | spec | beaming |
+| `expCool` | Expression of Toast or Cocoa, in words | spec | cool |
+| `expWarming` | Expression of Toast or Cocoa, in words | spec | warming |
+| `expCosy` | Expression of Toast or Cocoa, in words | spec | cosy |
+| `toastTheBread` | Morning visit, first step button | spec | Toast the bread |
+| `addButter` | Morning visit, button | spec | Add butter |
+| `addJam` | Morning visit, button | spec | Add jam |
+| `toastWakes` | Morning visit, first step, Toast says | builder placeholder | Good morning. Shall we get toasting? |
+| `warmTheMilk` | Evening visit, first step button | spec | Warm the milk |
+| `stirItIn` | Evening visit, button | spec | Stir it in |
+| `addCreamAndMarshmallow` | Evening visit, button | spec | Add cream and a marshmallow |
+| `cocoaStarts` | Evening visit, first step, Cocoa says | builder placeholder | Good evening. Shall we warm the milk? |
+| `goodnightButton` | Evening rewards, button | spec | Goodnight |
+| `whatHappened` | Rewards screen title | builder placeholder | What happened |
+| `plantGrew` | Rewards after a morning | spec | Your {plant} grew: now {stage} (stage {n} of {total}). |
+| `plantDone` | Rewards after a morning | spec | Your {plant} is fully grown and joins the windowsill. A new {next} seed is planted. |
+| `newItem` | Rewards: an item arrived | spec | Something new in the kitchen: {item}. |
+| `newStar` | Rewards after an evening | spec | A new star in {constellation} ({n} of {total}). |
+| `thisStar` | Rewards after an evening, with a good thing | spec | This star: {good}. |
+| `constellationComplete` | Rewards after an evening | spec | {name} is complete. A new constellation begins: {next}. |
+| `celebrationToast` | Weekly celebration, Toast | spec | Five days! Look at us. |
+| `celebrationCocoa` | Weekly celebration, Cocoa | spec | What a lovely week. Thank you for coming. |
+| `newKitchen` | Rewards: a move to the next kitchen | spec | Time for a new kitchen: {name}. Everything comes with you. |
+| `plantRepeat` | A plant name used again | spec | {name} {numeral} |
+| `constellationRepeat` | A constellation name used again | spec | {name} {numeral} |
+| `stageSeed` | Stage of a plant | spec | seed |
+| `stageSprout` | Stage of a plant | spec | sprout |
+| `stageLeafy` | Stage of a plant | spec | leafy |
+| `stageBudding` | Stage of a plant | spec | budding |
+| `stageInFlower` | Stage of a plant | spec | in flower |
+
+### Kitchen content
+
+| Key | Where | Source | English |
+|---|---|---|---|
+| `kitchen1Name` | Name of kitchen 1 | spec | The small kitchenette |
+| `kitchen1Desc` | What kitchen 1 has | spec | a two-ring hob, one window, one chair |
+| `kitchen2Name` | Name of kitchen 2 | spec | The bright kitchen |
+| `kitchen2Desc` | What kitchen 2 has | spec | a bigger window and a table for two |
+| `kitchen3Name` | Name of kitchen 3 | spec | The cottage kitchen |
+| `kitchen3Desc` | What kitchen 3 has | spec | a deep sink and a painted dresser |
+| `kitchen4Name` | Name of kitchen 4 | spec | The garden kitchen |
+| `kitchen4Desc` | What kitchen 4 has | spec | a door that opens onto a little garden |
+| `kitchen5Name` | Name of kitchen 5 | spec | The big warm kitchen |
+| `kitchen5Desc` | What kitchen 5 has | spec | a range cooker and a long table |
+| `kitchen1Small1` | Small item 1 of kitchen 1 | spec | kettle |
+| `kitchen1Small2` | Small item 2 of kitchen 1 | spec | tea towel |
+| `kitchen1Small3` | Small item 3 of kitchen 1 | spec | egg cup |
+| `kitchen1Small4` | Small item 4 of kitchen 1 | spec | jam jar |
+| `kitchen1Small5` | Small item 5 of kitchen 1 | spec | wooden spoon |
+| `kitchen1Small6` | Small item 6 of kitchen 1 | spec | sugar bowl |
+| `kitchen1Small7` | Small item 7 of kitchen 1 | spec | toast rack |
+| `kitchen1Small8` | Small item 8 of kitchen 1 | spec | salt and pepper |
+| `kitchen2Small1` | Small item 1 of kitchen 2 | spec | fruit bowl |
+| `kitchen2Small2` | Small item 2 of kitchen 2 | spec | honey pot |
+| `kitchen2Small3` | Small item 3 of kitchen 2 | spec | bread bin |
+| `kitchen2Small4` | Small item 4 of kitchen 2 | spec | measuring jug |
+| `kitchen2Small5` | Small item 5 of kitchen 2 | spec | oven gloves |
+| `kitchen2Small6` | Small item 6 of kitchen 2 | spec | a second mug |
+| `kitchen2Small7` | Small item 7 of kitchen 2 | spec | a spice rack |
+| `kitchen2Small8` | Small item 8 of kitchen 2 | spec | a biscuit tin |
+| `kitchen3Small1` | Small item 1 of kitchen 3 | spec | butter dish |
+| `kitchen3Small2` | Small item 2 of kitchen 3 | spec | cake stand |
+| `kitchen3Small3` | Small item 3 of kitchen 3 | spec | cheese board |
+| `kitchen3Small4` | Small item 4 of kitchen 3 | spec | a jug of flowers |
+| `kitchen3Small5` | Small item 5 of kitchen 3 | spec | a recipe card box |
+| `kitchen3Small6` | Small item 6 of kitchen 3 | spec | a tea caddy |
+| `kitchen3Small7` | Small item 7 of kitchen 3 | spec | a hook for aprons |
+| `kitchen3Small8` | Small item 8 of kitchen 3 | spec | a striped apron |
+| `kitchen4Small1` | Small item 1 of kitchen 4 | spec | watering can |
+| `kitchen4Small2` | Small item 2 of kitchen 4 | spec | flower pot |
+| `kitchen4Small3` | Small item 3 of kitchen 4 | spec | garden gloves |
+| `kitchen4Small4` | Small item 4 of kitchen 4 | spec | a basket |
+| `kitchen4Small5` | Small item 5 of kitchen 4 | spec | a bird feeder |
+| `kitchen4Small6` | Small item 6 of kitchen 4 | spec | a string of bunting |
+| `kitchen4Small7` | Small item 7 of kitchen 4 | spec | a pinboard |
+| `kitchen4Small8` | Small item 8 of kitchen 4 | spec | a doormat |
+| `kitchen5Small1` | Small item 1 of kitchen 5 | spec | candlesticks |
+| `kitchen5Small2` | Small item 2 of kitchen 5 | spec | a fruit press |
+| `kitchen5Small3` | Small item 3 of kitchen 5 | spec | a bread board |
+| `kitchen5Small4` | Small item 4 of kitchen 5 | spec | a pie dish |
+| `kitchen5Small5` | Small item 5 of kitchen 5 | spec | a gravy boat |
+| `kitchen5Small6` | Small item 6 of kitchen 5 | spec | a soup tureen |
+| `kitchen5Small7` | Small item 7 of kitchen 5 | spec | a big jug |
+| `kitchen5Small8` | Small item 8 of kitchen 5 | spec | a cake tin |
+| `kitchen1Important1` | Important item 1 of kitchen 1 | spec | a proper toaster |
+| `kitchen1Important2` | Important item 2 of kitchen 1 | spec | a milk pan |
+| `kitchen1Important3` | Important item 3 of kitchen 1 | spec | a cushion for the chair |
+| `kitchen1Important4` | Important item 4 of kitchen 1 | spec | a little radio |
+| `kitchen2Important1` | Important item 1 of kitchen 2 | spec | a teapot |
+| `kitchen2Important2` | Important item 2 of kitchen 2 | spec | a rug |
+| `kitchen2Important3` | Important item 3 of kitchen 2 | spec | a wall clock |
+| `kitchen2Important4` | Important item 4 of kitchen 2 | spec | a bookshelf of cookbooks |
+| `kitchen3Important1` | Important item 1 of kitchen 3 | spec | a painted dresser |
+| `kitchen3Important2` | Important item 2 of kitchen 3 | spec | a rocking chair |
+| `kitchen3Important3` | Important item 3 of kitchen 3 | spec | a pantry door |
+| `kitchen3Important4` | Important item 4 of kitchen 3 | spec | a window seat |
+| `kitchen4Important1` | Important item 1 of kitchen 4 | spec | a bench by the door |
+| `kitchen4Important2` | Important item 2 of kitchen 4 | spec | a herb planter |
+| `kitchen4Important3` | Important item 3 of kitchen 4 | spec | an outdoor lamp |
+| `kitchen4Important4` | Important item 4 of kitchen 4 | spec | a little greenhouse |
+| `kitchen5Important1` | Important item 1 of kitchen 5 | spec | a long table |
+| `kitchen5Important2` | Important item 2 of kitchen 5 | spec | a range cooker |
+| `kitchen5Important3` | Important item 3 of kitchen 5 | spec | an armchair by the fire |
+| `kitchen5Important4` | Important item 4 of kitchen 5 | spec | a grandfather clock |
+| `littleExtra1` | Little extra 1 | spec | another jam jar |
+| `littleExtra2` | Little extra 2 | spec | a new tea towel |
+| `littleExtra3` | Little extra 3 | spec | a fresh loaf |
+| `littleExtra4` | Little extra 4 | spec | a pot of honey |
+| `littleExtra5` | Little extra 5 | spec | a bag of marshmallows |
+| `littleExtra6` | Little extra 6 | spec | a new candle |
+| `littleExtra7` | Little extra 7 | spec | a postcard for the pinboard |
+| `littleExtra8` | Little extra 8 | spec | a pair of slippers by the door |
+| `keepsake1` | Keepsake 1 | spec | a photo frame |
+| `keepsake2` | Keepsake 2 | spec | a patchwork quilt |
+| `keepsake3` | Keepsake 3 | spec | a music box |
+| `keepsake4` | Keepsake 4 | spec | a snow globe |
+| `keepsake5` | Keepsake 5 | spec | a hand-written recipe |
+| `keepsake6` | Keepsake 6 | spec | a vase of sunflowers |
+| `plant1` | Plant 1 | spec | Basil |
+| `plant2` | Plant 2 | spec | Mint |
+| `plant3` | Plant 3 | spec | Chives |
+| `plant4` | Plant 4 | spec | Parsley |
+| `plant5` | Plant 5 | spec | Thyme |
+| `plant6` | Plant 6 | spec | Rosemary |
+| `plant7` | Plant 7 | spec | Lavender |
+| `plant8` | Plant 8 | spec | Chamomile |
+| `plant9` | Plant 9 | spec | Geranium |
+| `plant10` | Plant 10 | spec | Sunflower |
+| `constellation1` | Constellation 1 | spec | The Teaspoon |
+| `constellation2` | Constellation 2 | spec | The Kettle |
+| `constellation3` | Constellation 3 | spec | The Slipper |
+| `constellation4` | Constellation 4 | spec | The Open Door |
+| `constellation5` | Constellation 5 | spec | The Jam Jar |
+| `constellation6` | Constellation 6 | spec | The Warm Hands |
+| `constellation7` | Constellation 7 | spec | The Long Table |
+| `constellation8` | Constellation 8 | spec | The Window Seat |
+| `constellation9` | Constellation 9 | spec | The Lantern |
+| `constellation10` | Constellation 10 | spec | The Bread Loaf |
+| `constellation11` | Constellation 11 | spec | The Armchair |
+| `constellation12` | Constellation 12 | spec | The Little Boat |
+
+### Kitchen and visits
+
+| Key | Where | Source | English |
+|---|---|---|---|
+| `announceWithExpression` | Screen reader: a character and how they look | builder placeholder | {announcement}, {expression} |
 
 ## Android: launcher, notifications, widgets (`strings.xml`)
 

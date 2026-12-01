@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
-import '../today/today_view_model.dart';
+import '../kitchen/kitchen_view_model.dart';
 
 /// Bottom navigation around the four tabs. The Today tab, including the bar,
 /// is dark in the evening and at night.
@@ -17,7 +17,7 @@ class ShellScreen extends StatelessWidget {
   });
 
   final StatefulNavigationShell navigationShell;
-  final TodayViewModel todayViewModel;
+  final KitchenViewModel todayViewModel;
 
   @override
   Widget build(BuildContext context) {
@@ -37,8 +37,8 @@ class ShellScreen extends StatelessWidget {
               ),
               destinations: [
                 NavigationDestination(
-                  icon: const Icon(Icons.today_outlined),
-                  label: strings.tabToday,
+                  icon: const Icon(Icons.kitchen_outlined),
+                  label: strings.tabKitchen,
                 ),
                 NavigationDestination(
                   icon: const Icon(Icons.calendar_month_outlined),

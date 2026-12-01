@@ -49,59 +49,87 @@ void main() {
     await tapText(tester, 'Next');
     await tester.enterText(find.byType(TextFormField), 'Sam');
     await tapText(tester, 'Next');
-    await tapText(tester, 'Go to Today');
+    await tapText(tester, 'Go to the kitchen');
 
-    // Morning.
-    await tapText(tester, 'Start the day with Toast');
-    expect(find.text('Morning · 1 of 3'), findsOneWidget);
+    // Morning: Toast, step by step.
+    expect(find.text('Make Toast', skipOffstage: false), findsOneWidget);
+    await tapText(tester, 'Make Toast');
+    expect(find.text('Morning · 1 of 5'), findsOneWidget);
+    await tapText(tester, 'Toast the bread');
     await tapText(tester, 'tired');
-    await tapText(tester, 'Next');
-    await tapText(tester, 'Next');
+    await tapText(tester, 'Add butter');
+    expect(find.text('Tired is allowed.'), findsOneWidget);
+    await tapText(tester, 'Add jam');
     await tapText(tester, 'Save');
     await tapText(tester, 'Share');
     expect(app.share.shared, hasLength(1));
-    await tapText(tester, 'Have a good day');
-    expect(find.text('Toast is carrying'), findsOneWidget);
-
-    // Restart: the morning is still there.
-    await quit(tester, app);
-    app = await launch(tester, file, DateTime(2026, 11, 26, 22));
-    expect(find.text("Cocoa's here. How are you now?"), findsOneWidget);
-
-    // Evening.
-    await tapText(tester, 'Talk to Cocoa');
-    expect(find.text('tired'), findsNWidgets(2));
-    await tapText(tester, 'calm');
     await tapText(tester, 'Next');
     expect(
-      find.text('Toast passed this on from this morning:'),
+      find.text('Your Basil grew: now sprout (stage 2 of 5).'),
       findsOneWidget,
     );
-    expect(find.text('one early night'), findsOneWidget);
-    expect(find.text('How did it go?'), findsOneWidget);
-    await tapText(tester, 'Partly');
-    expect(find.textContaining('the day is done'), findsOneWidget);
+    await tapText(tester, 'Have a good day');
+    expect(
+      find.text("Toast's done for today.", skipOffstage: false),
+      findsOneWidget,
+    );
+    expect(
+      find.text(
+        'Growing now: Basil, sprout (stage 2 of 5)',
+        skipOffstage: false,
+      ),
+      findsOneWidget,
+    );
+
+    // Restart: the morning still counts.
+    await quit(tester, app);
+    app = await launch(tester, file, DateTime(2026, 11, 26, 22));
+    expect(find.text('COCOA · cool', skipOffstage: false), findsOneWidget);
+
+    // Evening: Cocoa, step by step.
+    await tapText(tester, 'Make Cocoa');
+    await tapText(tester, 'Warm the milk');
+    expect(find.text('tired'), findsNWidgets(2));
+    await tapText(tester, 'calm');
+    await tapText(tester, 'Stir it in');
     await tapText(tester, 'outside');
+    await tapText(tester, 'Add cream and a marshmallow');
     await tapText(tester, 'Next');
-    await tapText(tester, 'One slow breath');
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-    await tapText(tester, 'Close the day');
-    expect(find.textContaining('tired → calm'), findsOneWidget);
-    expect(find.textContaining('Good thing: outside'), findsOneWidget);
+    expect(find.text('A new star in The Teaspoon (1 of 7).'), findsOneWidget);
+    expect(find.text('This star: outside.'), findsOneWidget);
+    await tapText(tester, 'Goodnight');
+    expect(
+      find.text("Cocoa's done for today. Sleep well.", skipOffstage: false),
+      findsOneWidget,
+    );
+    expect(
+      find.text('The Teaspoon: 1 of 7 stars', skipOffstage: false),
+      findsOneWidget,
+    );
 
     // Next morning, after another restart.
     await quit(tester, app);
     app = await launch(tester, file, DateTime(2026, 11, 27, 8));
-    const note = 'Sam was calm tonight and partly did one early night.';
-    expect(find.textContaining(note), findsOneWidget);
-    expect(find.text('Last night you said: calm'), findsOneWidget);
-    await tapText(tester, 'Start the day with Toast');
-    expect(find.textContaining(note), findsOneWidget);
+    expect(find.text('Make Toast', skipOffstage: false), findsOneWidget);
+    expect(
+      find.text('1 day with Toast and Cocoa', skipOffstage: false),
+      findsOneWidget,
+    );
+    expect(
+      find.text(
+        'Growing now: Basil, sprout (stage 2 of 5)',
+        skipOffstage: false,
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.text('The Teaspoon: 1 of 7 stars', skipOffstage: false),
+      findsOneWidget,
+    );
     await quit(tester, app);
   });
 
-  testWidgets('the debug menu moves Today through all four states', (
+  testWidgets('the debug menu moves the Kitchen through all four states', (
     tester,
   ) async {
     final app = TestApp(now: DateTime(2026, 11, 26, 10));
@@ -119,10 +147,10 @@ void main() {
       ),
     );
     const expected = {
-      'During the day': 'Toast is carrying',
-      'Evening': 'Talk to Cocoa',
-      'Night': 'Good thing: outside',
-      'Before the morning': 'Last night you said: calm · a little',
+      'During the day': "Toast's done for today.",
+      'Evening': 'Make Cocoa',
+      'Night': "Cocoa's done for today. Sleep well.",
+      'Before the morning': 'Make Toast',
     };
     for (final jump in expected.entries) {
       await tap(tester, find.text('Settings').last);
@@ -135,8 +163,8 @@ void main() {
       await tester.longPress(find.text('Version 1.0.0 (build 8)'));
       await tester.pumpAndSettle();
       await tap(tester, find.widgetWithText(OutlinedButton, jump.key));
-      expect(find.textContaining(jump.value), findsOneWidget);
-      expect(find.text('Steady'), findsOneWidget);
+      expect(find.text(jump.value, skipOffstage: false), findsOneWidget);
+      expect(find.text('Breathe & focus', skipOffstage: false), findsOneWidget);
     }
     await quit(tester, app);
   });
@@ -166,18 +194,22 @@ void main() {
 
     await scrollTap('Next');
     await scrollTap('Next');
-    await scrollTap('Go to Today');
-    await scrollTap('Start the day with Toast');
-    await scrollTap('Next');
+    await scrollTap('Go to the kitchen');
+    await scrollTap('Make Toast');
+    await scrollTap('Toast the bread');
+    await scrollTap('Add butter');
+    await scrollTap('Add jam');
     await scrollTap('Next');
     await scrollTap('Have a good day');
     app.time = DateTime(2026, 11, 26, 22);
     app.deps.clock.clearOverride();
     await tester.pumpAndSettle();
-    await scrollTap('Talk to Cocoa');
+    await scrollTap('Make Cocoa');
+    await scrollTap('Warm the milk');
+    await scrollTap('Stir it in');
+    await scrollTap('Add cream and a marshmallow');
     await scrollTap('Next');
-    await scrollTap('Next');
-    await scrollTap('Close the day');
+    await scrollTap('Goodnight');
     cutOff.addAll(cutOffText(tester));
     expect(tester.takeException(), isNull);
     expect(cutOff, isEmpty);
