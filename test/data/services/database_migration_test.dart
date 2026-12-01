@@ -25,6 +25,8 @@ void main() {
       await db.customStatement(
         'ALTER TABLE settings_rows DROP COLUMN widget_feeling_and_goal',
       );
+      await db.customStatement('ALTER TABLE days DROP COLUMN line_text');
+      await db.customStatement('DROP TABLE progress_rows');
       await db.customStatement('PRAGMA user_version = 1');
       await db.close();
 

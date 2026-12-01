@@ -63,14 +63,31 @@ class _RefocusScreenState extends State<RefocusScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(strings.refocus)),
-      body: SafeArea(
-        child: ListenableBuilder(
-          listenable: _viewModel,
-          builder: (context, _) => ListView(
-            padding: const EdgeInsets.all(20),
-            children: _content(context),
+    return ListenableBuilder(
+      listenable: _viewModel,
+      // Back goes to the step before, and from the first one leaves.
+      builder: (context, _) => PopScope(
+        canPop: _viewModel.step == RefocusStep.breathe,
+        onPopInvokedWithResult: (didPop, result) {
+          if (!didPop) _viewModel.back();
+        },
+        child: Scaffold(
+          appBar: AppBar(title: Text(strings.refocus)),
+          body: SafeArea(
+            child: ListView(
+              key: ValueKey(_viewModel.step),
+              padding: const EdgeInsets.all(20),
+              children: [
+                Text(
+                  strings.stepOf(
+                    _viewModel.step.index + 1,
+                    RefocusStep.values.length,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                ..._content(context),
+              ],
+            ),
           ),
         ),
       ),

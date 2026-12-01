@@ -32,6 +32,7 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | `later` | Items not built yet | spec | later |
 | `steady` | Floating button and screen title | spec | Steady |
 | `backToToday` | End of Refocus and Focus session | builder placeholder | Back to Today |
+| `backToSession` | Today, while a focus session is under way | spec | Back to your session |
 
 ### Tabs
 
@@ -290,6 +291,7 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | `groundPrompt4` | Ground, 4 | builder placeholder | Notice two things you can smell. |
 | `groundPrompt5` | Ground, 5 | builder placeholder | Notice one thing you can taste. |
 | `groundDone` | Ground, end | builder placeholder | That was all five. |
+| `stepOf` | Ground and Refocus step label | spec | {step} of {total} |
 | `comingBackTo` | Refocus question | spec | What are you coming back to? |
 | `toastCarrying` | Refocus, with a goal | builder placeholder | Toast is carrying: {goal} |
 | `somethingElse` | Refocus field | builder placeholder | Something else (optional) |
@@ -300,6 +302,8 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | `start` | Focus session button | spec | Start |
 | `progress` | Screen reader: focus session ring | builder placeholder | Progress |
 | `niceWork` | Focus session end | spec | Nice work. That's done. |
+| `stopSessionQuestion` | Back during a running focus session | spec | Stop the session? |
+| `keepGoing` | Back during a running focus session | spec | Keep going |
 | `breatheTitle` | Breathe title | spec | Breathe · {count} min |
 | `breatheIn` | Breath words | spec | breathe in |
 | `breatheHold` | Breath words | spec | hold |
@@ -329,6 +333,7 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | `nextMonth` | Screen reader: arrow | builder placeholder | Next month |
 | `nextYear` | Screen reader: arrow | builder placeholder | Next year |
 | `calendarLegend` | Under the period chips | PDF | top: morning · bottom: evening |
+| `recentDays` | Heading of the list under the calendar | spec | Recent days |
 | `dayLetterMon` | Calendar column | spec | M |
 | `dayLetterTue` | Calendar column | spec | T |
 | `dayLetterWed` | Calendar column | spec | W |
@@ -347,6 +352,7 @@ do not edit by hand (see `test/l10n/words_test.dart`).
 | `patternNoGoal` | Pattern ending | builder placeholder | without a goal |
 | `patternLater` | Pattern ending | builder placeholder | later evenings |
 | `patternEarlier` | Pattern ending | builder placeholder | earlier evenings |
+| `basedOnAll` | Under the patterns | spec | Based on all your days. |
 | `noFeeling` | Day detail | builder placeholder | no feeling recorded |
 | `why` | Day detail | builder placeholder | Why: {why} |
 | `detailGoal` | Day detail heading | builder placeholder | Goal |

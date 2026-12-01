@@ -1,6 +1,7 @@
 // Copyright the BizCath contributors.
 import 'package:bookends/domain/models/day_record.dart';
 import 'package:bookends/domain/models/feeling.dart';
+import 'package:bookends/domain/models/line.dart';
 import 'package:bookends/domain/models/note.dart';
 import 'package:bookends/ui/morning/morning_view_model.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,6 +21,7 @@ void main() {
       lines: app.deps.lines,
       settings: app.deps.settings,
       reminders: app.deps.reminders,
+      drafts: app.deps.drafts,
     );
   });
   tearDown(() async {
@@ -134,6 +136,7 @@ void main() {
       lines: app.deps.lines,
       settings: app.deps.settings,
       reminders: app.deps.reminders,
+      drafts: app.deps.drafts,
     );
     addTearDown(next.dispose);
     await next.finish();
@@ -144,5 +147,64 @@ void main() {
     viewModel.next();
     expect(viewModel.back(), isTrue);
     expect(viewModel.back(), isFalse);
+  });
+
+  test('an unfinished morning comes back until the evening time', () async {
+    viewModel
+      ..setFeeling(Feeling.hopeful)
+      ..next()
+      ..writeOwn()
+      ..setOwnGoal('ring the plumber');
+    final line = viewModel.line.id;
+    await pumpEventQueue();
+    await app.deps.data.loadAll();
+
+    MorningViewModel open() {
+      final next = MorningViewModel(
+        clock: app.deps.clock,
+        days: app.deps.days,
+        lines: app.deps.lines,
+        settings: app.deps.settings,
+        reminders: app.deps.reminders,
+        drafts: app.deps.drafts,
+      );
+      addTearDown(next.dispose);
+      return next;
+    }
+
+    final again = open();
+    expect(again.step, 1);
+    expect(again.checkIn.feeling, Feeling.hopeful);
+    expect(again.goal, 'ring the plumber');
+    expect(again.line.id, line);
+
+    app.time = DateTime(2026, 11, 26, 21, 30);
+    await app.deps.drafts.purge(now: app.time, eveningMinutes: 21 * 60 + 30);
+    expect(open().step, 0);
+  });
+
+  test('each day keeps the line as it was shown', () async {
+    await app.deps.lines.addOwn('My line.', app.time);
+    final own = app.deps.lines.all.last;
+    await app.deps.days.save(
+      DayRecord(
+        date: date,
+        morning: Morning(
+          completedAt: app.time,
+          lineId: own.id,
+          lineText: own.text,
+        ),
+      ),
+    );
+    Morning? stored() => app.deps.days.dayFor(date)!.morning;
+    await app.deps.lines.editOwn(own.id, 'Changed.');
+    expect(app.deps.lines.shownOn(stored())!.text, 'My line.');
+    await app.deps.lines.deleteOwn(own.id);
+    expect(app.deps.lines.shownOn(stored())!.text, 'My line.');
+    expect(app.deps.lines.shownOn(stored())!.source, LineSource.own);
+
+    // A morning stores the words it showed.
+    await viewModel.finish();
+    expect(stored()!.lineText, viewModel.line.text);
   });
 }

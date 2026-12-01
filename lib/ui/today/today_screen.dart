@@ -49,12 +49,21 @@ class _TodayScreenState extends State<TodayScreen> {
             child: ListView(
               // Room at the bottom so the Steady button never covers content.
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 96),
-              children: switch (viewModel.state) {
-                TodayState.beforeMorning => beforeMorning(context, viewModel),
-                TodayState.duringDay => duringDay(context, viewModel),
-                TodayState.evening => eveningState(context, viewModel),
-                TodayState.night => nightState(context, viewModel),
-              },
+              children: [
+                if (viewModel.hasFocusSession) ...[
+                  OutlinedButton(
+                    onPressed: () => context.push(Routes.focus),
+                    child: Text(strings.backToSession),
+                  ),
+                  const SizedBox(height: 16),
+                ],
+                ...switch (viewModel.state) {
+                  TodayState.beforeMorning => beforeMorning(context, viewModel),
+                  TodayState.duringDay => duringDay(context, viewModel),
+                  TodayState.evening => eveningState(context, viewModel),
+                  TodayState.night => nightState(context, viewModel),
+                },
+              ],
             ),
           ),
           floatingActionButton: FloatingActionButton.extended(

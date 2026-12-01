@@ -19,6 +19,12 @@ void main() {
       viewModel.next();
     }
     expect(viewModel.done, isTrue);
+    // Back steps back through the prompts; from the first it leaves.
+    for (var i = 0; i < 5; i++) {
+      expect(viewModel.back(), isTrue);
+    }
+    expect(viewModel.index, 0);
+    expect(viewModel.back(), isFalse);
     viewModel.dispose();
     await pumpEventQueue();
     expect(app.deps.steady.all.single.completed, isTrue);

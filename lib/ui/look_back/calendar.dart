@@ -136,17 +136,27 @@ class DayGrid extends StatelessWidget {
         ],
       ),
     );
-    // The year view is only an overview; the list below says it in words.
-    if (compact) return ExcludeSemantics(child: content);
+    final tappable = open != null && (day?.showedUp ?? false);
+    // In the year view an empty day says nothing and does nothing.
+    if (compact && !tappable) {
+      return ExcludeSemantics(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 24),
+          child: content,
+        ),
+      );
+    }
     return Semantics(
       label: daySummary(date, day),
       button: day?.showedUp ?? false,
       excludeSemantics: true,
+      onTap: tappable ? () => open(date) : null,
       child: InkWell(
-        onTap: open != null && (day?.showedUp ?? false)
-            ? () => open(date)
-            : null,
-        child: content,
+        onTap: tappable ? () => open(date) : null,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: compact ? 24 : 0),
+          child: content,
+        ),
       ),
     );
   }

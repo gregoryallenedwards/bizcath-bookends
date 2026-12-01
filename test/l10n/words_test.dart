@@ -97,9 +97,9 @@ void main() {
 
   // A phrase in quotes outside the lists would be missed by the wording pass.
   test('no wording is written into the code', () {
-    final phrase = RegExp(
-      r'''(['"])(?:(?!\1).)*[A-Za-z] [A-Za-z](?:(?!\1).)*\1''',
-    );
+    final literal = RegExp(r'''r?'(?:[^'\\]|\\.)*'|r?"(?:[^"\\]|\\.)*"''');
+    final inside = RegExp(r'\$\{[^}]*\}|\$\w+');
+    final phrase = RegExp('[A-Za-z] [A-Za-z]');
     final found = <String>[];
     for (final folder in ['lib/app', 'lib/domain', 'lib/ui']) {
       for (final file in Directory(folder).listSync(recursive: true)) {
@@ -108,7 +108,11 @@ void main() {
         for (final line in file.readAsLinesSync()) {
           final code = line.split('//').first;
           if (code.startsWith('import ')) continue;
-          if (phrase.hasMatch(code)) found.add('${file.path}: ${line.trim()}');
+          for (final match in literal.allMatches(code)) {
+            if (phrase.hasMatch(match[0]!.replaceAll(inside, ''))) {
+              found.add('${file.path}: ${line.trim()}');
+            }
+          }
         }
       }
     }

@@ -16,7 +16,9 @@ class LineCard extends StatelessWidget {
   });
 
   final Line line;
-  final VoidCallback onToggleSave;
+
+  /// Null when the line can no longer be saved.
+  final VoidCallback? onToggleSave;
   final VoidCallback onShare;
 
   @override
@@ -41,15 +43,18 @@ class LineCard extends StatelessWidget {
                 Wrap(
                   alignment: WrapAlignment.center,
                   children: [
-                    TextButton.icon(
-                      onPressed: onToggleSave,
-                      icon: Icon(
-                        line.favourite ? Icons.favorite : Icons.favorite_border,
+                    if (onToggleSave != null)
+                      TextButton.icon(
+                        onPressed: onToggleSave,
+                        icon: Icon(
+                          line.favourite
+                              ? Icons.favorite
+                              : Icons.favorite_border,
+                        ),
+                        label: Text(
+                          line.favourite ? strings.saved : strings.save,
+                        ),
                       ),
-                      label: Text(
-                        line.favourite ? strings.saved : strings.save,
-                      ),
-                    ),
                     TextButton.icon(
                       onPressed: onShare,
                       icon: const Icon(Icons.share_outlined),

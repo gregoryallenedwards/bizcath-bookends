@@ -6,7 +6,9 @@ import '../services/export_service.dart';
 import '../services/share_service.dart';
 import 'day_repository.dart';
 import 'export_json.dart';
+import 'focus_repository.dart';
 import 'line_repository.dart';
+import 'progress_repository.dart';
 import 'settings_repository.dart';
 import 'steady_repository.dart';
 
@@ -18,6 +20,8 @@ class DataRepository {
     required this._lines,
     required this._settings,
     required this._steady,
+    required this._progress,
+    required this._focus,
     required this._export,
     required this._share,
   });
@@ -27,6 +31,8 @@ class DataRepository {
   final LineRepository _lines;
   final SettingsRepository _settings;
   final SteadyRepository _steady;
+  final ProgressRepository _progress;
+  final FocusRepository _focus;
   final ExportService _export;
   final ShareService _share;
 
@@ -35,6 +41,8 @@ class DataRepository {
     await _lines.load();
     await _days.load();
     await _steady.load();
+    await _progress.load();
+    await _focus.load();
   }
 
   String exportJson(DateTime at) => const JsonEncoder.withIndent('  ').convert(
@@ -44,6 +52,7 @@ class DataRepository {
       lines: _lines.all,
       notes: _days.notes,
       sessions: _steady.all,
+      inProgress: _progress.all,
       settings: _settings.current,
     ),
   );

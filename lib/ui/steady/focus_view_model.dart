@@ -7,33 +7,42 @@ import '../../app/day_clock.dart';
 import '../../data/repositories/clock_repository.dart';
 import '../../data/repositories/day_repository.dart';
 import '../../data/repositories/device_repository.dart';
+import '../../data/repositories/focus_repository.dart';
 import '../../data/repositories/reminder_repository.dart';
 import '../../data/repositories/settings_repository.dart';
-import '../../data/repositories/steady_repository.dart';
-import '../../domain/models/steady.dart';
 import 'breathe_view_model.dart';
 
 enum FocusStage { setUp, running, breather, done }
 
-/// Screen F4. Time left comes from the clock, so it stays right while the app
-/// is in the background.
+/// Screen F4. The session itself is kept by [FocusRepository]; leaving this
+/// screen does not end it.
 class FocusViewModel extends ChangeNotifier {
   FocusViewModel({
-    required this._clock,
-    required this._days,
+    required ClockRepository clock,
+    required DayRepository days,
     required this._settings,
-    required this._steady,
+    required this._focus,
     required this._device,
     required this._reminders,
     required this._createBreath,
   }) {
-    workingOn = _days.dayFor(dayDateOf(_clock.now()))?.morning?.goal ?? '';
+    workingOn = days.dayFor(dayDateOf(clock.now()))?.morning?.goal ?? '';
+    _focus.addListener(_sessionChanged);
+    final session = _focus.current;
+    if (session == null) return;
+    workingOn = session.workingOn;
+    _minutes = session.minutes;
+    if (session.finished) {
+      _stage = FocusStage.done;
+      _focus.dismiss();
+    } else {
+      _enterRunning();
+      _focus.check();
+    }
   }
 
-  final ClockRepository _clock;
-  final DayRepository _days;
   final SettingsRepository _settings;
-  final SteadyRepository _steady;
+  final FocusRepository _focus;
   final DeviceRepository _device;
   final ReminderRepository _reminders;
   final BreatheViewModel Function(Duration length) _createBreath;
@@ -41,28 +50,18 @@ class FocusViewModel extends ChangeNotifier {
   late String workingOn;
   int _minutes = 25;
   FocusStage _stage = FocusStage.setUp;
-  DateTime? _startedAt;
-  DateTime? _endsAt;
-  Duration? _pausedWith;
   Timer? _timer;
   BreatheViewModel? _breath;
 
   int get minutes => _minutes;
   FocusStage get stage => _stage;
-  bool get paused => _pausedWith != null;
+  bool get paused => _focus.current?.isPaused ?? false;
   bool get backgroundSound => _settings.current.backgroundSound;
   BreatheViewModel? get breath => _breath;
 
   Duration get total => Duration(minutes: _minutes);
 
-  Duration get left {
-    final held = _pausedWith;
-    if (held != null) return held;
-    final end = _endsAt;
-    if (end == null) return total;
-    final left = end.difference(_clock.systemNow());
-    return left.isNegative ? Duration.zero : left;
-  }
+  Duration get left => _focus.current == null ? total : _focus.left;
 
   double get progress => 1 - left.inMilliseconds / total.inMilliseconds;
 
@@ -76,54 +75,34 @@ class FocusViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void start() {
-    _startedAt = _clock.now();
-    _endsAt = _clock.systemNow().add(total);
-    _stage = FocusStage.running;
-    _timer = Timer.periodic(const Duration(milliseconds: 500), (_) => tick());
-    _device.keepScreenOn(true);
-    // Asks only if it never has; the notification follows if allowed.
-    _reminders.requestPermission();
-    _reminders.showFocus(left, paused: false);
+  Future<void> start() async {
+    final started = _focus.start(
+      minutes: _minutes,
+      workingOn: workingOn.trim(),
+    );
+    _enterRunning();
     notifyListeners();
+    await started;
+    // Asks only if it never has; the notification follows if allowed.
+    await _reminders.requestPermission();
   }
 
   /// Also called when the app returns to the foreground.
-  void tick() {
+  Future<void> tick() async {
     if (_stage != FocusStage.running) return;
-    if (left == Duration.zero) {
-      _timer?.cancel();
-      _record(completed: true);
-      _reminders.finishFocus();
-      _stage = FocusStage.breather;
-      _breath = _createBreath(const Duration(minutes: 1))
-        ..addListener(_breathChanged);
-    }
+    await _focus.check();
     notifyListeners();
   }
 
-  void togglePause() {
-    final held = _pausedWith;
-    if (held == null) {
-      _pausedWith = left;
-    } else {
-      _endsAt = _clock.systemNow().add(held);
-      _pausedWith = null;
-    }
-    _reminders.showFocus(left, paused: paused);
-    notifyListeners();
-  }
+  Future<void> togglePause() => _focus.togglePause();
 
   /// Back to setting up. Stopping early is never called failing.
-  void stop() {
+  Future<void> stop() async {
     if (_stage != FocusStage.running) return;
     _timer?.cancel();
-    _record(completed: false);
-    _pausedWith = null;
-    _endsAt = null;
     _stage = FocusStage.setUp;
     _device.keepScreenOn(false);
-    _reminders.hideFocus();
+    await _focus.stop();
     notifyListeners();
   }
 
@@ -135,6 +114,23 @@ class FocusViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void _enterRunning() {
+    _stage = FocusStage.running;
+    _timer = Timer.periodic(const Duration(milliseconds: 500), (_) => tick());
+    _device.keepScreenOn(true);
+  }
+
+  void _sessionChanged() {
+    if (_stage == FocusStage.running && (_focus.current?.finished ?? false)) {
+      _timer?.cancel();
+      _stage = FocusStage.breather;
+      _breath = _createBreath(const Duration(minutes: 1))
+        ..addListener(_breathChanged);
+      _focus.dismiss();
+    }
+    notifyListeners();
+  }
+
   void _breathChanged() {
     if (_breath!.finished) {
       finishBreather();
@@ -143,25 +139,10 @@ class FocusViewModel extends ChangeNotifier {
     }
   }
 
-  void _record({required bool completed}) {
-    final startedAt = _startedAt;
-    if (startedAt == null) return;
-    _startedAt = null;
-    _steady.add(
-      SteadySession(
-        kind: SteadyKind.focus,
-        lengthMinutes: _minutes,
-        startedAt: startedAt,
-        completed: completed,
-      ),
-    );
-  }
-
   @override
   void dispose() {
+    _focus.removeListener(_sessionChanged);
     _timer?.cancel();
-    if (_stage == FocusStage.running) _reminders.hideFocus();
-    _record(completed: false);
     _breath?.removeListener(_breathChanged);
     _breath?.dispose();
     if (_stage == FocusStage.running || _stage == FocusStage.breather) {

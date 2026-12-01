@@ -22,4 +22,16 @@ class CheckInDraft {
     strength = null;
     why = '';
   }
+
+  Map<String, Object?> toJson() => {
+    'feeling': feeling?.name,
+    'strength': strength?.name,
+    'why': why,
+  };
+
+  void restore(Map<String, Object?> json) {
+    feeling = Feeling.values.asNameMap()[json['feeling']];
+    strength = Strength.values.asNameMap()[json['strength']];
+    why = json['why'] as String? ?? '';
+  }
 }

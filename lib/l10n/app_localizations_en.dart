@@ -69,6 +69,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backToToday => 'Back to Today';
 
   @override
+  String get backToSession => 'Back to your session';
+
+  @override
   String get tabToday => 'Today';
 
   @override
@@ -763,6 +766,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groundDone => 'That was all five.';
 
   @override
+  String stepOf(Object step, Object total) {
+    return '$step of $total';
+  }
+
+  @override
   String get comingBackTo => 'What are you coming back to?';
 
   @override
@@ -793,6 +801,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get niceWork => 'Nice work. That\'s done.';
+
+  @override
+  String get stopSessionQuestion => 'Stop the session?';
+
+  @override
+  String get keepGoing => 'Keep going';
 
   @override
   String breatheTitle(Object count) {
@@ -882,6 +896,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calendarLegend => 'top: morning · bottom: evening';
 
   @override
+  String get recentDays => 'Recent days';
+
+  @override
   String get dayLetterMon => 'M';
 
   @override
@@ -940,6 +957,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get patternEarlier => 'earlier evenings';
+
+  @override
+  String get basedOnAll => 'Based on all your days.';
 
   @override
   String get noFeeling => 'no feeling recorded';

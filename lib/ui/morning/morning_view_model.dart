@@ -4,7 +4,9 @@ import 'package:flutter/foundation.dart';
 import '../../app/day_clock.dart';
 import '../../data/repositories/clock_repository.dart';
 import '../../data/repositories/day_repository.dart';
+import '../../data/repositories/draft_repository.dart';
 import '../../data/repositories/line_repository.dart';
+import '../../data/repositories/progress_repository.dart';
 import '../../data/repositories/reminder_repository.dart';
 import '../../data/repositories/settings_repository.dart';
 import '../../domain/content/suggestions.dart';
@@ -20,7 +22,8 @@ import '../common/check_in_draft.dart';
 /// The suggestion showing is the goal unless the user chooses otherwise.
 enum GoalChoice { suggestion, own, none }
 
-/// Screens B, C and D. Nothing is stored until [finish].
+/// Screens B, C and D. Until [finish] the answers are only a draft, kept so
+/// that leaving the flow loses nothing.
 class MorningViewModel extends ChangeNotifier {
   MorningViewModel({
     required this._clock,
@@ -28,7 +31,9 @@ class MorningViewModel extends ChangeNotifier {
     required this._lines,
     required this._settings,
     required this._reminders,
+    required this._drafts,
   }) : date = dayDateOf(_clock.now()) {
+    _restore();
     _lines.addListener(notifyListeners);
   }
 
@@ -37,6 +42,8 @@ class MorningViewModel extends ChangeNotifier {
   final LineRepository _lines;
   final SettingsRepository _settings;
   final ReminderRepository _reminders;
+  final DraftRepository _drafts;
+  String? _draftLineId;
 
   /// The day this morning belongs to, fixed when the flow opens.
   final DateTime date;
@@ -76,12 +83,14 @@ class MorningViewModel extends ChangeNotifier {
     GoalChoice.own => _ownGoal.trim().isEmpty ? null : _ownGoal.trim(),
   };
 
-  late final String _lineId = chooseLine(
-    date: date,
-    lines: _lines.all,
-    recentIds: _days.lineIdsBefore(date),
-    useMyLines: _settings.current.useMyLines,
-  ).id;
+  late final String _lineId = _lines.byId(_draftLineId) != null
+      ? _draftLineId!
+      : chooseLine(
+          date: date,
+          lines: _lines.all,
+          recentIds: _days.lineIdsBefore(date),
+          useMyLines: _settings.current.useMyLines,
+        ).id;
 
   Line get line => _lines.byId(_lineId)!;
 
@@ -90,15 +99,18 @@ class MorningViewModel extends ChangeNotifier {
     checkIn.feeling = feeling;
     // A different feeling brings different suggestions.
     _suggestion = 0;
-    notifyListeners();
+    _changed();
   }
 
   void setStrength(Strength? strength) {
     checkIn.strength = strength;
-    notifyListeners();
+    _changed();
   }
 
-  void setWhy(String why) => checkIn.why = why;
+  void setWhy(String why) {
+    checkIn.why = why;
+    _keep();
+  }
 
   void next() {
     // "Next" with the suggestion showing takes it, even after "No goal today"
@@ -107,14 +119,14 @@ class MorningViewModel extends ChangeNotifier {
       _choice = GoalChoice.suggestion;
     }
     _step++;
-    notifyListeners();
+    _changed();
   }
 
   /// Returns false on the first step, where back leaves the flow.
   bool back() {
     if (_step == 0) return false;
     _step--;
-    notifyListeners();
+    _changed();
     return true;
   }
 
@@ -132,15 +144,18 @@ class MorningViewModel extends ChangeNotifier {
   void another() {
     _suggestion++;
     _choice = GoalChoice.suggestion;
-    notifyListeners();
+    _changed();
   }
 
-  void setOwnGoal(String text) => _ownGoal = text;
+  void setOwnGoal(String text) {
+    _ownGoal = text;
+    _keep();
+  }
 
   void noGoal() {
     _choice = GoalChoice.none;
     _step++;
-    notifyListeners();
+    _changed();
   }
 
   Future<void> toggleSave() => _lines.toggleFavourite(_lineId);
@@ -162,6 +177,7 @@ class MorningViewModel extends ChangeNotifier {
       notifyListeners();
       return false;
     }
+    await _drafts.clear(ProgressRepository.morning);
     // Only after a morning, never before. Android asks the user just once, so
     // calling this every time also covers an upgrade from an earlier build.
     await _reminders.requestPermission();
@@ -183,6 +199,7 @@ class MorningViewModel extends ChangeNotifier {
               ? GoalSource.own
               : GoalSource.suggested,
           lineId: _lineId,
+          lineText: line.text,
         ),
         evening: _days.dayFor(date)?.evening,
       ),
@@ -200,7 +217,37 @@ class MorningViewModel extends ChangeNotifier {
 
   void _choose(GoalChoice choice) {
     _choice = choice;
+    _changed();
+  }
+
+  void _changed() {
+    _keep();
     notifyListeners();
+  }
+
+  /// Not on a day the debug menu is previewing, which stores nothing.
+  void _keep() {
+    if (_days.isPreview(date)) return;
+    _drafts.save(ProgressRepository.morning, date, {
+      ...checkIn.toJson(),
+      'step': _step,
+      'suggestion': _suggestion,
+      'choice': _choice.name,
+      'ownGoal': _ownGoal,
+      'lineId': _lineId,
+    });
+  }
+
+  void _restore() {
+    final draft = _drafts.read(ProgressRepository.morning, date);
+    if (draft == null || (_days.dayFor(date)?.morningDone ?? false)) return;
+    checkIn.restore(draft);
+    _step = draft['step'] as int? ?? 0;
+    _suggestion = draft['suggestion'] as int? ?? 0;
+    _choice =
+        GoalChoice.values.asNameMap()[draft['choice']] ?? GoalChoice.suggestion;
+    _ownGoal = draft['ownGoal'] as String? ?? '';
+    _draftLineId = draft['lineId'] as String?;
   }
 
   @override

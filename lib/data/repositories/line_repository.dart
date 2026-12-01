@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../domain/content/lines.dart';
+import '../../domain/models/day_record.dart' show Morning;
 import '../../domain/models/line.dart' as model;
 import '../services/database.dart';
 import '../services/share_service.dart';
@@ -48,6 +49,24 @@ class LineRepository extends ChangeNotifier {
   List<model.Line> get all => List.unmodifiable(_lines.values);
 
   model.Line? byId(String? id) => id == null ? null : _lines[id];
+
+  /// The line as it was shown that morning. Editing or deleting an own line
+  /// later does not change it.
+  model.Line? shownOn(Morning? morning) {
+    final id = morning?.lineId;
+    if (id == null) return null;
+    final current = _lines[id];
+    final text = morning!.lineText;
+    if (text == null) return current;
+    return current?.withText(text) ??
+        // Only the user's own lines can be deleted.
+        model.Line(
+          id: id,
+          text: text,
+          source: model.LineSource.own,
+          createdAt: morning.completedAt,
+        );
+  }
 
   Future<void> toggleFavourite(String id) async {
     final line = _lines[id];

@@ -23,6 +23,7 @@ class Morning {
     this.goal,
     this.goalSource = GoalSource.none,
     this.lineId,
+    this.lineText,
   });
 
   final DateTime completedAt;
@@ -30,6 +31,9 @@ class Morning {
   final String? goal;
   final GoalSource goalSource;
   final String? lineId;
+
+  /// The line's words as they were shown that day.
+  final String? lineText;
 }
 
 class Evening {

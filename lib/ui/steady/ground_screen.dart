@@ -27,33 +27,48 @@ class _GroundScreenState extends State<GroundScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(strings.ground)),
-      body: SafeArea(
-        child: ListenableBuilder(
-          listenable: _viewModel,
-          builder: (context, _) => InkWell(
-            onTap: _viewModel.done ? null : _viewModel.next,
-            child: ListView(
-              padding: const EdgeInsets.all(24),
-              children: [
-                const SizedBox(height: 48),
-                Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    _viewModel.prompt,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineSmall,
+    return ListenableBuilder(
+      listenable: _viewModel,
+      // Back goes to the prompt before, and from the first one leaves.
+      builder: (context, _) => PopScope(
+        canPop: _viewModel.index == 0,
+        onPopInvokedWithResult: (didPop, result) {
+          if (!didPop) _viewModel.back();
+        },
+        child: Scaffold(
+          appBar: AppBar(title: Text(strings.ground)),
+          body: SafeArea(
+            child: InkWell(
+              onTap: _viewModel.done ? null : _viewModel.next,
+              child: ListView(
+                padding: const EdgeInsets.all(24),
+                children: [
+                  if (!_viewModel.done)
+                    Text(
+                      strings.stepOf(
+                        _viewModel.index + 1,
+                        groundPrompts.length,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  const SizedBox(height: 48),
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      _viewModel.prompt,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 48),
-                FilledButton(
-                  onPressed: _viewModel.done
-                      ? () => context.go(Routes.today)
-                      : _viewModel.next,
-                  child: Text(_viewModel.done ? strings.done : strings.next),
-                ),
-              ],
+                  const SizedBox(height: 48),
+                  FilledButton(
+                    onPressed: _viewModel.done
+                        ? () => context.go(Routes.today)
+                        : _viewModel.next,
+                    child: Text(_viewModel.done ? strings.done : strings.next),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

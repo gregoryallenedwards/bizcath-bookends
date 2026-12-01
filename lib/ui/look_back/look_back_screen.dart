@@ -61,6 +61,7 @@ class _LookBackScreenState extends State<LookBackScreen> {
             DayGrid(
               dates: _month(first.year, month),
               lookUp: _viewModel.dayFor,
+              onOpen: _open,
               compact: true,
             ),
           ],
@@ -131,8 +132,21 @@ class _LookBackScreenState extends State<LookBackScreen> {
               _calendar(),
               const SizedBox(height: 12),
               if (noticed.isNotEmpty)
-                InfoCard(title: strings.noticedTitle, body: noticed.join('\n')),
-              for (final day in _viewModel.listed) _row(day),
+                InfoCard(
+                  title: strings.noticedTitle,
+                  body: [...noticed, strings.basedOnAll].join('\n'),
+                ),
+              if (_viewModel.recent.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    strings.recentDays,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                for (final day in _viewModel.recent) _row(day),
+              ],
             ],
           );
         },

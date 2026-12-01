@@ -51,6 +51,16 @@ class GroundViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// To the prompt before. False on the first, where back leaves.
+  bool back() {
+    if (_index == 0) return false;
+    _index--;
+    _timer?.cancel();
+    _schedule();
+    notifyListeners();
+    return true;
+  }
+
   void _schedule() => _timer = Timer(pace, next);
 
   void _record({required bool completed}) {

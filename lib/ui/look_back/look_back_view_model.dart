@@ -92,12 +92,6 @@ class LookBackViewModel extends ChangeNotifier {
     LookBackPeriod.year => DateTime(today.year - _back),
   };
 
-  DateTime get _afterLast => switch (_period) {
-    LookBackPeriod.week => DateTime(first.year, first.month, first.day + 7),
-    LookBackPeriod.month => DateTime(first.year, first.month + 1),
-    LookBackPeriod.year => DateTime(first.year + 1),
-  };
-
   /// True while there is something stored before the period showing.
   bool get canGoBack =>
       _days.all.any((day) => day.showedUp && day.date.isBefore(first));
@@ -118,14 +112,18 @@ class LookBackViewModel extends ChangeNotifier {
 
   DayRecord? dayFor(DateTime date) => _days.dayFor(date);
 
-  /// The days of the period that have something in them, newest first.
-  List<DayRecord> get listed => [
-    for (final day in _days.all)
-      if (day.showedUp &&
-          !day.date.isBefore(first) &&
-          day.date.isBefore(_afterLast))
-        day,
-  ];
+  /// The days among the last 14 that have something in them, newest first,
+  /// whatever period the calendar shows.
+  List<DayRecord> get recent {
+    final from = DateTime(today.year, today.month, today.day - 13);
+    return [
+      for (final day in _days.all)
+        if (day.showedUp &&
+            !day.date.isBefore(from) &&
+            !day.date.isAfter(today))
+          day,
+    ];
+  }
 
   List<String> get noticed => noticedPatterns(_days.all);
 

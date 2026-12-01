@@ -14,7 +14,6 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private var system: MethodChannel? = null
-    private var inFront = false
 
     /** The running focus session: when it ends, or what is left if paused. */
     private var focusEndsAt: Long? = null
@@ -151,6 +150,10 @@ class MainActivity : FlutterActivity() {
     }
 
     companion object {
+        /** True while the app is on screen. */
+        var inFront = false
+            private set
+
         private const val ASKED = "asked_notifications"
 
         // Not "route": Flutter reads that as its own first screen.

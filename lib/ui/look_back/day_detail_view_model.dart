@@ -39,7 +39,7 @@ class DayDetailViewModel extends ChangeNotifier {
     final day = _days.dayFor(date);
     final morning = day?.morning;
     final evening = day?.evening;
-    final line = _lines.byId(morning?.lineId);
+    final line = _lines.shownOn(morning);
     final outcome = evening?.outcome;
     final goodThing = evening?.goodThing;
     final toast = _days.noteFor(date, NoteAuthor.toast);

@@ -44,6 +44,8 @@ class DayRepository extends ChangeNotifier {
   DayRecord? dayFor(DateTime date) =>
       _previewDays.containsKey(date) ? _previewDays[date] : _days[date];
 
+  bool isPreview(DateTime date) => _previewDays.containsKey(date);
+
   /// What is really stored, whatever is being previewed.
   DayRecord? storedDayFor(DateTime date) => _days[date];
 

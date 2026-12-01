@@ -36,6 +36,27 @@ class _FocusScreenState extends State<FocusScreen> {
     super.dispose();
   }
 
+  Future<void> _askToStop() async {
+    final stop = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(strings.stopSessionQuestion),
+        scrollable: true,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(strings.stop),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(strings.keepGoing),
+          ),
+        ],
+      ),
+    );
+    if (stop ?? false) await _viewModel.stop();
+  }
+
   List<Widget> _setUp() => [
     Text(strings.chooseLength),
     Wrap(
@@ -135,11 +156,11 @@ class _FocusScreenState extends State<FocusScreen> {
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: _viewModel,
-      // Back during a session stops it first.
+      // Back during a session asks before stopping it.
       builder: (context, _) => PopScope(
         canPop: _viewModel.stage != FocusStage.running,
         onPopInvokedWithResult: (didPop, result) {
-          if (!didPop) _viewModel.stop();
+          if (!didPop) _askToStop();
         },
         child: Scaffold(
           appBar: AppBar(title: Text(strings.focusSession)),

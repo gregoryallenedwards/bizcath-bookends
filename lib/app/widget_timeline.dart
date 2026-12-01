@@ -16,7 +16,7 @@ List<WidgetEntry> widgetTimeline({
   required DateTime now,
   required int eveningMinutes,
   required DayRecord? Function(DateTime date) dayFor,
-  required Line? Function(String? id) lineFor,
+  required Line? Function(Morning? morning) lineFor,
   bool showFeelingAndGoal = false,
   int days = 14,
 }) {
@@ -55,7 +55,7 @@ WidgetEntry _entry(
   DateTime moment,
   int eveningMinutes,
   DayRecord? day,
-  Line? Function(String? id) lineFor,
+  Line? Function(Morning? morning) lineFor,
   bool showFeelingAndGoal,
 ) {
   final morning = day?.morning;
@@ -75,7 +75,7 @@ WidgetEntry _entry(
     TodayState.duringDay => WidgetEntry(
       from: moment,
       title: strings.tabToday,
-      body: lineFor(morning?.lineId)?.text ?? '',
+      body: lineFor(morning)?.text ?? '',
       footer: showFeelingAndGoal
           ? [?feeling, morning?.goal ?? strings.widgetNoGoalToday].join(' · ')
           : '',

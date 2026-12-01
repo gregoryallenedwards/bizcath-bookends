@@ -28,6 +28,14 @@ void main() {
       expect(viewModel.step, RefocusStep.comingBack);
       viewModel.finish();
       expect(viewModel.step, RefocusStep.offYouGo);
+      // Back steps back, one step at a time.
+      expect(viewModel.back(), isTrue);
+      expect(viewModel.step, RefocusStep.comingBack);
+      expect(viewModel.back(), isTrue);
+      expect(viewModel.step, RefocusStep.breathe);
+      expect(viewModel.back(), isFalse);
+      viewModel.toQuestion();
+      viewModel.finish();
       viewModel.dispose();
       await pumpEventQueue();
       expect(app.deps.steady.all.single.completed, isTrue);

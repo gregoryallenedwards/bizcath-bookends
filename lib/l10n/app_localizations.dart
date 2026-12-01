@@ -209,6 +209,12 @@ abstract class AppLocalizations {
   /// **'Back to Today'**
   String get backToToday;
 
+  /// Today, while a focus session is under way
+  ///
+  /// In en, this message translates to:
+  /// **'Back to your session'**
+  String get backToSession;
+
   /// Bottom navigation; card and screen titles
   ///
   /// In en, this message translates to:
@@ -1457,6 +1463,12 @@ abstract class AppLocalizations {
   /// **'That was all five.'**
   String get groundDone;
 
+  /// Ground and Refocus step label
+  ///
+  /// In en, this message translates to:
+  /// **'{step} of {total}'**
+  String stepOf(Object step, Object total);
+
   /// Refocus question
   ///
   /// In en, this message translates to:
@@ -1516,6 +1528,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nice work. That\'s done.'**
   String get niceWork;
+
+  /// Back during a running focus session
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the session?'**
+  String get stopSessionQuestion;
+
+  /// Back during a running focus session
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get keepGoing;
 
   /// Breathe title
   ///
@@ -1666,6 +1690,12 @@ abstract class AppLocalizations {
   /// **'top: morning · bottom: evening'**
   String get calendarLegend;
 
+  /// Heading of the list under the calendar
+  ///
+  /// In en, this message translates to:
+  /// **'Recent days'**
+  String get recentDays;
+
   /// Calendar column
   ///
   /// In en, this message translates to:
@@ -1773,6 +1803,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'earlier evenings'**
   String get patternEarlier;
+
+  /// Under the patterns
+  ///
+  /// In en, this message translates to:
+  /// **'Based on all your days.'**
+  String get basedOnAll;
 
   /// Day detail
   ///

@@ -28,6 +28,7 @@ void main() {
       clock: app.deps.clock,
       days: app.deps.days,
       settings: app.deps.settings,
+      drafts: app.deps.drafts,
     );
     addTearDown(viewModel.dispose);
     return (app, viewModel);
@@ -93,5 +94,56 @@ void main() {
     expect(await viewModel.closeDay(), isFalse);
     expect(viewModel.failed, isTrue);
     expect(viewModel.saving, isFalse);
+  });
+
+  test('once edited, the note keeps the user\'s words', () async {
+    final (_, viewModel) = await start(goal: 'a short walk');
+    viewModel
+      ..setFeeling(Feeling.tired)
+      ..editNote('My words.')
+      ..setFeeling(Feeling.calm)
+      ..setOutcome(GoalOutcome.did)
+      ..setGoodKind(GoodKind.rest)
+      ..skipDay();
+    expect(viewModel.note, 'My words.');
+  });
+
+  test('an unfinished evening comes back until the day ends', () async {
+    final (app, first) = await start();
+    first
+      ..setFeeling(Feeling.tired)
+      ..setWhy('long day')
+      ..next()
+      ..setGoodKind(GoodKind.own)
+      ..setGoodText('Soup')
+      ..next()
+      ..editNote('Mine.');
+    await pumpEventQueue();
+    await app.deps.data.loadAll();
+
+    EveningViewModel open() {
+      final viewModel = EveningViewModel(
+        clock: app.deps.clock,
+        days: app.deps.days,
+        settings: app.deps.settings,
+        drafts: app.deps.drafts,
+      );
+      addTearDown(viewModel.dispose);
+      return viewModel;
+    }
+
+    final again = open();
+    expect(again.step, 2);
+    expect(again.checkIn.why, 'long day');
+    expect(again.goodText, 'Soup');
+    expect(again.note, 'Mine.');
+    await again.closeDay();
+    expect(app.deps.progress.all, isEmpty);
+
+    await app.deps.days.remove(date);
+    open().setFeeling(Feeling.low);
+    app.pass(const Duration(days: 1));
+    await app.deps.drafts.purge(now: app.time, eveningMinutes: 21 * 60);
+    expect(app.deps.progress.all, isEmpty);
   });
 }

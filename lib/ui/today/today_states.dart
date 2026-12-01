@@ -65,7 +65,7 @@ List<Widget> duringDay(BuildContext context, TodayViewModel viewModel) {
     if (line != null) ...[
       LineCard(
         line: line,
-        onToggleSave: viewModel.toggleSave,
+        onToggleSave: viewModel.canSaveLine ? viewModel.toggleSave : null,
         onShare: viewModel.share,
       ),
       _gap,

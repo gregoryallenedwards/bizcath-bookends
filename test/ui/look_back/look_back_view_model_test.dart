@@ -29,11 +29,11 @@ void main() {
     addTearDown(viewModel.dispose);
     expect(viewModel.period, LookBackPeriod.month);
     expect(viewModel.title, 'November');
-    expect(viewModel.listed.map((d) => d.date.day), [23, 2]);
-    viewModel.setPeriod(LookBackPeriod.week);
-    expect(viewModel.listed.single.date.day, 23);
-    viewModel.setPeriod(LookBackPeriod.year);
-    expect(viewModel.listed, hasLength(3));
+    // Only the last 14 days, whatever period is showing.
+    for (final period in LookBackPeriod.values) {
+      viewModel.setPeriod(period);
+      expect(viewModel.recent.single.date.day, 23);
+    }
     expect(viewModel.noticed, isEmpty);
 
     await seedSampleDays(app.deps.days, DateTime(2026, 11, 26));
@@ -66,7 +66,7 @@ void main() {
     }
     expect(steps, 11);
     expect(viewModel.title, 'December 2025');
-    expect(viewModel.listed.single.date, old);
+    expect(viewModel.recent, isEmpty);
     viewModel.next();
     expect(viewModel.title, 'January');
 
