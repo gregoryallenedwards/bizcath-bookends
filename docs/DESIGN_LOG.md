@@ -245,6 +245,12 @@ Toast takes the day's one goal in the morning; Cocoa takes it back at night and 
 ### D29. Every word is in one place
 - All user-facing words live in the localisation files, listed in docs/WORDS.md with their source, ready for the wording pass and later translations.
 
+### D30. The core loop: Toast and Cocoa in a kitchen
+- Toast is a slice of toast (mornings) and Cocoa a mug of cocoa (evenings). They live in a kitchen, relate only to the user, and keep simple, recognisable icons with expressions.
+- Once a day each, the user makes Toast or Cocoa while talking to them; by being cared for, they encourage and reassure the user.
+- Retention: each week, days with a visit bring small items on days 2 and 4 and an important item and a celebration on day 5; Monday resets only the week. Long term: Toast's windowsill garden (one plant at a time, tended each morning), Cocoa's night sky (one star per evening, forming constellations), and a better kitchen after 4 special weeks in total. Nothing is ever lost and missing days costs nothing.
+- Replaces D4 (sun and moon with a handover) and the goal of the day in D2 and D16. Full rules in docs/CORE_LOOP_SPEC.md.
+
 ## Open questions
 
 1. **Final tools for art and writing,** after the design document (D14).
